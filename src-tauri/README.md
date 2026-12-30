@@ -1,4 +1,4 @@
-# 執筆エディタ（Tauri 版の殻）
+# Leadsman（Tauri 版の殻）
 
 `editor/`（Vite + React の Web アプリ）を Windows のデスクトップアプリに包む層。
 画面のコードは変えず、ファイル層（`src/lib/vault.ts` の `Vault`）だけを
@@ -34,10 +34,10 @@ npm run tauri build    # 配布用のインストーラを作る
 
 ## インストーラの場所
 
-`src-tauri/target/release/bundle/nsis/執筆エディタ_0.1.0_x64-setup.exe`
+`src-tauri/target/release/bundle/nsis/Leadsman_0.1.0_x64-setup.exe`
 （ファイル名はビルドの出力で確かめる）。バイナリ単体は `src-tauri/target/release/`。
 
-- 形式は NSIS のみ（日本語。`installMode: currentUser` なので管理者権限は要らない）。
+- 形式は NSIS のみ（日本語と英語。OS の言葉に合わせて出る。`installMode: currentUser` なので管理者権限は要らない）。
   MSI は WiX の取得と日本語の製品名の扱いで初回に引っかかる余地があるので外してある。
   要るなら `tauri.conf.json` の `bundle.targets` に `"msi"` を足す。
 - アイコンは紺の地に、縦書きの鉤括弧と三本の行（自作。2026-12-29 に決めた）。元は `app-icon.svg`。直したら
@@ -115,7 +115,7 @@ Claude Code が書いた新しい話や、OneDrive が持ってきた別の PC �
 5b. 「フォルダを変える」の ▾ から、前に開いた**別の作品のフォルダ**（アプリを閉じて開き直したあとも）がダイアログなしで開く（persisted-scope が複数ぶん効いているか）。フォルダを消してから選ぶと、赤い文言が出て一覧から外れる
 5. 窓を閉じて開き直すと、前回のフォルダが開始画面を飛ばして開く（persisted-scope）。
    フォルダを消す・名前を変えてから起動すると、開始画面に戻り、赤い文言を出さない
-6. 窓の題が「第N話 タイトル — 執筆エディタ」になり、未保存の間は先頭に ● が付く
+6. 窓の題が「第N話 タイトル — Leadsman」になり、未保存の間は先頭に ● が付く
    （`core:window:allow-set-title`）
 7. 縦書き・日本語入力（IME）・挿絵（`readBlob`）が WebView2 で、ブラウザ版と同じに動く
 8. `npm run tauri build` が通り、インストーラが `bundle/nsis/` にできる。入れて起動できる

@@ -151,7 +151,7 @@ function collectRust() {
       license: p.license ?? (p.license_file ? `（${p.license_file} を参照）` : "（記載なし）"),
       repository: p.repository ?? p.homepage ?? "",
       // 取得元が無い＝手元に写した部品（vendor/wry）。直してあることを一覧でも分かるようにする
-      note: p.source === null ? "このアプリ用に一部を直したもの（src-tauri/vendor）" : "",
+      note: p.source === null ? "このアプリ用に一部を直したもの（src-tauri/vendor） modified for this app" : "",
       texts,
     };
   });
@@ -251,12 +251,12 @@ function listLines(parts) {
   const lines = [];
   for (const p of parts) {
     lines.push(`${p.name} ${p.version}`);
-    lines.push(`  ライセンス: ${p.license}`);
-    if (p.repository) lines.push(`  入手元: ${p.repository}`);
-    if (p.note) lines.push(`  備考: ${p.note}`);
-    if (p.seeFile) lines.push(`  本文: ${p.seeFile}（この一覧と同じ場所にあります）`);
-    else if (p.bodyNos.length > 0) lines.push(`  本文: ${p.bodyNos.map((n) => `[${n}]`).join(" ")}`);
-    else lines.push("  本文: 部品に本文のファイルが付いていません。上のライセンス名（SPDX）のとおりです");
+    lines.push(`  ライセンス License: ${p.license}`);
+    if (p.repository) lines.push(`  入手元 Source: ${p.repository}`);
+    if (p.note) lines.push(`  備考 Note: ${p.note}`);
+    if (p.seeFile) lines.push(`  本文 Text: ${p.seeFile}（この一覧と同じ場所にあります in this folder）`);
+    else if (p.bodyNos.length > 0) lines.push(`  本文 Text: ${p.bodyNos.map((n) => `[${n}]`).join(" ")}`);
+    else lines.push("  本文 Text: 部品に本文のファイルが付いていません。上のライセンス名（SPDX）のとおりです (no license file in the package; see the SPDX name above)");
     lines.push("");
   }
   return lines;
@@ -264,30 +264,33 @@ function listLines(parts) {
 
 const RULE = "=".repeat(78);
 const out = [
-  "執筆エディタに含まれる第三者の部品",
+  "Leadsman に含まれる第三者の部品 / Third-party components in Leadsman",
   "",
   "このアプリは次の部品を含みます。それぞれの部品は、ここに記したライセンスに従って配られています。",
-  "前半が部品の一覧、後半がライセンスの本文です。一覧の「本文: [番号]」は、後半の同じ番号の本文を指します。",
+  "前半が部品の一覧、後半がライセンスの本文です。一覧の「本文 Text: [番号]」は、後半の同じ番号の本文を指します。",
   "同じ本文は一度だけ載せ、それを使う部品の名前を並べています。",
   "",
+  "This app contains the components below, each distributed under the license noted with it.",
+  "The first part lists the components; the second part holds the license texts. \"Text: [n]\" points to text n.",
+  "",
   RULE,
-  `Rust の部品（${rust.length} 個）`,
+  `Rust の部品 / Rust packages（${rust.length}）`,
   RULE,
   "",
   ...listLines(rust),
   RULE,
-  `npm の部品（${npm.length} 個）`,
+  `npm の部品 / npm packages（${npm.length}）`,
   RULE,
   "",
   ...listLines(npm),
   RULE,
-  `ライセンスの本文（${bodies.length} 種類）`,
+  `ライセンスの本文 / License texts（${bodies.length}）`,
   RULE,
   "",
 ];
 for (const body of bodies) {
   out.push("-".repeat(78));
-  out.push(`[${body.no}] 次の部品のライセンス`);
+  out.push(`[${body.no}] 次の部品のライセンス / License of:`);
   for (const user of body.users) out.push(`  - ${user}`);
   out.push("-".repeat(78));
   out.push("");
@@ -297,7 +300,7 @@ for (const body of bodies) {
 // Cargo にも npm にも名前の出ない同梱物。webview2-com-sys が Microsoft の WebView2 ローダーを
 // アプリに結び付けるが、crate にはその利用条件の文面が入っていないので、ここに持つ
 out.push("-".repeat(78));
-out.push("Microsoft WebView2 ローダー（WebView2 SDK の一部。webview2-com-sys がアプリに結び付ける）");
+out.push("Microsoft WebView2 ローダー（WebView2 SDK の一部。webview2-com-sys がアプリに結び付ける） / Microsoft WebView2 Loader");
 out.push("-".repeat(78));
 out.push("");
 out.push(WEBVIEW2_LICENSE);

@@ -12,6 +12,7 @@ import {
   type CreateResult,
   type ManuscriptExt,
 } from "../lib/newEpisode";
+import { L } from "../lib/i18n";
 
 const FONT = "system-ui, sans-serif";
 
@@ -122,23 +123,23 @@ function NewEpisodeForm({
       }}
     >
       {/* 縦書き／横書きと同じ作り：いまどちらかを出す */}
-      <div role="group" aria-label="ファイル名の形" style={{ display: "flex", gap: 4 }}>
+      <div role="group" aria-label={L("ファイル名の形", "Type of file name")} style={{ display: "flex", gap: 4 }}>
         <button
           type="button" aria-pressed={!plain} style={kindStyle(!plain)}
           onClick={() => { setPlain(false); setSubmitError(null); }}
         >
-          話数つき
+          {L("話数つき", "Numbered")}
         </button>
         <button
           type="button" aria-pressed={plain} style={kindStyle(plain)}
           onClick={() => { setPlain(true); setSubmitError(null); }}
         >
-          話数なし
+          {L("話数なし", "No number")}
         </button>
       </div>
       {plain ? null : (
         <label style={{ display: "flex", flexDirection: "column", gap: 2, color: "#5f5c55" }}>
-          話数
+          {L("話数", "Chapter no.")}
           <input
             type="number" min={1} max={MAX_EPISODE_NO} step={1} value={noText}
             onChange={(e) => { setNoText(e.target.value); setSubmitError(null); }}
@@ -148,7 +149,7 @@ function NewEpisodeForm({
         </label>
       )}
       <label style={{ display: "flex", flexDirection: "column", gap: 2, color: "#5f5c55" }}>
-        {plain ? "タイトル（ファイル名になります）" : "タイトル"}
+        {plain ? L("タイトル（ファイル名になります）", "Title (used as the file name)") : L("タイトル", "Title")}
         <input
           ref={titleInput}
           type="text" value={title} autoFocus
@@ -158,10 +159,10 @@ function NewEpisodeForm({
         />
       </label>
       <div><ToggleSwitch
-        label="形式"
+        label={L("形式", "Format")}
         options={[".txt", ".md"]}
         first={ext === ".txt"}
-        title="ファイルの種類。中身はどちらも同じ、ただの文字です"
+        title={L("ファイルの種類。中身はどちらも同じ、ただの文字です", "File type. Both are the same plain text inside.")}
         onToggle={() => {
           const next = ext === ".txt" ? ".md" : ".txt";
           setExt(next);
@@ -173,8 +174,8 @@ function NewEpisodeForm({
         <div id={errorId} role="alert" style={{ color: "#a32d2d", fontSize: "0.75rem" }}>{shownError}</div>
       )}
       <div style={{ display: "flex", gap: 6 }}>
-        <button type="submit" disabled={error !== null || busy}>作る</button>
-        <button type="button" onClick={() => onClose(true)}>やめる</button>
+        <button type="submit" disabled={error !== null || busy}>{L("作る", "Create")}</button>
+        <button type="button" onClick={() => onClose(true)}>{L("やめる", "Cancel")}</button>
       </div>
     </form>
   );
@@ -258,7 +259,7 @@ export default function EpisodeList({
     <button
       data-file={fileName}
       onClick={() => onSelect(fileName)}
-      title="F2 で名前を変える・Delete で削除"
+      title={L("F2 で名前を変える・Delete で削除", "F2 to rename, Delete to delete")}
       onKeyDown={(e) => {
         if (e.key === "F2") { e.preventDefault(); setActions({ fileName, renaming: true }); }
         else if (e.key === "Delete") { e.preventDefault(); onDelete(fileName); }
@@ -279,18 +280,18 @@ export default function EpisodeList({
       <button
         className="ep-more"
         tabIndex={isCurrent || open ? 0 : -1}
-        aria-label={`${text}の名前を変える・削除する`}
+        aria-label={L(`${text}の名前を変える・削除する`, `Rename or delete ${text}`)}
         aria-expanded={open}
-        title="名前を変える・削除"
+        title={L("名前を変える・削除", "Rename / delete")}
         onClick={() => setActions(open ? null : { fileName, renaming: false })}
       >
         …
       </button>
       {open && !actions.renaming ? (
         <div className="ep-actions" onKeyDown={(e) => { if (e.key === "Escape") closeActions(fileName); }}>
-          <button onClick={() => setActions({ fileName, renaming: true })}>名前を変える</button>
-          <button onClick={() => { setActions(null); onDelete(fileName); }}>削除</button>
-          {isCurrent ? <button onClick={() => { closeActions(fileName); onSaveCopy(); }}>写しを保存…</button> : null}
+          <button onClick={() => setActions({ fileName, renaming: true })}>{L("名前を変える", "Rename")}</button>
+          <button onClick={() => { setActions(null); onDelete(fileName); }}>{L("削除", "Delete")}</button>
+          {isCurrent ? <button onClick={() => { closeActions(fileName); onSaveCopy(); }}>{L("写しを保存…", "Save a copy…")}</button> : null}
         </div>
       ) : null}
       {open && actions.renaming ? (
@@ -324,28 +325,28 @@ export default function EpisodeList({
             onClick={() => onCreatingChange(true)}
             style={{ padding: "3px 8px", fontSize: "0.75rem", fontFamily: FONT, color: "#43423e", cursor: "pointer", whiteSpace: "nowrap" }}
           >
-            ＋ 新しい話
+            {L("＋ 新しい話", "+ Chapter")}
           </button>
         )}
         <button
           onClick={onNewFolder}
-          title="いま開いているフォルダの中に、章や部のフォルダを作る"
+          title={L("いま開いているフォルダの中に、章や部のフォルダを作る", "Create a folder for a part or section inside the open folder")}
           style={{ padding: "3px 8px", fontSize: "0.75rem", fontFamily: FONT, color: "#43423e", cursor: "pointer", whiteSpace: "nowrap" }}
         >
-          ＋ フォルダ
+          {L("＋ フォルダ", "+ Folder")}
         </button>
         <button
           onClick={onRefresh}
-          title="フォルダを読み直す（外で足した話・書き換えた話を反映）"
+          title={L("フォルダを読み直す（外で足した話・書き換えた話を反映）", "Read the folder again (picks up chapters added or changed elsewhere)")}
           style={{ padding: "3px 8px", fontSize: "0.75rem", fontFamily: FONT, color: "#43423e", cursor: "pointer", whiteSpace: "nowrap" }}
         >
-          更新
+          {L("更新", "Refresh")}
         </button>
       </div>
       {list.numbered.length === 0 && list.unnumbered.length === 0 && (
         // エラーではない：まだ何も書いていないフォルダか、章のフォルダを束ねる親
         <div style={{ fontSize: "0.75rem", color: "#5f5c55", padding: "4px 6px" }}>
-          このフォルダにはまだ話がありません
+          {L("このフォルダにはまだ話がありません", "There are no chapters in this folder yet")}
         </div>
       )}
       {list.numbered.map((e) => row(e.fileName, episodeLabel(e)))}
@@ -356,7 +357,7 @@ export default function EpisodeList({
             borderTop: "1px solid #e2e0da", marginTop: 6,
           }}
         >
-          話数なし
+          {L("話数なし", "No number")}
         </div>
       )}
       {list.unnumbered.map((e) => row(e.fileName, episodeLabel(e), true))}

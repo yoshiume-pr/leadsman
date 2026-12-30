@@ -1,1464 +1,1467 @@
-執筆エディタに含まれる第三者の部品
+Leadsman に含まれる第三者の部品 / Third-party components in Leadsman
 
 このアプリは次の部品を含みます。それぞれの部品は、ここに記したライセンスに従って配られています。
-前半が部品の一覧、後半がライセンスの本文です。一覧の「本文: [番号]」は、後半の同じ番号の本文を指します。
+前半が部品の一覧、後半がライセンスの本文です。一覧の「本文 Text: [番号]」は、後半の同じ番号の本文を指します。
 同じ本文は一度だけ載せ、それを使う部品の名前を並べています。
 
+This app contains the components below, each distributed under the license noted with it.
+The first part lists the components; the second part holds the license texts. "Text: [n]" points to text n.
+
 ==============================================================================
-Rust の部品（279 個）
+Rust の部品 / Rust packages（279）
 ==============================================================================
 
 adler2 2.0.1
-  ライセンス: 0BSD OR MIT OR Apache-2.0
-  入手元: https://github.com/oyvindln/adler2
-  本文: [1] [2] [3]
+  ライセンス License: 0BSD OR MIT OR Apache-2.0
+  入手元 Source: https://github.com/oyvindln/adler2
+  本文 Text: [1] [2] [3]
 
 aho-corasick 1.1.5
-  ライセンス: Unlicense OR MIT
-  入手元: https://github.com/BurntSushi/aho-corasick
-  本文: [4] [5] [6]
+  ライセンス License: Unlicense OR MIT
+  入手元 Source: https://github.com/BurntSushi/aho-corasick
+  本文 Text: [4] [5] [6]
 
 anyhow 1.0.104
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/dtolnay/anyhow
-  本文: [7] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/dtolnay/anyhow
+  本文 Text: [7] [3]
 
 atomic-waker 1.1.2
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/smol-rs/atomic-waker
-  本文: [8] [3] [9]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/smol-rs/atomic-waker
+  本文 Text: [8] [3] [9]
 
 base64 0.23.1
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/marshallpierce/rust-base64
-  本文: [8] [10]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/marshallpierce/rust-base64
+  本文 Text: [8] [10]
 
 bincode 1.3.3
-  ライセンス: MIT
-  入手元: https://github.com/servo/bincode
-  本文: [11]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/servo/bincode
+  本文 Text: [11]
 
 bit-set 0.8.0
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/contain-rs/bit-set
-  本文: [12] [13]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/contain-rs/bit-set
+  本文 Text: [12] [13]
 
 bit-vec 0.8.0
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/contain-rs/bit-vec
-  本文: [12] [13]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/contain-rs/bit-vec
+  本文 Text: [12] [13]
 
 bitflags 1.3.2
-  ライセンス: MIT/Apache-2.0
-  入手元: https://github.com/bitflags/bitflags
-  本文: [8] [14]
+  ライセンス License: MIT/Apache-2.0
+  入手元 Source: https://github.com/bitflags/bitflags
+  本文 Text: [8] [14]
 
 bitflags 2.13.2
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/bitflags/bitflags
-  本文: [8] [14]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/bitflags/bitflags
+  本文 Text: [8] [14]
 
 block-buffer 0.10.4
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/RustCrypto/utils
-  本文: [15] [16]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/RustCrypto/utils
+  本文 Text: [15] [16]
 
 bs58 0.5.1
-  ライセンス: MIT/Apache-2.0
-  入手元: https://github.com/Nullus157/bs58-rs
-  本文: [8] [17]
+  ライセンス License: MIT/Apache-2.0
+  入手元 Source: https://github.com/Nullus157/bs58-rs
+  本文 Text: [8] [17]
 
 byteorder 1.5.0
-  ライセンス: Unlicense OR MIT
-  入手元: https://github.com/BurntSushi/byteorder
-  本文: [4] [5] [6]
+  ライセンス License: Unlicense OR MIT
+  入手元 Source: https://github.com/BurntSushi/byteorder
+  本文 Text: [4] [5] [6]
 
 bytes 1.12.1
-  ライセンス: MIT
-  入手元: https://github.com/tokio-rs/bytes
-  本文: [18]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/tokio-rs/bytes
+  本文 Text: [18]
 
 camino 1.2.6
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/camino-rs/camino
-  本文: [8] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/camino-rs/camino
+  本文 Text: [8] [3]
 
 cargo-platform 0.1.9
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-lang/cargo
-  本文: [2] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-lang/cargo
+  本文 Text: [2] [3]
 
 cargo_metadata 0.19.2
-  ライセンス: MIT
-  入手元: https://github.com/oli-obk/cargo_metadata
-  本文: [3]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/oli-obk/cargo_metadata
+  本文 Text: [3]
 
 cfb 0.14.0
-  ライセンス: MIT
-  入手元: https://github.com/mdsteele/rust-cfb
-  本文: [19]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/mdsteele/rust-cfb
+  本文 Text: [19]
 
 cfg-if 1.0.5
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-lang/cfg-if
-  本文: [8] [20]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-lang/cfg-if
+  本文 Text: [8] [20]
 
 chrono 0.4.45
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/chronotope/chrono
-  本文: [21]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/chronotope/chrono
+  本文 Text: [21]
 
 constant_time_eq 0.6.2
-  ライセンス: CC0-1.0 OR MIT-0 OR Apache-2.0
-  入手元: https://codeberg.org/cesarb/constant_time_eq
-  本文: [7] [22] [23]
+  ライセンス License: CC0-1.0 OR MIT-0 OR Apache-2.0
+  入手元 Source: https://codeberg.org/cesarb/constant_time_eq
+  本文 Text: [7] [22] [23]
 
 cookie 0.18.2
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/SergioBenitez/cookie-rs
-  本文: [24] [25]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/SergioBenitez/cookie-rs
+  本文 Text: [24] [25]
 
 cpufeatures 0.2.17
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/RustCrypto/utils
-  本文: [15] [26]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/RustCrypto/utils
+  本文 Text: [15] [26]
 
 crc32fast 1.5.2
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/srijs/rust-crc32fast
-  本文: [27] [28]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/srijs/rust-crc32fast
+  本文 Text: [27] [28]
 
 crossbeam-channel 0.5.17
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/crossbeam-rs/crossbeam
-  本文: [8] [29] [30]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/crossbeam-rs/crossbeam
+  本文 Text: [8] [29] [30]
 
 crossbeam-utils 0.8.23
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/crossbeam-rs/crossbeam
-  本文: [8] [29]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/crossbeam-rs/crossbeam
+  本文 Text: [8] [29]
 
 crypto-common 0.1.7
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/RustCrypto/traits
-  本文: [15] [31]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/RustCrypto/traits
+  本文 Text: [15] [31]
 
 cssparser 0.37.0
-  ライセンス: MPL-2.0
-  入手元: https://github.com/servo/rust-cssparser
-  本文: [32]
+  ライセンス License: MPL-2.0
+  入手元 Source: https://github.com/servo/rust-cssparser
+  本文 Text: [32]
 
 cssparser-macros 0.7.1
-  ライセンス: MPL-2.0
-  入手元: https://github.com/servo/rust-cssparser
-  本文: [32]
+  ライセンス License: MPL-2.0
+  入手元 Source: https://github.com/servo/rust-cssparser
+  本文 Text: [32]
 
 ctor 1.0.13
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/mmastrac/linktime
-  本文: [27] [33]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/mmastrac/linktime
+  本文 Text: [27] [33]
 
 darling 0.24.1
-  ライセンス: MIT
-  入手元: https://github.com/TedDriggs/darling
-  本文: [34]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/TedDriggs/darling
+  本文 Text: [34]
 
 darling_core 0.24.1
-  ライセンス: MIT
-  入手元: https://github.com/TedDriggs/darling
-  本文: [34]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/TedDriggs/darling
+  本文 Text: [34]
 
 darling_macro 0.24.1
-  ライセンス: MIT
-  入手元: https://github.com/TedDriggs/darling
-  本文: [34]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/TedDriggs/darling
+  本文 Text: [34]
 
 defmt 1.2.0
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/knurling-rs/defmt
-  本文: [12] [35]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/knurling-rs/defmt
+  本文 Text: [12] [35]
 
 defmt-macros 1.2.0
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/knurling-rs/defmt
-  本文: [12] [35]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/knurling-rs/defmt
+  本文 Text: [12] [35]
 
 defmt-parser 1.1.0
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/knurling-rs/defmt
-  本文: [12] [35]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/knurling-rs/defmt
+  本文 Text: [12] [35]
 
 deranged 0.5.9
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/jhpratt/deranged
-  本文: [36] [37]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/jhpratt/deranged
+  本文 Text: [36] [37]
 
 derive_more 2.1.1
-  ライセンス: MIT
-  入手元: https://github.com/JelteF/derive_more
-  本文: [38]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/JelteF/derive_more
+  本文 Text: [38]
 
 derive_more-impl 2.1.1
-  ライセンス: MIT
-  入手元: https://github.com/JelteF/derive_more
-  本文: [38]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/JelteF/derive_more
+  本文 Text: [38]
 
 digest 0.10.7
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/RustCrypto/traits
-  本文: [15] [39]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/RustCrypto/traits
+  本文 Text: [15] [39]
 
 dirs 7.0.0
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://codeberg.org/dirs/dirs-rs
-  本文: [40] [41]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://codeberg.org/dirs/dirs-rs
+  本文 Text: [40] [41]
 
 dirs-sys 0.5.0
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/dirs-dev/dirs-sys-rs
-  本文: [40] [41]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/dirs-dev/dirs-sys-rs
+  本文 Text: [40] [41]
 
 displaydoc 0.2.7
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/yaahc/displaydoc
-  本文: [8] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/yaahc/displaydoc
+  本文 Text: [8] [3]
 
 dom_query 0.28.0
-  ライセンス: MIT
-  入手元: https://github.com/niklak/dom_query
-  本文: [42]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/niklak/dom_query
+  本文 Text: [42]
 
 dpi 0.1.2
-  ライセンス: Apache-2.0 AND MIT
-  入手元: https://github.com/rust-windowing/winit
-  本文: [27] [43]
+  ライセンス License: Apache-2.0 AND MIT
+  入手元 Source: https://github.com/rust-windowing/winit
+  本文 Text: [27] [43]
 
 dtoa 1.0.11
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/dtolnay/dtoa
-  本文: [7] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/dtolnay/dtoa
+  本文 Text: [7] [3]
 
 dtoa-short 0.3.5
-  ライセンス: MPL-2.0
-  入手元: https://github.com/upsuper/dtoa-short
-  本文: [32]
+  ライセンス License: MPL-2.0
+  入手元 Source: https://github.com/upsuper/dtoa-short
+  本文 Text: [32]
 
 dunce 1.0.5
-  ライセンス: CC0-1.0 OR MIT-0 OR Apache-2.0
-  入手元: https://gitlab.com/kornelski/dunce
-  本文: [22]
+  ライセンス License: CC0-1.0 OR MIT-0 OR Apache-2.0
+  入手元 Source: https://gitlab.com/kornelski/dunce
+  本文 Text: [22]
 
 dyn-clone 1.0.20
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/dtolnay/dyn-clone
-  本文: [7] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/dtolnay/dyn-clone
+  本文 Text: [7] [3]
 
 equivalent 1.0.3
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/indexmap-rs/equivalent
-  本文: [8] [44]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/indexmap-rs/equivalent
+  本文 Text: [8] [44]
 
 erased-serde 0.4.10
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/dtolnay/erased-serde
-  本文: [7] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/dtolnay/erased-serde
+  本文 Text: [7] [3]
 
 fastrand 2.5.0
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/smol-rs/fastrand
-  本文: [8] [3]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/smol-rs/fastrand
+  本文 Text: [8] [3]
 
 fdeflate 0.3.7
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/image-rs/fdeflate
-  本文: [45] [46]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/image-rs/fdeflate
+  本文 Text: [45] [46]
 
 file-id 0.2.3
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/notify-rs/notify.git
-  本文: [47] [48]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/notify-rs/notify.git
+  本文 Text: [47] [48]
 
 flate2 1.1.10
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-lang/flate2-rs
-  本文: [8] [49]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-lang/flate2-rs
+  本文 Text: [8] [49]
 
 fnv 1.0.7
-  ライセンス: Apache-2.0 / MIT
-  入手元: https://github.com/servo/rust-fnv
-  本文: [8] [50]
+  ライセンス License: Apache-2.0 / MIT
+  入手元 Source: https://github.com/servo/rust-fnv
+  本文 Text: [8] [50]
 
 foldhash 0.2.0
-  ライセンス: Zlib
-  入手元: https://github.com/orlp/foldhash
-  本文: [51]
+  ライセンス License: Zlib
+  入手元 Source: https://github.com/orlp/foldhash
+  本文 Text: [51]
 
 form_urlencoded 1.2.2
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/servo/rust-url
-  本文: [8] [52]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/servo/rust-url
+  本文 Text: [8] [52]
 
 futures-channel 0.3.34
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-lang/futures-rs
-  本文: [53] [54]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-lang/futures-rs
+  本文 Text: [53] [54]
 
 futures-core 0.3.34
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-lang/futures-rs
-  本文: [53] [54]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-lang/futures-rs
+  本文 Text: [53] [54]
 
 futures-io 0.3.34
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-lang/futures-rs
-  本文: [53] [54]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-lang/futures-rs
+  本文 Text: [53] [54]
 
 futures-macro 0.3.34
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-lang/futures-rs
-  本文: [53] [54]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-lang/futures-rs
+  本文 Text: [53] [54]
 
 futures-sink 0.3.34
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-lang/futures-rs
-  本文: [53] [54]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-lang/futures-rs
+  本文 Text: [53] [54]
 
 futures-task 0.3.34
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-lang/futures-rs
-  本文: [53] [54]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-lang/futures-rs
+  本文 Text: [53] [54]
 
 futures-util 0.3.34
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-lang/futures-rs
-  本文: [53] [54]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-lang/futures-rs
+  本文 Text: [53] [54]
 
 generic-array 0.14.7
-  ライセンス: MIT
-  入手元: https://github.com/fizyk20/generic-array.git
-  本文: [55]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/fizyk20/generic-array.git
+  本文 Text: [55]
 
 getrandom 0.2.17
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-random/getrandom
-  本文: [56] [57]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-random/getrandom
+  本文 Text: [56] [57]
 
 getrandom 0.3.4
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-random/getrandom
-  本文: [56] [58]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-random/getrandom
+  本文 Text: [56] [58]
 
 getrandom 0.4.3
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-random/getrandom
-  本文: [56] [59]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-random/getrandom
+  本文 Text: [56] [59]
 
 glob 0.3.4
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-lang/glob
-  本文: [8] [14]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-lang/glob
+  本文 Text: [8] [14]
 
 hashbrown 0.12.3
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-lang/hashbrown
-  本文: [8] [60]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-lang/hashbrown
+  本文 Text: [8] [60]
 
 hashbrown 0.17.1
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-lang/hashbrown
-  本文: [8] [60]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-lang/hashbrown
+  本文 Text: [8] [60]
 
 heck 0.5.0
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/withoutboats/heck
-  本文: [8] [61]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/withoutboats/heck
+  本文 Text: [8] [61]
 
 hex 0.4.3
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/KokaKiwi/rust-hex
-  本文: [27] [62]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/KokaKiwi/rust-hex
+  本文 Text: [27] [62]
 
 html5ever 0.39.0
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/servo/html5ever
-  本文: [8] [63]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/servo/html5ever
+  本文 Text: [8] [63]
 
 http 1.5.0
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/hyperium/http
-  本文: [64] [65]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/hyperium/http
+  本文 Text: [64] [65]
 
 http-body 1.1.0
-  ライセンス: MIT
-  入手元: https://github.com/hyperium/http-body
-  本文: [66]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/hyperium/http-body
+  本文 Text: [66]
 
 http-body-util 0.1.5
-  ライセンス: MIT
-  入手元: https://github.com/hyperium/http-body
-  本文: [66]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/hyperium/http-body
+  本文 Text: [66]
 
 httparse 1.10.1
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/seanmonstar/httparse
-  本文: [8] [67]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/seanmonstar/httparse
+  本文 Text: [8] [67]
 
 hyper 1.12.0
-  ライセンス: MIT
-  入手元: https://github.com/hyperium/hyper
-  本文: [68]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/hyperium/hyper
+  本文 Text: [68]
 
 hyper-rustls 0.27.11
-  ライセンス: Apache-2.0 OR ISC OR MIT
-  入手元: https://github.com/rustls/hyper-rustls
-  本文: [8] [69] [70]
+  ライセンス License: Apache-2.0 OR ISC OR MIT
+  入手元 Source: https://github.com/rustls/hyper-rustls
+  本文 Text: [8] [69] [70]
 
 hyper-util 0.1.21
-  ライセンス: MIT
-  入手元: https://github.com/hyperium/hyper-util
-  本文: [71]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/hyperium/hyper-util
+  本文 Text: [71]
 
 ico 0.5.0
-  ライセンス: MIT
-  入手元: https://github.com/mdsteele/rust-ico
-  本文: [72]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/mdsteele/rust-ico
+  本文 Text: [72]
 
 icu_collections 2.3.0
-  ライセンス: Unicode-3.0
-  入手元: https://github.com/unicode-org/icu4x
-  本文: [73]
+  ライセンス License: Unicode-3.0
+  入手元 Source: https://github.com/unicode-org/icu4x
+  本文 Text: [73]
 
 icu_locale_core 2.3.0
-  ライセンス: Unicode-3.0
-  入手元: https://github.com/unicode-org/icu4x
-  本文: [73]
+  ライセンス License: Unicode-3.0
+  入手元 Source: https://github.com/unicode-org/icu4x
+  本文 Text: [73]
 
 icu_normalizer 2.3.0
-  ライセンス: Unicode-3.0
-  入手元: https://github.com/unicode-org/icu4x
-  本文: [73]
+  ライセンス License: Unicode-3.0
+  入手元 Source: https://github.com/unicode-org/icu4x
+  本文 Text: [73]
 
 icu_normalizer_data 2.3.0
-  ライセンス: Unicode-3.0
-  入手元: https://github.com/unicode-org/icu4x
-  本文: [73]
+  ライセンス License: Unicode-3.0
+  入手元 Source: https://github.com/unicode-org/icu4x
+  本文 Text: [73]
 
 icu_properties 2.3.0
-  ライセンス: Unicode-3.0
-  入手元: https://github.com/unicode-org/icu4x
-  本文: [73]
+  ライセンス License: Unicode-3.0
+  入手元 Source: https://github.com/unicode-org/icu4x
+  本文 Text: [73]
 
 icu_properties_data 2.3.0
-  ライセンス: Unicode-3.0
-  入手元: https://github.com/unicode-org/icu4x
-  本文: [73]
+  ライセンス License: Unicode-3.0
+  入手元 Source: https://github.com/unicode-org/icu4x
+  本文 Text: [73]
 
 icu_provider 2.3.1
-  ライセンス: Unicode-3.0
-  入手元: https://github.com/unicode-org/icu4x
-  本文: [73]
+  ライセンス License: Unicode-3.0
+  入手元 Source: https://github.com/unicode-org/icu4x
+  本文 Text: [73]
 
 ident_case 1.0.1
-  ライセンス: MIT/Apache-2.0
-  入手元: https://github.com/TedDriggs/ident_case
-  本文: [74]
+  ライセンス License: MIT/Apache-2.0
+  入手元 Source: https://github.com/TedDriggs/ident_case
+  本文 Text: [74]
 
 idna 1.1.0
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/servo/rust-url/
-  本文: [8] [75]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/servo/rust-url/
+  本文 Text: [8] [75]
 
 idna_adapter 1.2.2
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/hsivonen/idna_adapter
-  本文: [8] [76]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/hsivonen/idna_adapter
+  本文 Text: [8] [76]
 
 indexmap 1.9.3
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/bluss/indexmap
-  本文: [8] [77]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/bluss/indexmap
+  本文 Text: [8] [77]
 
 indexmap 2.14.2
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/indexmap-rs/indexmap
-  本文: [8] [77]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/indexmap-rs/indexmap
+  本文 Text: [8] [77]
 
 infer 0.22.0
-  ライセンス: MIT
-  入手元: https://github.com/bojand/infer
-  本文: [78]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/bojand/infer
+  本文 Text: [78]
 
 ipnet 2.12.2
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/krisprice/ipnet
-  本文: [79] [80]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/krisprice/ipnet
+  本文 Text: [79] [80]
 
 itoa 1.0.18
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/dtolnay/itoa
-  本文: [7] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/dtolnay/itoa
+  本文 Text: [7] [3]
 
 jiff 0.2.38
-  ライセンス: Unlicense OR MIT
-  入手元: https://github.com/BurntSushi/jiff
-  本文: [4] [5] [6]
+  ライセンス License: Unlicense OR MIT
+  入手元 Source: https://github.com/BurntSushi/jiff
+  本文 Text: [4] [5] [6]
 
 jiff-core 0.1.1
-  ライセンス: Unlicense OR MIT
-  入手元: https://github.com/BurntSushi/jiff
-  本文: [4] [5] [6]
+  ライセンス License: Unlicense OR MIT
+  入手元 Source: https://github.com/BurntSushi/jiff
+  本文 Text: [4] [5] [6]
 
 jiff-tzdb 0.1.9
-  ライセンス: Unlicense OR MIT
-  入手元: https://github.com/BurntSushi/jiff
-  本文: [4] [5] [6]
+  ライセンス License: Unlicense OR MIT
+  入手元 Source: https://github.com/BurntSushi/jiff
+  本文 Text: [4] [5] [6]
 
 jiff-tzdb-platform 0.1.3
-  ライセンス: Unlicense OR MIT
-  入手元: https://github.com/BurntSushi/jiff
-  本文: [4] [5] [6]
+  ライセンス License: Unlicense OR MIT
+  入手元 Source: https://github.com/BurntSushi/jiff
+  本文 Text: [4] [5] [6]
 
 json-patch 4.2.0
-  ライセンス: MIT/Apache-2.0
-  入手元: https://github.com/idubrov/json-patch
-  本文: [27] [81]
+  ライセンス License: MIT/Apache-2.0
+  入手元 Source: https://github.com/idubrov/json-patch
+  本文 Text: [27] [81]
 
 jsonptr 0.7.1
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/chanced/jsonptr
-  本文: [82] [83]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/chanced/jsonptr
+  本文 Text: [82] [83]
 
 keyboard-types 0.8.3
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-windowing/keyboard-types
-  本文: [8] [84]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-windowing/keyboard-types
+  本文 Text: [8] [84]
 
 libc 0.2.192
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-lang/libc
-  本文: [7] [85]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-lang/libc
+  本文 Text: [7] [85]
 
 litemap 0.8.3
-  ライセンス: Unicode-3.0
-  入手元: https://github.com/unicode-org/icu4x
-  本文: [73]
+  ライセンス License: Unicode-3.0
+  入手元 Source: https://github.com/unicode-org/icu4x
+  本文 Text: [73]
 
 lock_api 0.4.14
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/Amanieu/parking_lot
-  本文: [8] [86]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/Amanieu/parking_lot
+  本文 Text: [8] [86]
 
 log 0.4.34
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-lang/log
-  本文: [8] [14]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-lang/log
+  本文 Text: [8] [14]
 
 markup5ever 0.39.0
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/servo/html5ever
-  本文: [8] [63]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/servo/html5ever
+  本文 Text: [8] [63]
 
 memchr 2.8.3
-  ライセンス: Unlicense OR MIT
-  入手元: https://github.com/BurntSushi/memchr
-  本文: [4] [5] [6]
+  ライセンス License: Unlicense OR MIT
+  入手元 Source: https://github.com/BurntSushi/memchr
+  本文 Text: [4] [5] [6]
 
 mime 0.3.17
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/hyperium/mime
-  本文: [8] [87]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/hyperium/mime
+  本文 Text: [8] [87]
 
 minisign-verify 0.3.2
-  ライセンス: MIT
-  入手元: https://github.com/jedisct1/rust-minisign-verify
-  本文: [88]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/jedisct1/rust-minisign-verify
+  本文 Text: [88]
 
 miniz_oxide 0.8.9
-  ライセンス: MIT OR Zlib OR Apache-2.0
-  入手元: https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide
-  本文: [89] [45] [90] [91]
+  ライセンス License: MIT OR Zlib OR Apache-2.0
+  入手元 Source: https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide
+  本文 Text: [89] [45] [90] [91]
 
 miniz_oxide 0.9.1
-  ライセンス: MIT OR Zlib OR Apache-2.0
-  入手元: https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide
-  本文: [89] [45] [90] [91]
+  ライセンス License: MIT OR Zlib OR Apache-2.0
+  入手元 Source: https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide
+  本文 Text: [89] [45] [90] [91]
 
 mio 1.2.4
-  ライセンス: MIT
-  入手元: https://github.com/tokio-rs/mio
-  本文: [92]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/tokio-rs/mio
+  本文 Text: [92]
 
 muda 0.20.0
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/tauri-apps/muda
-  本文: [8] [93]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/tauri-apps/muda
+  本文 Text: [8] [93]
 
 new_debug_unreachable 1.0.6
-  ライセンス: MIT
-  入手元: https://github.com/mbrubeck/rust-debug-unreachable
-  本文: [94]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/mbrubeck/rust-debug-unreachable
+  本文 Text: [94]
 
 notify 8.2.0
-  ライセンス: CC0-1.0
-  入手元: https://github.com/notify-rs/notify.git
-  本文: [95]
+  ライセンス License: CC0-1.0
+  入手元 Source: https://github.com/notify-rs/notify.git
+  本文 Text: [95]
 
 notify-debouncer-full 0.6.0
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/notify-rs/notify.git
-  本文: [47] [48]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/notify-rs/notify.git
+  本文 Text: [47] [48]
 
 notify-types 2.1.0
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/notify-rs/notify.git
-  本文: [47] [48]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/notify-rs/notify.git
+  本文 Text: [47] [48]
 
 num-conv 0.2.2
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/jhpratt/num-conv
-  本文: [45] [96]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/jhpratt/num-conv
+  本文 Text: [45] [96]
 
 num-traits 0.2.19
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-num/num-traits
-  本文: [8] [14]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-num/num-traits
+  本文 Text: [8] [14]
 
 once_cell 1.21.4
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/matklad/once_cell
-  本文: [8] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/matklad/once_cell
+  本文 Text: [8] [3]
 
 option-ext 0.2.0
-  ライセンス: MPL-2.0
-  入手元: https://github.com/soc/option-ext.git
-  本文: [97]
+  ライセンス License: MPL-2.0
+  入手元 Source: https://github.com/soc/option-ext.git
+  本文 Text: [97]
 
 parking_lot 0.12.5
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/Amanieu/parking_lot
-  本文: [8] [86]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/Amanieu/parking_lot
+  本文 Text: [8] [86]
 
 parking_lot_core 0.9.12
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/Amanieu/parking_lot
-  本文: [8] [86]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/Amanieu/parking_lot
+  本文 Text: [8] [86]
 
 percent-encoding 2.3.2
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/servo/rust-url/
-  本文: [8] [75]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/servo/rust-url/
+  本文 Text: [8] [75]
 
 phf 0.13.1
-  ライセンス: MIT
-  入手元: https://github.com/rust-phf/rust-phf
-  本文: [98]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/rust-phf/rust-phf
+  本文 Text: [98]
 
 phf_generator 0.13.1
-  ライセンス: MIT
-  入手元: https://github.com/rust-phf/rust-phf
-  本文: [98]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/rust-phf/rust-phf
+  本文 Text: [98]
 
 phf_macros 0.13.1
-  ライセンス: MIT
-  入手元: https://github.com/rust-phf/rust-phf
-  本文: [98]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/rust-phf/rust-phf
+  本文 Text: [98]
 
 phf_shared 0.13.1
-  ライセンス: MIT
-  入手元: https://github.com/rust-phf/rust-phf
-  本文: [98]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/rust-phf/rust-phf
+  本文 Text: [98]
 
 pin-project-lite 0.2.17
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/taiki-e/pin-project-lite
-  本文: [45] [3]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/taiki-e/pin-project-lite
+  本文 Text: [45] [3]
 
 plist 1.10.1
-  ライセンス: MIT
-  入手元: https://github.com/ebarnard/rust-plist/
-  本文: [99]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/ebarnard/rust-plist/
+  本文 Text: [99]
 
 png 0.17.16
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/image-rs/image-png
-  本文: [8] [100]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/image-rs/image-png
+  本文 Text: [8] [100]
 
 png 0.18.1
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/image-rs/image-png
-  本文: [8] [100]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/image-rs/image-png
+  本文 Text: [8] [100]
 
 potential_utf 0.1.6
-  ライセンス: Unicode-3.0
-  入手元: https://github.com/unicode-org/icu4x
-  本文: [73]
+  ライセンス License: Unicode-3.0
+  入手元 Source: https://github.com/unicode-org/icu4x
+  本文 Text: [73]
 
 powerfmt 0.2.1
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/jhpratt/powerfmt
-  本文: [101] [102]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/jhpratt/powerfmt
+  本文 Text: [101] [102]
 
 precomputed-hash 0.1.1
-  ライセンス: MIT
-  入手元: https://github.com/emilio/precomputed-hash
-  本文: [103]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/emilio/precomputed-hash
+  本文 Text: [103]
 
 proc-macro2 1.0.107
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/dtolnay/proc-macro2
-  本文: [7] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/dtolnay/proc-macro2
+  本文 Text: [7] [3]
 
 quick-xml 0.42.0
-  ライセンス: MIT
-  入手元: https://github.com/tafia/quick-xml
-  本文: [104]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/tafia/quick-xml
+  本文 Text: [104]
 
 quote 1.0.47
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/dtolnay/quote
-  本文: [7] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/dtolnay/quote
+  本文 Text: [7] [3]
 
 raw-window-handle 0.6.2
-  ライセンス: MIT OR Apache-2.0 OR Zlib
-  入手元: https://github.com/rust-windowing/raw-window-handle
-  本文: [45] [105] [106]
+  ライセンス License: MIT OR Apache-2.0 OR Zlib
+  入手元 Source: https://github.com/rust-windowing/raw-window-handle
+  本文 Text: [45] [105] [106]
 
 ref-cast 1.0.27
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/dtolnay/ref-cast
-  本文: [7] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/dtolnay/ref-cast
+  本文 Text: [7] [3]
 
 ref-cast-impl 1.0.27
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/dtolnay/ref-cast
-  本文: [7] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/dtolnay/ref-cast
+  本文 Text: [7] [3]
 
 regex 1.13.1
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-lang/regex
-  本文: [8] [14]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-lang/regex
+  本文 Text: [8] [14]
 
 regex-automata 0.4.18
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-lang/regex
-  本文: [8] [14]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-lang/regex
+  本文 Text: [8] [14]
 
 regex-syntax 0.8.11
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-lang/regex
-  本文: [8] [14]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-lang/regex
+  本文 Text: [8] [14]
 
 reqwest 0.13.5
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/seanmonstar/reqwest
-  本文: [107] [108]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/seanmonstar/reqwest
+  本文 Text: [107] [108]
 
 rfd 0.16.0
-  ライセンス: MIT
-  入手元: https://github.com/PolyMeilex/rfd
-  本文: [109]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/PolyMeilex/rfd
+  本文 Text: [109]
 
 ring 0.17.14
-  ライセンス: Apache-2.0 AND ISC
-  入手元: https://github.com/briansmith/ring
-  本文: [110] [111] [112]
+  ライセンス License: Apache-2.0 AND ISC
+  入手元 Source: https://github.com/briansmith/ring
+  本文 Text: [110] [111] [112]
 
 rustc-hash 2.1.3
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/rust-lang/rustc-hash
-  本文: [7] [3]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/rust-lang/rustc-hash
+  本文 Text: [7] [3]
 
 rustls 0.23.49
-  ライセンス: Apache-2.0 OR ISC OR MIT
-  入手元: https://github.com/rustls/rustls
-  本文: [8] [69] [70]
+  ライセンス License: Apache-2.0 OR ISC OR MIT
+  入手元 Source: https://github.com/rustls/rustls
+  本文 Text: [8] [69] [70]
 
 rustls-pki-types 1.16.0
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rustls/pki-types
-  本文: [113] [114]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rustls/pki-types
+  本文 Text: [113] [114]
 
 rustls-platform-verifier 0.7.1
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rustls/rustls-platform-verifier
-  本文: [115] [116]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rustls/rustls-platform-verifier
+  本文 Text: [115] [116]
 
 rustls-webpki 0.103.17
-  ライセンス: ISC
-  入手元: https://github.com/rustls/webpki
-  本文: [117]
+  ライセンス License: ISC
+  入手元 Source: https://github.com/rustls/webpki
+  本文 Text: [117]
 
 same-file 1.0.6
-  ライセンス: Unlicense/MIT
-  入手元: https://github.com/BurntSushi/same-file
-  本文: [4] [118] [6]
+  ライセンス License: Unlicense/MIT
+  入手元 Source: https://github.com/BurntSushi/same-file
+  本文 Text: [4] [118] [6]
 
 schemars 0.8.22
-  ライセンス: MIT
-  入手元: https://github.com/GREsau/schemars
-  本文: [119]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/GREsau/schemars
+  本文 Text: [119]
 
 schemars 0.9.0
-  ライセンス: MIT
-  入手元: https://github.com/GREsau/schemars
-  本文: [119]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/GREsau/schemars
+  本文 Text: [119]
 
 schemars 1.2.3
-  ライセンス: MIT
-  入手元: https://github.com/GREsau/schemars
-  本文: [119]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/GREsau/schemars
+  本文 Text: [119]
 
 schemars_derive 0.8.22
-  ライセンス: MIT
-  入手元: https://github.com/GREsau/schemars
-  本文: [119]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/GREsau/schemars
+  本文 Text: [119]
 
 scopeguard 1.2.0
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/bluss/scopeguard
-  本文: [8] [120]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/bluss/scopeguard
+  本文 Text: [8] [120]
 
 selectors 0.38.0
-  ライセンス: MPL-2.0
-  入手元: https://github.com/servo/stylo
-  本文: 部品に本文のファイルが付いていません。上のライセンス名（SPDX）のとおりです
+  ライセンス License: MPL-2.0
+  入手元 Source: https://github.com/servo/stylo
+  本文 Text: 部品に本文のファイルが付いていません。上のライセンス名（SPDX）のとおりです (no license file in the package; see the SPDX name above)
 
 semver 1.0.28
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/dtolnay/semver
-  本文: [7] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/dtolnay/semver
+  本文 Text: [7] [3]
 
 serde 1.0.229
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/serde-rs/serde
-  本文: [7] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/serde-rs/serde
+  本文 Text: [7] [3]
 
 serde-untagged 0.1.9
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/dtolnay/serde-untagged
-  本文: [7] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/dtolnay/serde-untagged
+  本文 Text: [7] [3]
 
 serde_core 1.0.229
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/serde-rs/serde
-  本文: [7] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/serde-rs/serde
+  本文 Text: [7] [3]
 
 serde_derive 1.0.229
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/serde-rs/serde
-  本文: [7] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/serde-rs/serde
+  本文 Text: [7] [3]
 
 serde_derive_internals 0.29.1
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/serde-rs/serde
-  本文: [7] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/serde-rs/serde
+  本文 Text: [7] [3]
 
 serde_json 1.0.154
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/serde-rs/json
-  本文: [7] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/serde-rs/json
+  本文 Text: [7] [3]
 
 serde_repr 0.1.21
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/dtolnay/serde-repr
-  本文: [7] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/dtolnay/serde-repr
+  本文 Text: [7] [3]
 
 serde_spanned 1.1.2
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/toml-rs/toml
-  本文: [121] [122]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/toml-rs/toml
+  本文 Text: [121] [122]
 
 serde_with 3.24.0
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/jonasbb/serde_with/
-  本文: [8] [123]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/jonasbb/serde_with/
+  本文 Text: [8] [123]
 
 serde_with_macros 3.24.0
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/jonasbb/serde_with/
-  本文: [8] [123]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/jonasbb/serde_with/
+  本文 Text: [8] [123]
 
 serialize-to-javascript 0.1.2
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/chippers/serialize-to-javascript
-  本文: [115] [124]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/chippers/serialize-to-javascript
+  本文 Text: [115] [124]
 
 serialize-to-javascript-impl 0.1.2
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/chippers/serialize-to-javascript
-  本文: [115] [124]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/chippers/serialize-to-javascript
+  本文 Text: [115] [124]
 
 servo_arc 0.4.3
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/servo/stylo
-  本文: [8] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/servo/stylo
+  本文 Text: [8] [3]
 
 sha2 0.10.9
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/RustCrypto/hashes
-  本文: [15] [125]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/RustCrypto/hashes
+  本文 Text: [15] [125]
 
 simd-adler32 0.3.10
-  ライセンス: MIT
-  入手元: https://github.com/mcountryman/simd-adler32
-  本文: [126]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/mcountryman/simd-adler32
+  本文 Text: [126]
 
 siphasher 1.0.4
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/jedisct1/rust-siphash
-  本文: [127] [115] [128]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/jedisct1/rust-siphash
+  本文 Text: [127] [115] [128]
 
 slab 0.4.12
-  ライセンス: MIT
-  入手元: https://github.com/tokio-rs/slab
-  本文: [129]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/tokio-rs/slab
+  本文 Text: [129]
 
 smallvec 1.16.3
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/servo/rust-smallvec
-  本文: [8] [130]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/servo/rust-smallvec
+  本文 Text: [8] [130]
 
 socket2 0.6.5
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-lang/socket2
-  本文: [8] [20]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-lang/socket2
+  本文 Text: [8] [20]
 
 softbuffer 0.4.8
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rust-windowing/softbuffer
-  本文: [131] [132]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rust-windowing/softbuffer
+  本文 Text: [131] [132]
 
 stable_deref_trait 1.2.1
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/storyyeller/stable_deref_trait
-  本文: [8] [133]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/storyyeller/stable_deref_trait
+  本文 Text: [8] [133]
 
 string_cache 0.9.0
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/servo/string-cache
-  本文: [8] [134]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/servo/string-cache
+  本文 Text: [8] [134]
 
 strsim 0.11.1
-  ライセンス: MIT
-  入手元: https://github.com/rapidfuzz/strsim-rs
-  本文: [135]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/rapidfuzz/strsim-rs
+  本文 Text: [135]
 
 subtle 2.6.1
-  ライセンス: BSD-3-Clause
-  入手元: https://github.com/dalek-cryptography/subtle
-  本文: [136]
+  ライセンス License: BSD-3-Clause
+  入手元 Source: https://github.com/dalek-cryptography/subtle
+  本文 Text: [136]
 
 syn 2.0.119
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/dtolnay/syn
-  本文: [7] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/dtolnay/syn
+  本文 Text: [7] [3]
 
 syn 3.0.9
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/dtolnay/syn
-  本文: [7] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/dtolnay/syn
+  本文 Text: [7] [3]
 
 sync_wrapper 1.0.2
-  ライセンス: Apache-2.0
-  入手元: https://github.com/Actyx/sync_wrapper
-  本文: [45]
+  ライセンス License: Apache-2.0
+  入手元 Source: https://github.com/Actyx/sync_wrapper
+  本文 Text: [45]
 
 synstructure 0.14.0
-  ライセンス: MIT
-  入手元: https://github.com/mystor/synstructure
-  本文: [137]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/mystor/synstructure
+  本文 Text: [137]
 
 tao 0.37.1
-  ライセンス: Apache-2.0
-  入手元: https://github.com/tauri-apps/tao
-  本文: [27]
+  ライセンス License: Apache-2.0
+  入手元 Source: https://github.com/tauri-apps/tao
+  本文 Text: [27]
 
 tauri 2.12.4
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/tauri-apps/tauri
-  本文: [45] [138]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/tauri-apps/tauri
+  本文 Text: [45] [138]
 
 tauri-codegen 2.7.3
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/tauri-apps/tauri
-  本文: [45] [138]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/tauri-apps/tauri
+  本文 Text: [45] [138]
 
 tauri-macros 2.7.3
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/tauri-apps/tauri
-  本文: [45] [138]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/tauri-apps/tauri
+  本文 Text: [45] [138]
 
 tauri-plugin-dialog 2.8.3
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/tauri-apps/plugins-workspace
-  本文: [45] [138]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/tauri-apps/plugins-workspace
+  本文 Text: [45] [138]
 
 tauri-plugin-fs 2.7.1
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/tauri-apps/plugins-workspace
-  本文: [45] [138]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/tauri-apps/plugins-workspace
+  本文 Text: [45] [138]
 
 tauri-plugin-persisted-scope 2.4.2
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/tauri-apps/plugins-workspace
-  本文: [45] [138]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/tauri-apps/plugins-workspace
+  本文 Text: [45] [138]
 
 tauri-plugin-updater 2.14.1
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/tauri-apps/plugins-workspace
-  本文: [45] [138]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/tauri-apps/plugins-workspace
+  本文 Text: [45] [138]
 
 tauri-plugin-window-state 2.5.0
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/tauri-apps/plugins-workspace
-  本文: [45] [138]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/tauri-apps/plugins-workspace
+  本文 Text: [45] [138]
 
 tauri-runtime 2.12.2
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/tauri-apps/tauri
-  本文: [45] [138]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/tauri-apps/tauri
+  本文 Text: [45] [138]
 
 tauri-runtime-wry 2.12.2
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/tauri-apps/tauri
-  本文: [45] [138]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/tauri-apps/tauri
+  本文 Text: [45] [138]
 
 tauri-utils 2.10.2
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/tauri-apps/tauri
-  本文: [45] [138]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/tauri-apps/tauri
+  本文 Text: [45] [138]
 
 tempfile 3.27.0
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/Stebalien/tempfile
-  本文: [8] [139]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/Stebalien/tempfile
+  本文 Text: [8] [139]
 
 tendril 0.5.1
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/servo/html5ever
-  本文: [8] [140]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/servo/html5ever
+  本文 Text: [8] [140]
 
 thiserror 2.0.21
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/dtolnay/thiserror
-  本文: [7] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/dtolnay/thiserror
+  本文 Text: [7] [3]
 
 thiserror-impl 2.0.21
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/dtolnay/thiserror
-  本文: [7] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/dtolnay/thiserror
+  本文 Text: [7] [3]
 
 time 0.3.55
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/time-rs/time
-  本文: [45] [141]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/time-rs/time
+  本文 Text: [45] [141]
 
 time-core 0.1.9
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/time-rs/time
-  本文: [45] [141]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/time-rs/time
+  本文 Text: [45] [141]
 
 time-macros 0.2.32
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/time-rs/time
-  本文: [45] [141]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/time-rs/time
+  本文 Text: [45] [141]
 
 tinystr 0.8.4
-  ライセンス: Unicode-3.0
-  入手元: https://github.com/unicode-org/icu4x
-  本文: [73]
+  ライセンス License: Unicode-3.0
+  入手元 Source: https://github.com/unicode-org/icu4x
+  本文 Text: [73]
 
 tinyvec 1.13.3
-  ライセンス: Zlib OR Apache-2.0 OR MIT
-  入手元: https://github.com/Lokathor/tinyvec
-  本文: [115] [33] [142]
+  ライセンス License: Zlib OR Apache-2.0 OR MIT
+  入手元 Source: https://github.com/Lokathor/tinyvec
+  本文 Text: [115] [33] [142]
 
 tokio 1.53.3
-  ライセンス: MIT
-  入手元: https://github.com/tokio-rs/tokio
-  本文: [143]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/tokio-rs/tokio
+  本文 Text: [143]
 
 tokio-rustls 0.26.6
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/rustls/tokio-rustls
-  本文: [144] [145]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/rustls/tokio-rustls
+  本文 Text: [144] [145]
 
 tokio-util 0.7.20
-  ライセンス: MIT
-  入手元: https://github.com/tokio-rs/tokio
-  本文: [143]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/tokio-rs/tokio
+  本文 Text: [143]
 
 toml 1.1.8+spec-1.1.0
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/toml-rs/toml
-  本文: [121] [122]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/toml-rs/toml
+  本文 Text: [121] [122]
 
 toml_datetime 1.1.2+spec-1.1.0
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/toml-rs/toml
-  本文: [121] [122]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/toml-rs/toml
+  本文 Text: [121] [122]
 
 toml_parser 1.1.5+spec-1.1.0
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/toml-rs/toml
-  本文: [121] [122]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/toml-rs/toml
+  本文 Text: [121] [122]
 
 toml_writer 1.1.3+spec-1.1.0
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/toml-rs/toml
-  本文: [121] [122]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/toml-rs/toml
+  本文 Text: [121] [122]
 
 tower 0.5.3
-  ライセンス: MIT
-  入手元: https://github.com/tower-rs/tower
-  本文: [146]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/tower-rs/tower
+  本文 Text: [146]
 
 tower-http 0.6.11
-  ライセンス: MIT
-  入手元: https://github.com/tower-rs/tower-http
-  本文: [147]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/tower-rs/tower-http
+  本文 Text: [147]
 
 tower-layer 0.3.3
-  ライセンス: MIT
-  入手元: https://github.com/tower-rs/tower
-  本文: [146]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/tower-rs/tower
+  本文 Text: [146]
 
 tower-service 0.3.3
-  ライセンス: MIT
-  入手元: https://github.com/tower-rs/tower
-  本文: [146]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/tower-rs/tower
+  本文 Text: [146]
 
 tracing 0.1.44
-  ライセンス: MIT
-  入手元: https://github.com/tokio-rs/tracing
-  本文: [148]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/tokio-rs/tracing
+  本文 Text: [148]
 
 tracing-core 0.1.36
-  ライセンス: MIT
-  入手元: https://github.com/tokio-rs/tracing
-  本文: [148]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/tokio-rs/tracing
+  本文 Text: [148]
 
 tray-icon 0.25.1
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/tauri-apps/tray-icon
-  本文: [8] [93]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/tauri-apps/tray-icon
+  本文 Text: [8] [93]
 
 try-lock 0.2.5
-  ライセンス: MIT
-  入手元: https://github.com/seanmonstar/try-lock
-  本文: [149]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/seanmonstar/try-lock
+  本文 Text: [149]
 
 typed-path 0.13.0
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/chipsenkbeil/typed-path
-  本文: [7] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/chipsenkbeil/typed-path
+  本文 Text: [7] [3]
 
 typeid 1.0.3
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/dtolnay/typeid
-  本文: [7] [3]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/dtolnay/typeid
+  本文 Text: [7] [3]
 
 typenum 1.20.1
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/paholg/typenum
-  本文: [150] [151] [152]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/paholg/typenum
+  本文 Text: [150] [151] [152]
 
 unicode-ident 1.0.27
-  ライセンス: (MIT OR Apache-2.0) AND Unicode-3.0
-  入手元: https://github.com/dtolnay/unicode-ident
-  本文: [7] [3] [153]
+  ライセンス License: (MIT OR Apache-2.0) AND Unicode-3.0
+  入手元 Source: https://github.com/dtolnay/unicode-ident
+  本文 Text: [7] [3] [153]
 
 unicode-segmentation 1.13.3
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/unicode-rs/unicode-segmentation
-  本文: [154] [8] [61]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/unicode-rs/unicode-segmentation
+  本文 Text: [154] [8] [61]
 
 untrusted 0.9.0
-  ライセンス: ISC
-  入手元: https://github.com/briansmith/untrusted
-  本文: [155]
+  ライセンス License: ISC
+  入手元 Source: https://github.com/briansmith/untrusted
+  本文 Text: [155]
 
 url 2.5.8
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/servo/rust-url
-  本文: [8] [75]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/servo/rust-url
+  本文 Text: [8] [75]
 
 urlpattern 0.6.0
-  ライセンス: MIT
-  入手元: https://github.com/denoland/rust-urlpattern
-  本文: [156]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/denoland/rust-urlpattern
+  本文 Text: [156]
 
 utf8_iter 1.0.4
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/hsivonen/utf8_iter
-  本文: [157] [115] [158]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/hsivonen/utf8_iter
+  本文 Text: [157] [115] [158]
 
 uuid 1.28.0
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/uuid-rs/uuid
-  本文: [8] [159]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/uuid-rs/uuid
+  本文 Text: [8] [159]
 
 walkdir 2.5.0
-  ライセンス: Unlicense/MIT
-  入手元: https://github.com/BurntSushi/walkdir
-  本文: [4] [5] [6]
+  ライセンス License: Unlicense/MIT
+  入手元 Source: https://github.com/BurntSushi/walkdir
+  本文 Text: [4] [5] [6]
 
 want 0.3.2
-  ライセンス: MIT
-  入手元: https://github.com/seanmonstar/want
-  本文: [160]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/seanmonstar/want
+  本文 Text: [160]
 
 web-time 1.1.0
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/daxpedda/web-time
-  本文: [161] [162]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/daxpedda/web-time
+  本文 Text: [161] [162]
 
 web_atoms 0.2.6
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/servo/html5ever
-  本文: [8] [63]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/servo/html5ever
+  本文 Text: [8] [63]
 
 webview2-com 0.39.1
-  ライセンス: MIT
-  入手元: https://github.com/wravery/webview2-rs
-  本文: 部品に本文のファイルが付いていません。上のライセンス名（SPDX）のとおりです
+  ライセンス License: MIT
+  入手元 Source: https://github.com/wravery/webview2-rs
+  本文 Text: 部品に本文のファイルが付いていません。上のライセンス名（SPDX）のとおりです (no license file in the package; see the SPDX name above)
 
 webview2-com-macros 0.8.1
-  ライセンス: MIT
-  入手元: https://github.com/wravery/webview2-rs
-  本文: 部品に本文のファイルが付いていません。上のライセンス名（SPDX）のとおりです
+  ライセンス License: MIT
+  入手元 Source: https://github.com/wravery/webview2-rs
+  本文 Text: 部品に本文のファイルが付いていません。上のライセンス名（SPDX）のとおりです (no license file in the package; see the SPDX name above)
 
 webview2-com-sys 0.39.1
-  ライセンス: MIT
-  入手元: https://github.com/wravery/webview2-rs
-  本文: 部品に本文のファイルが付いていません。上のライセンス名（SPDX）のとおりです
+  ライセンス License: MIT
+  入手元 Source: https://github.com/wravery/webview2-rs
+  本文 Text: 部品に本文のファイルが付いていません。上のライセンス名（SPDX）のとおりです (no license file in the package; see the SPDX name above)
 
 winapi-util 0.1.11
-  ライセンス: Unlicense OR MIT
-  入手元: https://github.com/BurntSushi/winapi-util
-  本文: [4] [118] [6]
+  ライセンス License: Unlicense OR MIT
+  入手元 Source: https://github.com/BurntSushi/winapi-util
+  本文 Text: [4] [118] [6]
 
 window-vibrancy 0.8.1
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/tauri-apps/tauri-plugin-vibrancy
-  本文: [8] [163]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/tauri-apps/tauri-plugin-vibrancy
+  本文 Text: [8] [163]
 
 windows 0.62.2
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/microsoft/windows-rs
-  本文: [164] [165]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/microsoft/windows-rs
+  本文 Text: [164] [165]
 
 windows-collections 0.3.2
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/microsoft/windows-rs
-  本文: [164] [165]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/microsoft/windows-rs
+  本文 Text: [164] [165]
 
 windows-core 0.62.2
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/microsoft/windows-rs
-  本文: [164] [165]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/microsoft/windows-rs
+  本文 Text: [164] [165]
 
 windows-future 0.3.2
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/microsoft/windows-rs
-  本文: [164] [165]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/microsoft/windows-rs
+  本文 Text: [164] [165]
 
 windows-implement 0.60.2
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/microsoft/windows-rs
-  本文: [164] [165]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/microsoft/windows-rs
+  本文 Text: [164] [165]
 
 windows-interface 0.59.3
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/microsoft/windows-rs
-  本文: [164] [165]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/microsoft/windows-rs
+  本文 Text: [164] [165]
 
 windows-link 0.2.1
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/microsoft/windows-rs
-  本文: [164] [165]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/microsoft/windows-rs
+  本文 Text: [164] [165]
 
 windows-numerics 0.3.1
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/microsoft/windows-rs
-  本文: [164] [165]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/microsoft/windows-rs
+  本文 Text: [164] [165]
 
 windows-registry 0.6.1
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/microsoft/windows-rs
-  本文: [164] [165]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/microsoft/windows-rs
+  本文 Text: [164] [165]
 
 windows-result 0.4.1
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/microsoft/windows-rs
-  本文: [164] [165]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/microsoft/windows-rs
+  本文 Text: [164] [165]
 
 windows-strings 0.5.1
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/microsoft/windows-rs
-  本文: [164] [165]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/microsoft/windows-rs
+  本文 Text: [164] [165]
 
 windows-sys 0.60.2
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/microsoft/windows-rs
-  本文: [164] [165]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/microsoft/windows-rs
+  本文 Text: [164] [165]
 
 windows-sys 0.61.2
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/microsoft/windows-rs
-  本文: [164] [165]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/microsoft/windows-rs
+  本文 Text: [164] [165]
 
 windows-targets 0.53.5
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/microsoft/windows-rs
-  本文: [164] [165]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/microsoft/windows-rs
+  本文 Text: [164] [165]
 
 windows-threading 0.2.1
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/microsoft/windows-rs
-  本文: [164] [165]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/microsoft/windows-rs
+  本文 Text: [164] [165]
 
 windows-version 0.1.7
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/microsoft/windows-rs
-  本文: [164] [165]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/microsoft/windows-rs
+  本文 Text: [164] [165]
 
 windows_x86_64_msvc 0.53.1
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/microsoft/windows-rs
-  本文: [164] [165]
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/microsoft/windows-rs
+  本文 Text: [164] [165]
 
 winnow 1.0.4
-  ライセンス: MIT
-  入手元: https://github.com/winnow-rs/winnow
-  本文: [166]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/winnow-rs/winnow
+  本文 Text: [166]
 
 writeable 0.6.4
-  ライセンス: Unicode-3.0
-  入手元: https://github.com/unicode-org/icu4x
-  本文: [73]
+  ライセンス License: Unicode-3.0
+  入手元 Source: https://github.com/unicode-org/icu4x
+  本文 Text: [73]
 
 wry 0.57.4
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/tauri-apps/wry
-  備考: このアプリ用に一部を直したもの（src-tauri/vendor）
-  本文: [8] [167]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/tauri-apps/wry
+  備考 Note: このアプリ用に一部を直したもの（src-tauri/vendor） modified for this app
+  本文 Text: [8] [167]
 
 yoke 0.8.3
-  ライセンス: Unicode-3.0
-  入手元: https://github.com/unicode-org/icu4x
-  本文: [73]
+  ライセンス License: Unicode-3.0
+  入手元 Source: https://github.com/unicode-org/icu4x
+  本文 Text: [73]
 
 yoke-derive 0.8.4
-  ライセンス: Unicode-3.0
-  入手元: https://github.com/unicode-org/icu4x
-  本文: [73]
+  ライセンス License: Unicode-3.0
+  入手元 Source: https://github.com/unicode-org/icu4x
+  本文 Text: [73]
 
 zerofrom 0.1.8
-  ライセンス: Unicode-3.0
-  入手元: https://github.com/unicode-org/icu4x
-  本文: [73]
+  ライセンス License: Unicode-3.0
+  入手元 Source: https://github.com/unicode-org/icu4x
+  本文 Text: [73]
 
 zerofrom-derive 0.1.8
-  ライセンス: Unicode-3.0
-  入手元: https://github.com/unicode-org/icu4x
-  本文: [73]
+  ライセンス License: Unicode-3.0
+  入手元 Source: https://github.com/unicode-org/icu4x
+  本文 Text: [73]
 
 zeroize 1.9.2
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/RustCrypto/utils
-  本文: [115] [168]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/RustCrypto/utils
+  本文 Text: [115] [168]
 
 zeroize_derive 1.5.0
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/RustCrypto/utils
-  本文: [115] [169]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/RustCrypto/utils
+  本文 Text: [115] [169]
 
 zerotrie 0.2.5
-  ライセンス: Unicode-3.0
-  入手元: https://github.com/unicode-org/icu4x
-  本文: [73]
+  ライセンス License: Unicode-3.0
+  入手元 Source: https://github.com/unicode-org/icu4x
+  本文 Text: [73]
 
 zerovec 0.11.8
-  ライセンス: Unicode-3.0
-  入手元: https://github.com/unicode-org/icu4x
-  本文: [73]
+  ライセンス License: Unicode-3.0
+  入手元 Source: https://github.com/unicode-org/icu4x
+  本文 Text: [73]
 
 zerovec-derive 0.11.6
-  ライセンス: Unicode-3.0
-  入手元: https://github.com/unicode-org/icu4x
-  本文: [73]
+  ライセンス License: Unicode-3.0
+  入手元 Source: https://github.com/unicode-org/icu4x
+  本文 Text: [73]
 
 zip 9.10.1
-  ライセンス: MIT
-  入手元: https://github.com/zip-rs/zip2
-  本文: [170]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/zip-rs/zip2
+  本文 Text: [170]
 
 zlib-rs 0.6.8
-  ライセンス: Zlib
-  入手元: https://github.com/trifectatechfoundation/zlib-rs
-  本文: [171]
+  ライセンス License: Zlib
+  入手元 Source: https://github.com/trifectatechfoundation/zlib-rs
+  本文 Text: [171]
 
 zmij 1.0.23
-  ライセンス: MIT
-  入手元: https://github.com/dtolnay/zmij
-  本文: [3]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/dtolnay/zmij
+  本文 Text: [3]
 
 ==============================================================================
-npm の部品（9 個）
+npm の部品 / npm packages（9）
 ==============================================================================
 
 @fontsource/biz-udmincho 5.3.0
-  ライセンス: OFL-1.1
-  入手元: https://github.com/fontsource/font-files
-  本文: BIZUDMincho-OFL.txt（この一覧と同じ場所にあります）
+  ライセンス License: OFL-1.1
+  入手元 Source: https://github.com/fontsource/font-files
+  本文 Text: BIZUDMincho-OFL.txt（この一覧と同じ場所にあります in this folder）
 
 @fontsource/shippori-mincho 5.3.0
-  ライセンス: OFL-1.1
-  入手元: https://github.com/fontsource/font-files
-  本文: ShipporiMincho-OFL.txt（この一覧と同じ場所にあります）
+  ライセンス License: OFL-1.1
+  入手元 Source: https://github.com/fontsource/font-files
+  本文 Text: ShipporiMincho-OFL.txt（この一覧と同じ場所にあります in this folder）
 
 @tauri-apps/api 2.12.4
-  ライセンス: Apache-2.0 OR MIT
-  入手元: https://github.com/tauri-apps/tauri
-  本文: [45] [138]
+  ライセンス License: Apache-2.0 OR MIT
+  入手元 Source: https://github.com/tauri-apps/tauri
+  本文 Text: [45] [138]
 
 @tauri-apps/plugin-dialog 2.8.3
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/tauri-apps/plugins-workspace
-  本文: 部品に本文のファイルが付いていません。上のライセンス名（SPDX）のとおりです
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/tauri-apps/plugins-workspace
+  本文 Text: 部品に本文のファイルが付いていません。上のライセンス名（SPDX）のとおりです (no license file in the package; see the SPDX name above)
 
 @tauri-apps/plugin-fs 2.7.1
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/tauri-apps/plugins-workspace
-  本文: 部品に本文のファイルが付いていません。上のライセンス名（SPDX）のとおりです
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/tauri-apps/plugins-workspace
+  本文 Text: 部品に本文のファイルが付いていません。上のライセンス名（SPDX）のとおりです (no license file in the package; see the SPDX name above)
 
 @tauri-apps/plugin-updater 2.14.1
-  ライセンス: MIT OR Apache-2.0
-  入手元: https://github.com/tauri-apps/plugins-workspace
-  本文: 部品に本文のファイルが付いていません。上のライセンス名（SPDX）のとおりです
+  ライセンス License: MIT OR Apache-2.0
+  入手元 Source: https://github.com/tauri-apps/plugins-workspace
+  本文 Text: 部品に本文のファイルが付いていません。上のライセンス名（SPDX）のとおりです (no license file in the package; see the SPDX name above)
 
 react 19.3.0
-  ライセンス: MIT
-  入手元: https://github.com/react/react
-  本文: [172]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/react/react
+  本文 Text: [172]
 
 react-dom 19.3.0
-  ライセンス: MIT
-  入手元: https://github.com/react/react
-  本文: [172]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/react/react
+  本文 Text: [172]
 
 scheduler 0.28.0
-  ライセンス: MIT
-  入手元: https://github.com/react/react
-  本文: [172]
+  ライセンス License: MIT
+  入手元 Source: https://github.com/react/react
+  本文 Text: [172]
 
 ==============================================================================
-ライセンスの本文（172 種類）
+ライセンスの本文 / License texts（172）
 ==============================================================================
 
 ------------------------------------------------------------------------------
-[1] 次の部品のライセンス
+[1] 次の部品のライセンス / License of:
   - adler2 2.0.1（Rust、LICENSE-0BSD）
 ------------------------------------------------------------------------------
 
@@ -1476,7 +1479,7 @@ AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT
 OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ------------------------------------------------------------------------------
-[2] 次の部品のライセンス
+[2] 次の部品のライセンス / License of:
   - adler2 2.0.1（Rust、LICENSE-APACHE）
   - cargo-platform 0.1.9（Rust、LICENSE-APACHE）
 ------------------------------------------------------------------------------
@@ -1684,7 +1687,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ------------------------------------------------------------------------------
-[3] 次の部品のライセンス
+[3] 次の部品のライセンス / License of:
   - adler2 2.0.1（Rust、LICENSE-MIT）
   - anyhow 1.0.104（Rust、LICENSE-MIT）
   - atomic-waker 1.1.2（Rust、LICENSE-MIT）
@@ -1748,7 +1751,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[4] 次の部品のライセンス
+[4] 次の部品のライセンス / License of:
   - aho-corasick 1.1.5（Rust、COPYING）
   - byteorder 1.5.0（Rust、COPYING）
   - jiff 0.2.38（Rust、COPYING）
@@ -1766,7 +1769,7 @@ This project is dual-licensed under the Unlicense and MIT licenses.
 You may use this code under the terms of either license.
 
 ------------------------------------------------------------------------------
-[5] 次の部品のライセンス
+[5] 次の部品のライセンス / License of:
   - aho-corasick 1.1.5（Rust、LICENSE-MIT）
   - byteorder 1.5.0（Rust、LICENSE-MIT）
   - jiff 0.2.38（Rust、LICENSE-MIT）
@@ -1800,7 +1803,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[6] 次の部品のライセンス
+[6] 次の部品のライセンス / License of:
   - aho-corasick 1.1.5（Rust、UNLICENSE）
   - byteorder 1.5.0（Rust、UNLICENSE）
   - jiff 0.2.38（Rust、UNLICENSE）
@@ -1839,7 +1842,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <http://unlicense.org/>
 
 ------------------------------------------------------------------------------
-[7] 次の部品のライセンス
+[7] 次の部品のライセンス / License of:
   - anyhow 1.0.104（Rust、LICENSE-APACHE）
   - constant_time_eq 0.6.2（Rust、LICENSE-APACHE）
   - dtoa 1.0.11（Rust、LICENSE-APACHE）
@@ -2047,7 +2050,7 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 END OF TERMS AND CONDITIONS
 
 ------------------------------------------------------------------------------
-[8] 次の部品のライセンス
+[8] 次の部品のライセンス / License of:
   - atomic-waker 1.1.2（Rust、LICENSE-APACHE）
   - base64 0.23.1（Rust、LICENSE-APACHE）
   - bitflags 1.3.2（Rust、LICENSE-APACHE）
@@ -2313,7 +2316,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ------------------------------------------------------------------------------
-[9] 次の部品のライセンス
+[9] 次の部品のライセンス / License of:
   - atomic-waker 1.1.2（Rust、LICENSE-THIRD-PARTY）
 ------------------------------------------------------------------------------
 
@@ -2364,7 +2367,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[10] 次の部品のライセンス
+[10] 次の部品のライセンス / License of:
   - base64 0.23.1（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -2391,7 +2394,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[11] 次の部品のライセンス
+[11] 次の部品のライセンス / License of:
   - bincode 1.3.3（Rust、LICENSE.md）
 ------------------------------------------------------------------------------
 
@@ -2418,7 +2421,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[12] 次の部品のライセンス
+[12] 次の部品のライセンス / License of:
   - bit-set 0.8.0（Rust、LICENSE-APACHE）
   - bit-vec 0.8.0（Rust、LICENSE-APACHE）
   - defmt 1.2.0（Rust、LICENSE-APACHE）
@@ -2629,7 +2632,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ------------------------------------------------------------------------------
-[13] 次の部品のライセンス
+[13] 次の部品のライセンス / License of:
   - bit-set 0.8.0（Rust、LICENSE-MIT）
   - bit-vec 0.8.0（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
@@ -2661,7 +2664,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[14] 次の部品のライセンス
+[14] 次の部品のライセンス / License of:
   - bitflags 1.3.2（Rust、LICENSE-MIT）
   - bitflags 2.13.2（Rust、LICENSE-MIT）
   - glob 0.3.4（Rust、LICENSE-MIT）
@@ -2699,7 +2702,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[15] 次の部品のライセンス
+[15] 次の部品のライセンス / License of:
   - block-buffer 0.10.4（Rust、LICENSE-APACHE）
   - cpufeatures 0.2.17（Rust、LICENSE-APACHE）
   - crypto-common 0.1.7（Rust、LICENSE-APACHE）
@@ -2910,7 +2913,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ------------------------------------------------------------------------------
-[16] 次の部品のライセンス
+[16] 次の部品のライセンス / License of:
   - block-buffer 0.10.4（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -2941,7 +2944,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[17] 次の部品のライセンス
+[17] 次の部品のライセンス / License of:
   - bs58 0.5.1（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -2967,7 +2970,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[18] 次の部品のライセンス
+[18] 次の部品のライセンス / License of:
   - bytes 1.12.1（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -2998,7 +3001,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[19] 次の部品のライセンス
+[19] 次の部品のライセンス / License of:
   - cfb 0.14.0（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -3025,7 +3028,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[20] 次の部品のライセンス
+[20] 次の部品のライセンス / License of:
   - cfg-if 1.0.5（Rust、LICENSE-MIT）
   - socket2 0.6.5（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
@@ -3057,7 +3060,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[21] 次の部品のライセンス
+[21] 次の部品のライセンス / License of:
   - chrono 0.4.45（Rust、LICENSE.txt）
 ------------------------------------------------------------------------------
 
@@ -3302,7 +3305,7 @@ limitations under the License.
 ~~~~
 
 ------------------------------------------------------------------------------
-[22] 次の部品のライセンス
+[22] 次の部品のライセンス / License of:
   - constant_time_eq 0.6.2（Rust、LICENSE-CC0）
   - dunce 1.0.5（Rust、LICENSE）
 ------------------------------------------------------------------------------
@@ -3430,7 +3433,7 @@ express Statement of Purpose.
     this CC0 or use of the Work.
 
 ------------------------------------------------------------------------------
-[23] 次の部品のライセンス
+[23] 次の部品のライセンス / License of:
   - constant_time_eq 0.6.2（Rust、LICENSE-MIT0）
 ------------------------------------------------------------------------------
 
@@ -3450,7 +3453,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[24] 次の部品のライセンス
+[24] 次の部品のライセンス / License of:
   - cookie 0.18.2（Rust、LICENSE-APACHE）
 ------------------------------------------------------------------------------
 
@@ -3658,7 +3661,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ------------------------------------------------------------------------------
-[25] 次の部品のライセンス
+[25] 次の部品のライセンス / License of:
   - cookie 0.18.2（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -3690,7 +3693,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[26] 次の部品のライセンス
+[26] 次の部品のライセンス / License of:
   - cpufeatures 0.2.17（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -3721,7 +3724,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[27] 次の部品のライセンス
+[27] 次の部品のライセンス / License of:
   - crc32fast 1.5.2（Rust、LICENSE-APACHE）
   - ctor 1.0.13（Rust、LICENSE-APACHE）
   - dpi 0.1.2（Rust、LICENSE）
@@ -3933,7 +3936,7 @@ Apache License
    limitations under the License.
 
 ------------------------------------------------------------------------------
-[28] 次の部品のライセンス
+[28] 次の部品のライセンス / License of:
   - crc32fast 1.5.2（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -3960,7 +3963,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[29] 次の部品のライセンス
+[29] 次の部品のライセンス / License of:
   - crossbeam-channel 0.5.17（Rust、LICENSE-MIT）
   - crossbeam-utils 0.8.23（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
@@ -3994,7 +3997,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[30] 次の部品のライセンス
+[30] 次の部品のライセンス / License of:
   - crossbeam-channel 0.5.17（Rust、LICENSE-THIRD-PARTY）
 ------------------------------------------------------------------------------
 
@@ -4593,7 +4596,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ------------------------------------------------------------------------------
-[31] 次の部品のライセンス
+[31] 次の部品のライセンス / License of:
   - crypto-common 0.1.7（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -4624,7 +4627,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[32] 次の部品のライセンス
+[32] 次の部品のライセンス / License of:
   - cssparser 0.37.0（Rust、LICENSE）
   - cssparser-macros 0.7.1（Rust、LICENSE）
   - dtoa-short 0.3.5（Rust、LICENSE）
@@ -5005,7 +5008,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
   defined by the Mozilla Public License, v. 2.0.
 
 ------------------------------------------------------------------------------
-[33] 次の部品のライセンス
+[33] 次の部品のライセンス / License of:
   - ctor 1.0.13（Rust、LICENSE-MIT）
   - tinyvec 1.13.3（Rust、LICENSE-MIT.md）
 ------------------------------------------------------------------------------
@@ -5017,7 +5020,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[34] 次の部品のライセンス
+[34] 次の部品のライセンス / License of:
   - darling 0.24.1（Rust、LICENSE）
   - darling_core 0.24.1（Rust、LICENSE）
   - darling_macro 0.24.1（Rust、LICENSE）
@@ -5046,7 +5049,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[35] 次の部品のライセンス
+[35] 次の部品のライセンス / License of:
   - defmt 1.2.0（Rust、LICENSE-MIT）
   - defmt-macros 1.2.0（Rust、LICENSE-MIT）
   - defmt-parser 1.1.0（Rust、LICENSE-MIT）
@@ -5079,7 +5082,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[36] 次の部品のライセンス
+[36] 次の部品のライセンス / License of:
   - deranged 0.5.9（Rust、LICENSE-Apache）
 ------------------------------------------------------------------------------
 
@@ -5286,7 +5289,7 @@ Apache License
    limitations under the License.
 
 ------------------------------------------------------------------------------
-[37] 次の部品のライセンス
+[37] 次の部品のライセンス / License of:
   - deranged 0.5.9（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -5311,7 +5314,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[38] 次の部品のライセンス
+[38] 次の部品のライセンス / License of:
   - derive_more 2.1.1（Rust、LICENSE）
   - derive_more-impl 2.1.1（Rust、LICENSE）
 ------------------------------------------------------------------------------
@@ -5339,7 +5342,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[39] 次の部品のライセンス
+[39] 次の部品のライセンス / License of:
   - digest 0.10.7（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -5370,7 +5373,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[40] 次の部品のライセンス
+[40] 次の部品のライセンス / License of:
   - dirs 7.0.0（Rust、LICENSE-APACHE）
   - dirs-sys 0.5.0（Rust、LICENSE-APACHE）
 ------------------------------------------------------------------------------
@@ -5551,7 +5554,7 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
    of your accepting any such warranty or additional liability.
 
 ------------------------------------------------------------------------------
-[41] 次の部品のライセンス
+[41] 次の部品のライセンス / License of:
   - dirs 7.0.0（Rust、LICENSE-MIT）
   - dirs-sys 0.5.0（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
@@ -5577,7 +5580,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[42] 次の部品のライセンス
+[42] 次の部品のライセンス / License of:
   - dom_query 0.28.0（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -5610,7 +5613,7 @@ derived from the "nipper" project (https://github.com/importcjj/nipper),
 developed by Chen Jiaju, licensed under the MIT License and the Apache License 2.0 (dual licensed).
 
 ------------------------------------------------------------------------------
-[43] 次の部品のライセンス
+[43] 次の部品のライセンス / License of:
   - dpi 0.1.2（Rust、LICENSE-LIBM-MIT）
 ------------------------------------------------------------------------------
 
@@ -5667,7 +5670,7 @@ have been licensed under extremely permissive terms.
 ------------------------------------------------------------------------------
 
 ------------------------------------------------------------------------------
-[44] 次の部品のライセンス
+[44] 次の部品のライセンス / License of:
   - equivalent 1.0.3（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -5698,7 +5701,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[45] 次の部品のライセンス
+[45] 次の部品のライセンス / License of:
   - fdeflate 0.3.7（Rust、LICENSE-APACHE）
   - miniz_oxide 0.8.9（Rust、LICENSE-APACHE.md）
   - miniz_oxide 0.9.1（Rust、LICENSE-APACHE.md）
@@ -5901,7 +5904,7 @@ Apache License
    END OF TERMS AND CONDITIONS
 
 ------------------------------------------------------------------------------
-[46] 次の部品のライセンス
+[46] 次の部品のライセンス / License of:
   - fdeflate 0.3.7（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -5932,7 +5935,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[47] 次の部品のライセンス
+[47] 次の部品のライセンス / License of:
   - file-id 0.2.3（Rust、LICENSE-APACHE）
   - notify-debouncer-full 0.6.0（Rust、LICENSE-APACHE）
   - notify-types 2.1.0（Rust、LICENSE-APACHE）
@@ -6141,7 +6144,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ------------------------------------------------------------------------------
-[48] 次の部品のライセンス
+[48] 次の部品のライセンス / License of:
   - file-id 0.2.3（Rust、LICENSE-MIT）
   - notify-debouncer-full 0.6.0（Rust、LICENSE-MIT）
   - notify-types 2.1.0（Rust、LICENSE-MIT）
@@ -6174,7 +6177,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[49] 次の部品のライセンス
+[49] 次の部品のライセンス / License of:
   - flate2 1.1.10（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -6205,7 +6208,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[50] 次の部品のライセンス
+[50] 次の部品のライセンス / License of:
   - fnv 1.0.7（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -6236,7 +6239,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[51] 次の部品のライセンス
+[51] 次の部品のライセンス / License of:
   - foldhash 0.2.0（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -6261,7 +6264,7 @@ the following restrictions:
 3. This notice may not be removed or altered from any source distribution.
 
 ------------------------------------------------------------------------------
-[52] 次の部品のライセンス
+[52] 次の部品のライセンス / License of:
   - form_urlencoded 1.2.2（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -6292,7 +6295,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[53] 次の部品のライセンス
+[53] 次の部品のライセンス / License of:
   - futures-channel 0.3.34（Rust、LICENSE-APACHE）
   - futures-core 0.3.34（Rust、LICENSE-APACHE）
   - futures-io 0.3.34（Rust、LICENSE-APACHE）
@@ -6506,7 +6509,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ------------------------------------------------------------------------------
-[54] 次の部品のライセンス
+[54] 次の部品のライセンス / License of:
   - futures-channel 0.3.34（Rust、LICENSE-MIT）
   - futures-core 0.3.34（Rust、LICENSE-MIT）
   - futures-io 0.3.34（Rust、LICENSE-MIT）
@@ -6544,7 +6547,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[55] 次の部品のライセンス
+[55] 次の部品のライセンス / License of:
   - generic-array 0.14.7（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -6571,7 +6574,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[56] 次の部品のライセンス
+[56] 次の部品のライセンス / License of:
   - getrandom 0.2.17（Rust、LICENSE-APACHE）
   - getrandom 0.3.4（Rust、LICENSE-APACHE）
   - getrandom 0.4.3（Rust、LICENSE-APACHE）
@@ -6780,7 +6783,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ------------------------------------------------------------------------------
-[57] 次の部品のライセンス
+[57] 次の部品のライセンス / License of:
   - getrandom 0.2.17（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -6812,7 +6815,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[58] 次の部品のライセンス
+[58] 次の部品のライセンス / License of:
   - getrandom 0.3.4（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -6844,7 +6847,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[59] 次の部品のライセンス
+[59] 次の部品のライセンス / License of:
   - getrandom 0.4.3（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -6876,7 +6879,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[60] 次の部品のライセンス
+[60] 次の部品のライセンス / License of:
   - hashbrown 0.12.3（Rust、LICENSE-MIT）
   - hashbrown 0.17.1（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
@@ -6908,7 +6911,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[61] 次の部品のライセンス
+[61] 次の部品のライセンス / License of:
   - heck 0.5.0（Rust、LICENSE-MIT）
   - unicode-segmentation 1.13.3（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
@@ -6940,7 +6943,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[62] 次の部品のライセンス
+[62] 次の部品のライセンス / License of:
   - hex 0.4.3（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -6966,7 +6969,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[63] 次の部品のライセンス
+[63] 次の部品のライセンス / License of:
   - html5ever 0.39.0（Rust、LICENSE-MIT）
   - markup5ever 0.39.0（Rust、LICENSE-MIT）
   - web_atoms 0.2.6（Rust、LICENSE-MIT）
@@ -6999,7 +7002,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[64] 次の部品のライセンス
+[64] 次の部品のライセンス / License of:
   - http 1.5.0（Rust、LICENSE-APACHE）
 ------------------------------------------------------------------------------
 
@@ -7206,7 +7209,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ------------------------------------------------------------------------------
-[65] 次の部品のライセンス
+[65] 次の部品のライセンス / License of:
   - http 1.5.0（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -7237,7 +7240,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[66] 次の部品のライセンス
+[66] 次の部品のライセンス / License of:
   - http-body 1.1.0（Rust、LICENSE）
   - http-body-util 0.1.5（Rust、LICENSE）
 ------------------------------------------------------------------------------
@@ -7269,7 +7272,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[67] 次の部品のライセンス
+[67] 次の部品のライセンス / License of:
   - httparse 1.10.1（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -7294,7 +7297,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[68] 次の部品のライセンス
+[68] 次の部品のライセンス / License of:
   - hyper 1.12.0（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -7319,7 +7322,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[69] 次の部品のライセンス
+[69] 次の部品のライセンス / License of:
   - hyper-rustls 0.27.11（Rust、LICENSE-ISC）
   - rustls 0.23.49（Rust、LICENSE-ISC）
 ------------------------------------------------------------------------------
@@ -7341,7 +7344,7 @@ ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
 ------------------------------------------------------------------------------
-[70] 次の部品のライセンス
+[70] 次の部品のライセンス / License of:
   - hyper-rustls 0.27.11（Rust、LICENSE-MIT）
   - rustls 0.23.49（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
@@ -7373,7 +7376,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[71] 次の部品のライセンス
+[71] 次の部品のライセンス / License of:
   - hyper-util 0.1.21（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -7398,7 +7401,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[72] 次の部品のライセンス
+[72] 次の部品のライセンス / License of:
   - ico 0.5.0（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -7425,7 +7428,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[73] 次の部品のライセンス
+[73] 次の部品のライセンス / License of:
   - icu_collections 2.3.0（Rust、LICENSE）
   - icu_locale_core 2.3.0（Rust、LICENSE）
   - icu_normalizer 2.3.0（Rust、LICENSE）
@@ -7494,7 +7497,7 @@ Portions of ICU4X may have been adapted from ICU4C and/or ICU4J.
 ICU 1.8.1 to ICU 57.1 © 1995-2016 International Business Machines Corporation and others.
 
 ------------------------------------------------------------------------------
-[74] 次の部品のライセンス
+[74] 次の部品のライセンス / License of:
   - ident_case 1.0.1（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -7519,7 +7522,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[75] 次の部品のライセンス
+[75] 次の部品のライセンス / License of:
   - idna 1.1.0（Rust、LICENSE-MIT）
   - percent-encoding 2.3.2（Rust、LICENSE-MIT）
   - url 2.5.8（Rust、LICENSE-MIT）
@@ -7552,7 +7555,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[76] 次の部品のライセンス
+[76] 次の部品のライセンス / License of:
   - idna_adapter 1.2.2（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -7583,7 +7586,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[77] 次の部品のライセンス
+[77] 次の部品のライセンス / License of:
   - indexmap 1.9.3（Rust、LICENSE-MIT）
   - indexmap 2.14.2（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
@@ -7615,7 +7618,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[78] 次の部品のライセンス
+[78] 次の部品のライセンス / License of:
   - infer 0.22.0（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -7642,7 +7645,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[79] 次の部品のライセンス
+[79] 次の部品のライセンス / License of:
   - ipnet 2.12.2（Rust、LICENSE-APACHE）
 ------------------------------------------------------------------------------
 
@@ -7849,7 +7852,7 @@ Apache License
    limitations under the License.
 
 ------------------------------------------------------------------------------
-[80] 次の部品のライセンス
+[80] 次の部品のライセンス / License of:
   - ipnet 2.12.2（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -7862,7 +7865,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[81] 次の部品のライセンス
+[81] 次の部品のライセンス / License of:
   - json-patch 4.2.0（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -7889,7 +7892,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[82] 次の部品のライセンス
+[82] 次の部品のライセンス / License of:
   - jsonptr 0.7.1（Rust、LICENSE-APACHE）
 ------------------------------------------------------------------------------
 
@@ -8096,7 +8099,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ------------------------------------------------------------------------------
-[83] 次の部品のライセンス
+[83] 次の部品のライセンス / License of:
   - jsonptr 0.7.1（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -8123,7 +8126,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[84] 次の部品のライセンス
+[84] 次の部品のライセンス / License of:
   - keyboard-types 0.8.3（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -8148,7 +8151,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[85] 次の部品のライセンス
+[85] 次の部品のライセンス / License of:
   - libc 0.2.192（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -8179,7 +8182,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[86] 次の部品のライセンス
+[86] 次の部品のライセンス / License of:
   - lock_api 0.4.14（Rust、LICENSE-MIT）
   - parking_lot 0.12.5（Rust、LICENSE-MIT）
   - parking_lot_core 0.9.12（Rust、LICENSE-MIT）
@@ -8212,7 +8215,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[87] 次の部品のライセンス
+[87] 次の部品のライセンス / License of:
   - mime 0.3.17（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -8237,7 +8240,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[88] 次の部品のライセンス
+[88] 次の部品のライセンス / License of:
   - minisign-verify 0.3.2（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -8306,7 +8309,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[89] 次の部品のライセンス
+[89] 次の部品のライセンス / License of:
   - miniz_oxide 0.8.9（Rust、LICENSE）
   - miniz_oxide 0.9.1（Rust、LICENSE）
 ------------------------------------------------------------------------------
@@ -8338,7 +8341,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[90] 次の部品のライセンス
+[90] 次の部品のライセンス / License of:
   - miniz_oxide 0.8.9（Rust、LICENSE-MIT.md）
   - miniz_oxide 0.9.1（Rust、LICENSE-MIT.md）
 ------------------------------------------------------------------------------
@@ -8369,7 +8372,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[91] 次の部品のライセンス
+[91] 次の部品のライセンス / License of:
   - miniz_oxide 0.8.9（Rust、LICENSE-ZLIB.md）
   - miniz_oxide 0.9.1（Rust、LICENSE-ZLIB.md）
 ------------------------------------------------------------------------------
@@ -8390,7 +8393,7 @@ Permission is granted to anyone to use this software for any purpose, including 
 3. This notice may not be removed or altered from any source distribution.
 
 ------------------------------------------------------------------------------
-[92] 次の部品のライセンス
+[92] 次の部品のライセンス / License of:
   - mio 1.2.4（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -8415,7 +8418,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[93] 次の部品のライセンス
+[93] 次の部品のライセンス / License of:
   - muda 0.20.0（Rust、LICENSE-MIT）
   - tray-icon 0.25.1（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
@@ -8443,7 +8446,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[94] 次の部品のライセンス
+[94] 次の部品のライセンス / License of:
   - new_debug_unreachable 1.0.6（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -8474,7 +8477,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[95] 次の部品のライセンス
+[95] 次の部品のライセンス / License of:
   - notify 8.2.0（Rust、LICENSE-CC0）
 ------------------------------------------------------------------------------
 
@@ -8521,7 +8524,7 @@ For these and/or other purposes and motivations, and without any expectation of 
      d. Affirmer understands and acknowledges that Creative Commons is not a party to this document and has no duty or obligation with respect to this CC0 or use of the Work.
 
 ------------------------------------------------------------------------------
-[96] 次の部品のライセンス
+[96] 次の部品のライセンス / License of:
   - num-conv 0.2.2（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -8546,7 +8549,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[97] 次の部品のライセンス
+[97] 次の部品のライセンス / License of:
   - option-ext 0.2.0（Rust、LICENSE.txt）
 ------------------------------------------------------------------------------
 
@@ -8925,7 +8928,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
   defined by the Mozilla Public License, v. 2.0.
 
 ------------------------------------------------------------------------------
-[98] 次の部品のライセンス
+[98] 次の部品のライセンス / License of:
   - phf 0.13.1（Rust、LICENSE）
   - phf_generator 0.13.1（Rust、LICENSE）
   - phf_macros 0.13.1（Rust、LICENSE）
@@ -8954,7 +8957,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[99] 次の部品のライセンス
+[99] 次の部品のライセンス / License of:
   - plist 1.10.1（Rust、LICENCE）
 ------------------------------------------------------------------------------
 
@@ -8979,7 +8982,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[100] 次の部品のライセンス
+[100] 次の部品のライセンス / License of:
   - png 0.17.16（Rust、LICENSE-MIT）
   - png 0.18.1（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
@@ -9011,7 +9014,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[101] 次の部品のライセンス
+[101] 次の部品のライセンス / License of:
   - powerfmt 0.2.1（Rust、LICENSE-Apache）
 ------------------------------------------------------------------------------
 
@@ -9218,7 +9221,7 @@ Apache License
    limitations under the License.
 
 ------------------------------------------------------------------------------
-[102] 次の部品のライセンス
+[102] 次の部品のライセンス / License of:
   - powerfmt 0.2.1（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -9243,7 +9246,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[103] 次の部品のライセンス
+[103] 次の部品のライセンス / License of:
   - precomputed-hash 0.1.1（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -9270,7 +9273,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[104] 次の部品のライセンス
+[104] 次の部品のライセンス / License of:
   - quick-xml 0.42.0（Rust、LICENSE-MIT.md）
 ------------------------------------------------------------------------------
 
@@ -9299,7 +9302,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[105] 次の部品のライセンス
+[105] 次の部品のライセンス / License of:
   - raw-window-handle 0.6.2（Rust、LICENSE-MIT.md）
 ------------------------------------------------------------------------------
 
@@ -9326,7 +9329,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[106] 次の部品のライセンス
+[106] 次の部品のライセンス / License of:
   - raw-window-handle 0.6.2（Rust、LICENSE-ZLIB.md）
 ------------------------------------------------------------------------------
 
@@ -9343,7 +9346,7 @@ Permission is granted to anyone to use this software for any purpose, including 
 3. This notice may not be removed or altered from any source distribution.
 
 ------------------------------------------------------------------------------
-[107] 次の部品のライセンス
+[107] 次の部品のライセンス / License of:
   - reqwest 0.13.5（Rust、LICENSE-APACHE）
 ------------------------------------------------------------------------------
 
@@ -9550,7 +9553,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ------------------------------------------------------------------------------
-[108] 次の部品のライセンス
+[108] 次の部品のライセンス / License of:
   - reqwest 0.13.5（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -9575,7 +9578,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[109] 次の部品のライセンス
+[109] 次の部品のライセンス / License of:
   - rfd 0.16.0（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -9602,7 +9605,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[110] 次の部品のライセンス
+[110] 次の部品のライセンス / License of:
   - ring 0.17.14（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -9617,7 +9620,7 @@ See src/polyfill/once_cell/LICENSE-APACHE and src/polyfill/once_cell/LICENSE-MIT
 for the license to code that was sourced from the once_cell project.
 
 ------------------------------------------------------------------------------
-[111] 次の部品のライセンス
+[111] 次の部品のライセンス / License of:
   - ring 0.17.14（Rust、LICENSE-BoringSSL）
 ------------------------------------------------------------------------------
 
@@ -9894,7 +9897,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------------------------------------------------------------------------------
-[112] 次の部品のライセンス
+[112] 次の部品のライセンス / License of:
   - ring 0.17.14（Rust、LICENSE-other-bits）
 ------------------------------------------------------------------------------
 
@@ -9913,7 +9916,7 @@ OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
 CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ------------------------------------------------------------------------------
-[113] 次の部品のライセンス
+[113] 次の部品のライセンス / License of:
   - rustls-pki-types 1.16.0（Rust、LICENSE-APACHE）
 ------------------------------------------------------------------------------
 
@@ -10120,7 +10123,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ------------------------------------------------------------------------------
-[114] 次の部品のライセンス
+[114] 次の部品のライセンス / License of:
   - rustls-pki-types 1.16.0（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -10151,7 +10154,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[115] 次の部品のライセンス
+[115] 次の部品のライセンス / License of:
   - rustls-platform-verifier 0.7.1（Rust、LICENSE-APACHE）
   - serialize-to-javascript 0.1.2（Rust、LICENSE-APACHE）
   - serialize-to-javascript-impl 0.1.2（Rust、LICENSE-APACHE）
@@ -10365,7 +10368,7 @@ Apache License
    limitations under the License.
 
 ------------------------------------------------------------------------------
-[116] 次の部品のライセンス
+[116] 次の部品のライセンス / License of:
   - rustls-platform-verifier 0.7.1（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -10392,7 +10395,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[117] 次の部品のライセンス
+[117] 次の部品のライセンス / License of:
   - rustls-webpki 0.103.17（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -10417,7 +10420,7 @@ The files under third-party/chromium are licensed as described in
 third-party/chromium/LICENSE.
 
 ------------------------------------------------------------------------------
-[118] 次の部品のライセンス
+[118] 次の部品のライセンス / License of:
   - same-file 1.0.6（Rust、LICENSE-MIT）
   - winapi-util 0.1.11（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
@@ -10445,7 +10448,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[119] 次の部品のライセンス
+[119] 次の部品のライセンス / License of:
   - schemars 0.8.22（Rust、LICENSE）
   - schemars 0.9.0（Rust、LICENSE）
   - schemars 1.2.3（Rust、LICENSE）
@@ -10475,7 +10478,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[120] 次の部品のライセンス
+[120] 次の部品のライセンス / License of:
   - scopeguard 1.2.0（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -10506,7 +10509,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[121] 次の部品のライセンス
+[121] 次の部品のライセンス / License of:
   - serde_spanned 1.1.2（Rust、LICENSE-APACHE）
   - toml 1.1.8+spec-1.1.0（Rust、LICENSE-APACHE）
   - toml_datetime 1.1.2+spec-1.1.0（Rust、LICENSE-APACHE）
@@ -10717,7 +10720,7 @@ Apache License
    limitations under the License.
 
 ------------------------------------------------------------------------------
-[122] 次の部品のライセンス
+[122] 次の部品のライセンス / License of:
   - serde_spanned 1.1.2（Rust、LICENSE-MIT）
   - toml 1.1.8+spec-1.1.0（Rust、LICENSE-MIT）
   - toml_datetime 1.1.2+spec-1.1.0（Rust、LICENSE-MIT）
@@ -10746,7 +10749,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[123] 次の部品のライセンス
+[123] 次の部品のライセンス / License of:
   - serde_with 3.24.0（Rust、LICENSE-MIT）
   - serde_with_macros 3.24.0（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
@@ -10778,7 +10781,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[124] 次の部品のライセンス
+[124] 次の部品のライセンス / License of:
   - serialize-to-javascript 0.1.2（Rust、LICENSE-MIT）
   - serialize-to-javascript-impl 0.1.2（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
@@ -10806,7 +10809,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[125] 次の部品のライセンス
+[125] 次の部品のライセンス / License of:
   - sha2 0.10.9（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -10839,7 +10842,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[126] 次の部品のライセンス
+[126] 次の部品のライセンス / License of:
   - simd-adler32 0.3.10（Rust、LICENSE.md）
 ------------------------------------------------------------------------------
 
@@ -10866,7 +10869,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[127] 次の部品のライセンス
+[127] 次の部品のライセンス / License of:
   - siphasher 1.0.4（Rust、COPYING）
 ------------------------------------------------------------------------------
 
@@ -10879,7 +10882,7 @@ http://www.apache.org/licenses/LICENSE-2.0> or the MIT license
 option.
 
 ------------------------------------------------------------------------------
-[128] 次の部品のライセンス
+[128] 次の部品のライセンス / License of:
   - siphasher 1.0.4（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -10902,7 +10905,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[129] 次の部品のライセンス
+[129] 次の部品のライセンス / License of:
   - slab 0.4.12（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -10933,7 +10936,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[130] 次の部品のライセンス
+[130] 次の部品のライセンス / License of:
   - smallvec 1.16.3（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -10964,7 +10967,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[131] 次の部品のライセンス
+[131] 次の部品のライセンス / License of:
   - softbuffer 0.4.8（Rust、LICENSE-APACHE）
 ------------------------------------------------------------------------------
 
@@ -11171,7 +11174,7 @@ Apache License
    limitations under the License.
 
 ------------------------------------------------------------------------------
-[132] 次の部品のライセンス
+[132] 次の部品のライセンス / License of:
   - softbuffer 0.4.8（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -11196,7 +11199,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[133] 次の部品のライセンス
+[133] 次の部品のライセンス / License of:
   - stable_deref_trait 1.2.1（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -11227,7 +11230,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[134] 次の部品のライセンス
+[134] 次の部品のライセンス / License of:
   - string_cache 0.9.0（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -11258,7 +11261,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[135] 次の部品のライセンス
+[135] 次の部品のライセンス / License of:
   - strsim 0.11.1（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -11287,7 +11290,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[136] 次の部品のライセンス
+[136] 次の部品のライセンス / License of:
   - subtle 2.6.1（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -11322,7 +11325,7 @@ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------------------------------------------------------------------------------
-[137] 次の部品のライセンス
+[137] 次の部品のライセンス / License of:
   - synstructure 0.14.0（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -11335,7 +11338,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[138] 次の部品のライセンス
+[138] 次の部品のライセンス / License of:
   - tauri 2.12.4（Rust、LICENSE-MIT）
   - tauri-codegen 2.7.3（Rust、LICENSE-MIT）
   - tauri-macros 2.7.3（Rust、LICENSE-MIT）
@@ -11373,7 +11376,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[139] 次の部品のライセンス
+[139] 次の部品のライセンス / License of:
   - tempfile 3.27.0（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -11404,7 +11407,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[140] 次の部品のライセンス
+[140] 次の部品のライセンス / License of:
   - tendril 0.5.1（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -11435,7 +11438,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[141] 次の部品のライセンス
+[141] 次の部品のライセンス / License of:
   - time 0.3.55（Rust、LICENSE-MIT）
   - time-core 0.1.9（Rust、LICENSE-MIT）
   - time-macros 0.2.32（Rust、LICENSE-MIT）
@@ -11462,7 +11465,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[142] 次の部品のライセンス
+[142] 次の部品のライセンス / License of:
   - tinyvec 1.13.3（Rust、LICENSE-ZLIB.md）
 ------------------------------------------------------------------------------
 
@@ -11479,7 +11482,7 @@ Permission is granted to anyone to use this software for any purpose, including 
 3. This notice may not be removed or altered from any source distribution.
 
 ------------------------------------------------------------------------------
-[143] 次の部品のライセンス
+[143] 次の部品のライセンス / License of:
   - tokio 1.53.3（Rust、LICENSE）
   - tokio-util 0.7.20（Rust、LICENSE）
 ------------------------------------------------------------------------------
@@ -11507,7 +11510,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[144] 次の部品のライセンス
+[144] 次の部品のライセンス / License of:
   - tokio-rustls 0.26.6（Rust、LICENSE-APACHE）
 ------------------------------------------------------------------------------
 
@@ -11714,7 +11717,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ------------------------------------------------------------------------------
-[145] 次の部品のライセンス
+[145] 次の部品のライセンス / License of:
   - tokio-rustls 0.26.6（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -11745,7 +11748,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[146] 次の部品のライセンス
+[146] 次の部品のライセンス / License of:
   - tower 0.5.3（Rust、LICENSE）
   - tower-layer 0.3.3（Rust、LICENSE）
   - tower-service 0.3.3（Rust、LICENSE）
@@ -11778,7 +11781,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[147] 次の部品のライセンス
+[147] 次の部品のライセンス / License of:
   - tower-http 0.6.11（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -11809,7 +11812,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[148] 次の部品のライセンス
+[148] 次の部品のライセンス / License of:
   - tracing 0.1.44（Rust、LICENSE）
   - tracing-core 0.1.36（Rust、LICENSE）
 ------------------------------------------------------------------------------
@@ -11841,7 +11844,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[149] 次の部品のライセンス
+[149] 次の部品のライセンス / License of:
   - try-lock 0.2.5（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -11867,14 +11870,14 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[150] 次の部品のライセンス
+[150] 次の部品のライセンス / License of:
   - typenum 1.20.1（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
 MIT OR Apache-2.0
 
 ------------------------------------------------------------------------------
-[151] 次の部品のライセンス
+[151] 次の部品のライセンス / License of:
   - typenum 1.20.1（Rust、LICENSE-APACHE）
 ------------------------------------------------------------------------------
 
@@ -12081,7 +12084,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ------------------------------------------------------------------------------
-[152] 次の部品のライセンス
+[152] 次の部品のライセンス / License of:
   - typenum 1.20.1（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -12108,7 +12111,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[153] 次の部品のライセンス
+[153] 次の部品のライセンス / License of:
   - unicode-ident 1.0.27（Rust、LICENSE-UNICODE）
 ------------------------------------------------------------------------------
 
@@ -12153,7 +12156,7 @@ dealings in these Data Files or Software without prior written
 authorization of the copyright holder.
 
 ------------------------------------------------------------------------------
-[154] 次の部品のライセンス
+[154] 次の部品のライセンス / License of:
   - unicode-segmentation 1.13.3（Rust、COPYRIGHT）
 ------------------------------------------------------------------------------
 
@@ -12166,7 +12169,7 @@ notice may not be copied, modified, or distributed except
 according to those terms.
 
 ------------------------------------------------------------------------------
-[155] 次の部品のライセンス
+[155] 次の部品のライセンス / License of:
   - untrusted 0.9.0（Rust、LICENSE.txt）
 ------------------------------------------------------------------------------
 
@@ -12185,7 +12188,7 @@ according to those terms.
 // OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ------------------------------------------------------------------------------
-[156] 次の部品のライセンス
+[156] 次の部品のライセンス / License of:
   - urlpattern 0.6.0（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -12212,7 +12215,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[157] 次の部品のライセンス
+[157] 次の部品のライセンス / License of:
   - utf8_iter 1.0.4（Rust、COPYRIGHT）
 ------------------------------------------------------------------------------
 
@@ -12260,7 +12263,7 @@ licensed under the Apache License, Version 2.0 <LICENSE-APACHE> or
 <LICENSE-MIT> or <http://opensource.org/licenses/MIT>, at your option.
 
 ------------------------------------------------------------------------------
-[158] 次の部品のライセンス
+[158] 次の部品のライセンス / License of:
   - utf8_iter 1.0.4（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -12291,7 +12294,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[159] 次の部品のライセンス
+[159] 次の部品のライセンス / License of:
   - uuid 1.28.0（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -12323,7 +12326,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[160] 次の部品のライセンス
+[160] 次の部品のライセンス / License of:
   - want 0.3.2（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -12348,7 +12351,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[161] 次の部品のライセンス
+[161] 次の部品のライセンス / License of:
   - web-time 1.1.0（Rust、LICENSE-APACHE）
 ------------------------------------------------------------------------------
 
@@ -12555,7 +12558,7 @@ Apache License
    limitations under the License.
 
 ------------------------------------------------------------------------------
-[162] 次の部品のライセンス
+[162] 次の部品のライセンス / License of:
   - web-time 1.1.0（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -12582,7 +12585,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[163] 次の部品のライセンス
+[163] 次の部品のライセンス / License of:
   - window-vibrancy 0.8.1（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -12609,7 +12612,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[164] 次の部品のライセンス
+[164] 次の部品のライセンス / License of:
   - windows 0.62.2（Rust、license-apache-2.0）
   - windows-collections 0.3.2（Rust、license-apache-2.0）
   - windows-core 0.62.2（Rust、license-apache-2.0）
@@ -12832,7 +12835,7 @@ Apache License
    limitations under the License.
 
 ------------------------------------------------------------------------------
-[165] 次の部品のライセンス
+[165] 次の部品のライセンス / License of:
   - windows 0.62.2（Rust、license-mit）
   - windows-collections 0.3.2（Rust、license-mit）
   - windows-core 0.62.2（Rust、license-mit）
@@ -12875,7 +12878,7 @@ MIT License
     SOFTWARE
 
 ------------------------------------------------------------------------------
-[166] 次の部品のライセンス
+[166] 次の部品のライセンス / License of:
   - winnow 1.0.4（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -12899,7 +12902,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[167] 次の部品のライセンス
+[167] 次の部品のライセンス / License of:
   - wry 0.57.4（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -12926,7 +12929,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[168] 次の部品のライセンス
+[168] 次の部品のライセンス / License of:
   - zeroize 1.9.2（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -12957,7 +12960,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[169] 次の部品のライセンス
+[169] 次の部品のライセンス / License of:
   - zeroize_derive 1.5.0（Rust、LICENSE-MIT）
 ------------------------------------------------------------------------------
 
@@ -12988,7 +12991,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[170] 次の部品のライセンス
+[170] 次の部品のライセンス / License of:
   - zip 9.10.1（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -13015,7 +13018,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[171] 次の部品のライセンス
+[171] 次の部品のライセンス / License of:
   - zlib-rs 0.6.8（Rust、LICENSE）
 ------------------------------------------------------------------------------
 
@@ -13040,7 +13043,7 @@ freely, subject to the following restrictions:
 3. This notice may not be removed or altered from any source distribution.
 
 ------------------------------------------------------------------------------
-[172] 次の部品のライセンス
+[172] 次の部品のライセンス / License of:
   - react 19.3.0（npm、LICENSE）
   - react-dom 19.3.0（npm、LICENSE）
   - scheduler 0.28.0（npm、LICENSE）
@@ -13069,7 +13072,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-Microsoft WebView2 ローダー（WebView2 SDK の一部。webview2-com-sys がアプリに結び付ける）
+Microsoft WebView2 ローダー（WebView2 SDK の一部。webview2-com-sys がアプリに結び付ける） / Microsoft WebView2 Loader
 ------------------------------------------------------------------------------
 
 Copyright (C) Microsoft Corporation. All rights reserved.

@@ -1,4 +1,5 @@
 import { isTauri } from "./tauriVault";
+import { L } from "./i18n";
 
 /**
  * パソコンに入っているフォントの一覧。フォントそのものは読まず、名前だけを使う
@@ -38,9 +39,9 @@ export async function listFonts(): Promise<LocalFont[]> {
     return tidyFonts(await invoke<LocalFont[]>("list_fonts"));
   }
   const query = browserQuery();
-  if (!query) throw new Error("このブラウザでは一覧を出せません");
+  if (!query) throw new Error(L("このブラウザでは一覧を出せません", "This browser cannot list fonts"));
   const all = tidyFonts((await query.call(globalThis)).map(({ family }) => ({ family, label: family })));
   // 許可を断ると、例外ではなく空で返ることがある
-  if (all.length === 0) throw new Error("フォントを読む許可がありません");
+  if (all.length === 0) throw new Error(L("フォントを読む許可がありません", "No permission to read fonts"));
   return all;
 }

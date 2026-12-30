@@ -1,6 +1,7 @@
 import { keepBom, startsWithBom } from "./bom";
 import { PickerCancelled } from "./fsAccess";
 import { VaultError, isHiddenDirName, type FileStat, type Vault } from "./vault";
+import { L, nativeText } from "./i18n";
 
 /**
  * Tauri（Windows のデスクトップアプリ）での Vault（設計書 8節・8.1節）。
@@ -74,18 +75,18 @@ export async function realFsApi(): Promise<TauriFsApi> {
  * 肝心の理由が埋もれる。番号は Windows のエラー番号（文面は OS の言語で変わるが、番号は変わらない）。
  */
 const OS_REASONS: Record<string, string> = {
-  "5": "書き込みの許可がありません（読み取り専用か、ほかのソフトが守っているフォルダかもしれません）",
-  "32": "ほかのアプリがこのファイルを使っています。少し待ってから、もう一度試してください",
-  "33": "ほかのアプリがこのファイルを使っています。少し待ってから、もう一度試してください",
-  "39": "ディスクに空きがありません。空きを作ってから、もう一度試してください",
-  "112": "ディスクに空きがありません。空きを作ってから、もう一度試してください",
+  get "5"() { return L("書き込みの許可がありません（読み取り専用か、ほかのソフトが守っているフォルダかもしれません）", "No permission to write (the file may be read-only, or the folder may be protected by another program)"); },
+  get "32"() { return L("ほかのアプリがこのファイルを使っています。少し待ってから、もう一度試してください", "Another app is using this file. Wait a moment and try again."); },
+  get "33"() { return L("ほかのアプリがこのファイルを使っています。少し待ってから、もう一度試してください", "Another app is using this file. Wait a moment and try again."); },
+  get "39"() { return L("ディスクに空きがありません。空きを作ってから、もう一度試してください", "The disk is full. Free some space and try again."); },
+  get "112"() { return L("ディスクに空きがありません。空きを作ってから、もう一度試してください", "The disk is full. Free some space and try again."); },
 };
 
 /** 失敗の理由を人に見せる形にする。プラグインは文字列（Rust 側のエラー文）で投げてくる。 */
 export function reason(cause: unknown): string {
   const text = cause instanceof Error ? cause.message || cause.name : String(cause);
   const code = /\(os error (\d+)\)/.exec(text)?.[1];
-  return (code !== undefined && OS_REASONS[code]) || text;
+  return (code !== undefined && OS_REASONS[code]) || nativeText(text);
 }
 
 /** 画像の Blob に付ける種類。付けないと SVG が画像として描かれない（File は拡張子から付く）。 */
@@ -149,7 +150,7 @@ export class TauriVault implements Vault {
     const parts = path.split("/").filter(Boolean);
     for (const part of parts) {
       if (part === ".." || part === "." || part.includes("\\") || part.includes(":")) {
-        throw new VaultError("パスが不正です", path);
+        throw new VaultError(L("パスが不正です", "The path is not valid"), path);
       }
     }
     if (parts.length === 0) return this.root;
@@ -162,7 +163,7 @@ export class TauriVault implements Vault {
     try {
       return await this.fs.exists(abs);
     } catch (cause) {
-      throw new VaultError(`ファイルを確かめられません: ${reason(cause)}`, path, { cause });
+      throw new VaultError(L(`ファイルを確かめられません: ${reason(cause)}`, `Could not check the file: ${reason(cause)}`), path, { cause });
     }
   }
 
@@ -177,7 +178,7 @@ export class TauriVault implements Vault {
       // 直下のファイルだけ。入れ子のフォルダは混ぜない（FakeVault・FsAccessVault と同じ契約）
       return entries.filter((e) => e.isFile).map((e) => e.name);
     } catch (cause) {
-      throw new VaultError(`フォルダを読めません: ${reason(cause)}`, dir, { cause });
+      throw new VaultError(L(`フォルダを読めません: ${reason(cause)}`, `Could not read the folder: ${reason(cause)}`), dir, { cause });
     }
   }
 
@@ -189,7 +190,7 @@ export class TauriVault implements Vault {
       const entries = await this.fs.readDir(abs);
       return entries.filter((e) => e.isDirectory && !isHiddenDirName(e.name)).map((e) => e.name);
     } catch (cause) {
-      throw new VaultError(`フォルダを読めません: ${reason(cause)}`, dir, { cause });
+      throw new VaultError(L(`フォルダを読めません: ${reason(cause)}`, `Could not read the folder: ${reason(cause)}`), dir, { cause });
     }
   }
 
@@ -199,7 +200,7 @@ export class TauriVault implements Vault {
       // 中身をそのまま返す。改行も記法も触らない。
       return await this.fs.readTextFile(abs);
     } catch (cause) {
-      throw new VaultError(`ファイルを開けません: ${reason(cause)}`, path, { cause });
+      throw new VaultError(L(`ファイルを開けません: ${reason(cause)}`, `Could not open the file: ${reason(cause)}`), path, { cause });
     }
   }
 
@@ -209,7 +210,7 @@ export class TauriVault implements Vault {
       const bytes = await this.fs.readFile(abs);
       return new Blob([bytes as BlobPart], { type: mimeOf(path) });
     } catch (cause) {
-      throw new VaultError(`ファイルを開けません: ${reason(cause)}`, path, { cause });
+      throw new VaultError(L(`ファイルを開けません: ${reason(cause)}`, `Could not open the file: ${reason(cause)}`), path, { cause });
     }
   }
 
@@ -218,10 +219,10 @@ export class TauriVault implements Vault {
     try {
       const info = await this.fs.stat(abs);
       // 更新時刻が取れないまま 0 などで返すと、「変わっていない」と読まれて外の変更を見逃す。断る
-      if (info.mtime === null) throw new Error("更新時刻が取れません");
+      if (info.mtime === null) throw new Error(L("更新時刻が取れません", "The modification time is not available"));
       return { mtimeMs: info.mtime.getTime(), size: info.size };
     } catch (cause) {
-      throw new VaultError(`ファイルの状態を確かめられません: ${reason(cause)}`, path, { cause });
+      throw new VaultError(L(`ファイルの状態を確かめられません: ${reason(cause)}`, `Could not check the file: ${reason(cause)}`), path, { cause });
     }
   }
 
@@ -235,7 +236,7 @@ export class TauriVault implements Vault {
     try {
       return await this.fs.watch(abs, onChange, { delayMs: 300, recursive: false });
     } catch (cause) {
-      throw new VaultError(`フォルダの変化を見張れません: ${reason(cause)}`, dir, { cause });
+      throw new VaultError(L(`フォルダの変化を見張れません: ${reason(cause)}`, `Could not watch the folder for changes: ${reason(cause)}`), dir, { cause });
     }
   }
 
@@ -259,13 +260,13 @@ export class TauriVault implements Vault {
   async write(path: string, text: string): Promise<void> {
     const abs = this.abs(path);
     // 作らない。先に確かめて、はっきりした理由を返す
-    if (!(await this.has(abs, path))) throw new VaultError("ファイルがありません", path);
+    if (!(await this.has(abs, path))) throw new VaultError(L("ファイルがありません", "The file does not exist"), path);
     try {
       // create: false は確認と書き込みの隙間の保険（その間に消えても作らず失敗する）。
       // 既定は create: true なので、この指定を外すと「保存のつもりがファイルを作る」になる。
       await this.fs.writeTextFile(abs, keepBom(text, await this.hasBom(abs)), { create: false });
     } catch (cause) {
-      throw new VaultError(`保存できません: ${reason(cause)}`, path, { cause });
+      throw new VaultError(L(`保存できません: ${reason(cause)}`, `Could not save: ${reason(cause)}`), path, { cause });
     }
   }
 
@@ -278,7 +279,7 @@ export class TauriVault implements Vault {
    */
   async create(path: string, text: string): Promise<void> {
     const abs = this.abs(path);
-    if (await this.has(abs, path)) throw new VaultError("同じ名前のファイルがあります", path);
+    if (await this.has(abs, path)) throw new VaultError(L("同じ名前のファイルがあります", "A file with the same name already exists"), path);
     try {
       await this.fs.writeTextFile(abs, text, { createNew: true });
     } catch (cause) {
@@ -290,18 +291,18 @@ export class TauriVault implements Vault {
       } catch {
         // 確かめられなければ、元の理由を出す
       }
-      if (appeared) throw new VaultError("同じ名前のファイルがあります", path, { cause });
-      throw new VaultError(`作成できません: ${reason(cause)}`, path, { cause });
+      if (appeared) throw new VaultError(L("同じ名前のファイルがあります", "A file with the same name already exists"), path, { cause });
+      throw new VaultError(L(`作成できません: ${reason(cause)}`, `Could not create the file: ${reason(cause)}`), path, { cause });
     }
   }
 
   async createDir(path: string): Promise<void> {
     const abs = this.abs(path);
-    if (await this.has(abs, path)) throw new VaultError("同じ名前のフォルダがあります", path);
+    if (await this.has(abs, path)) throw new VaultError(L("同じ名前のフォルダがあります", "A folder with the same name already exists"), path);
     try {
       await this.fs.mkdir(abs);
     } catch (cause) {
-      throw new VaultError(`フォルダを作れません: ${reason(cause)}`, path, { cause });
+      throw new VaultError(L(`フォルダを作れません: ${reason(cause)}`, `Could not create the folder: ${reason(cause)}`), path, { cause });
     }
   }
 
@@ -314,15 +315,15 @@ export class TauriVault implements Vault {
   async rename(from: string, to: string): Promise<void> {
     const a = this.abs(from);
     const b = this.abs(to);
-    if (!(await this.has(a, from))) throw new VaultError("ファイルがありません", from);
+    if (!(await this.has(a, from))) throw new VaultError(L("ファイルがありません", "The file does not exist"), from);
     // 大文字小文字だけを変えるときは、行き先が「ある」と出るのが自分自身。それは通す
     if (a.toLowerCase() !== b.toLowerCase() && (await this.has(b, to))) {
-      throw new VaultError("同じ名前のファイルがあります", to);
+      throw new VaultError(L("同じ名前のファイルがあります", "A file with the same name already exists"), to);
     }
     try {
       await this.fs.rename(a, b);
     } catch (cause) {
-      throw new VaultError(`名前を変えられません: ${reason(cause)}`, from, { cause });
+      throw new VaultError(L(`名前を変えられません: ${reason(cause)}`, `Could not rename: ${reason(cause)}`), from, { cause });
     }
   }
 
@@ -330,7 +331,7 @@ export class TauriVault implements Vault {
     try {
       await this.fs.trash(this.abs(path));
     } catch (cause) {
-      throw new VaultError(`削除できません: ${reason(cause)}`, path, { cause });
+      throw new VaultError(L(`削除できません: ${reason(cause)}`, `Could not delete: ${reason(cause)}`), path, { cause });
     }
   }
 }
@@ -386,7 +387,7 @@ export async function createWorkTauri(name: string): Promise<TauriVault> {
     directory: true,
     multiple: false,
     recursive: true,
-    title: `「${name}」を置く場所を選んでください`,
+    title: L(`「${name}」を置く場所を選んでください`, `Choose where to put “${name}”`),
     // 取れなくても、窓が前回の場所で開くだけ
     defaultPath: await documentDir().catch(() => undefined),
   });

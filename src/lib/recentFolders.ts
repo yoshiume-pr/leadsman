@@ -17,6 +17,7 @@
 import { vaultFromHandle } from "./fsAccess";
 import { isTauri, openVaultTauriAt } from "./tauriVault";
 import type { Vault } from "./vault";
+import { L } from "./i18n";
 
 export const RECENT_KEY = "editor.recentFolders";
 export const RECENT_DB = "editor-recent";
@@ -41,7 +42,7 @@ export interface RecentFolder {
  */
 export class RecentUnavailable extends Error {
   constructor(target: string) {
-    super(`フォルダが見つかりません（または開く許可が切れました）: ${target}`);
+    super(L(`フォルダが見つかりません（または開く許可が切れました）: ${target}`, `The folder was not found (or permission to open it has expired): ${target}`));
     this.name = "RecentUnavailable";
   }
 }
@@ -246,7 +247,7 @@ export function createHandleBackend(deps: {
         if (!granted) granted = (await handle.requestPermission(opts)) === "granted";
         if (!granted) {
           // 項目は残す（押し直せば、もう一度許可を訊ける）
-          throw new Error(`フォルダを開く許可が得られませんでした: ${record.name}`);
+          throw new Error(L(`フォルダを開く許可が得られませんでした: ${record.name}`, `Permission to open the folder was not granted: ${record.name}`));
         }
         // 許可があっても、フォルダが消えていればここで落ちる
         await handle.values().next();
@@ -276,7 +277,7 @@ export function createIdbStore(factory: IDBFactory | undefined = safeIndexedDb()
       };
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => reject(req.error);
-      req.onblocked = () => reject(new Error("IndexedDB が開けません"));
+      req.onblocked = () => reject(new Error(L("IndexedDB が開けません", "Could not open IndexedDB")));
     });
   // 一回ごとに開いて閉じる（開きっぱなしにすると、別の窓の版上げを止める）
   const run = async <T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> => {

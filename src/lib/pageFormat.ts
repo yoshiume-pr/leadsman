@@ -1,4 +1,5 @@
 import { MAX_CHARS_PER_LINE } from "./manuscriptStyle";
+import { L } from "./i18n";
 /**
  * （別の道具から写した。2026-09-19。
  *  写しであって共有ではない。こちらで自由に変えてよい。）
@@ -43,11 +44,11 @@ export const FREE_FORMAT_ID = "free";
 export const NAROU_FORMAT_ID = "narou";
 
 export const PAGE_FORMATS: PageFormat[] = [
-  { id: "free", label: "指定なし", charsPerLine: 0, linesPerPage: 0 },
-  { id: "bunko", label: "文庫判", charsPerLine: 40, linesPerPage: 16 },
-  { id: "shinsho", label: "新書判", charsPerLine: 41, linesPerPage: 17 },
-  { id: "tankobon", label: "単行本（四六判）", charsPerLine: 43, linesPerPage: 18 },
-  { id: "submission", label: "応募原稿（40字×30行）", charsPerLine: 40, linesPerPage: 30 },
+  { id: "free", get label() { return L("指定なし", "No page format"); }, charsPerLine: 0, linesPerPage: 0 },
+  { id: "bunko", get label() { return L("文庫判", "Bunko paperback"); }, charsPerLine: 40, linesPerPage: 16 },
+  { id: "shinsho", get label() { return L("新書判", "Shinsho paperback"); }, charsPerLine: 41, linesPerPage: 17 },
+  { id: "tankobon", get label() { return L("単行本（四六判）", "Hardcover (Shirokuban)"); }, charsPerLine: 43, linesPerPage: 18 },
+  { id: "submission", get label() { return L("応募原稿（40字×30行）", "Submission (40 × 30)"); }, charsPerLine: 40, linesPerPage: 30 },
 ];
 
 /**
@@ -59,8 +60,8 @@ export const PAGE_FORMATS: PageFormat[] = [
  * サイトの作りが変われば、測り直してここだけ直す。
  */
 export const SITE_FORMATS: PageFormat[] = [
-  { id: NAROU_FORMAT_ID, label: "小説家になろう（37字）", charsPerLine: 37, linesPerPage: 0, site: { widthPx: 600, fontPx: 16, lineHeight: 1.8 } },
-  { id: "kakuyomu", label: "カクヨム（38字）", charsPerLine: 38, linesPerPage: 0, site: { widthPx: 665, fontPx: 17.5, lineHeight: 1.8 } },
+  { id: NAROU_FORMAT_ID, get label() { return L("小説家になろう（37字）", "Shosetsuka ni Naro (37)"); }, charsPerLine: 37, linesPerPage: 0, site: { widthPx: 600, fontPx: 16, lineHeight: 1.8 } },
+  { id: "kakuyomu", get label() { return L("カクヨム（38字）", "Kakuyomu (38)"); }, charsPerLine: 38, linesPerPage: 0, site: { widthPx: 665, fontPx: 17.5, lineHeight: 1.8 } },
 ];
 
 /** その書字方向で選べる判型。投稿サイトの幅は横書きのときだけ。 */

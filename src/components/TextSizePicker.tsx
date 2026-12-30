@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { TEXT_SIZE_PRESETS, presetOf, type TextSizePreset } from "../lib/displayPrefs";
+import { L } from "../lib/i18n";
 
 /**
  * 上の帯の「文字 小・中・大・特大」。画面と本文の文字をまとめて大きくする（lib/displayPrefs.ts）。
@@ -25,10 +26,10 @@ export default function TextSizePicker({
       className="tgl seg"
       role="radiogroup"
       aria-labelledby={labelId}
-      title="文字の大きさ（Ctrl＋＋ / Ctrl＋－ / Ctrl＋0 でも変えられる）"
+      title={L("文字の大きさ（Ctrl＋＋ / Ctrl＋－ / Ctrl＋0 でも変えられる）", "Text size (also Ctrl + plus / Ctrl + minus / Ctrl+0)")}
     >
       <span className="tgl-label" id={labelId}>
-        文字<span className="vh">の大きさ</span>
+        {L("文字", "Text")}<span className="vh">{L("の大きさ", " size")}</span>
         {current ? null : <span style={{ marginLeft: "0.4em", fontWeight: 400 }}>{Math.round(uiScale * 100)}%</span>}
       </span>
       <span className="tgl-track">

@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
-import type { BackupEntry } from "../lib/backup";
+import { whyLabel, type BackupEntry } from "../lib/backup";
+import { L } from "../lib/i18n";
 
 const when = (d: Date) =>
   `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
@@ -36,8 +37,8 @@ export default function HistoryDialog({
   return (
     <dialog ref={ref} className="settings history" aria-labelledby={titleId} onClose={onClose}>
       <div className="settings-head">
-        <h2 id={titleId}>前の版{fileName ? `：${fileName}` : ""}</h2>
-        <button type="button" onClick={onClose}>閉じる</button>
+        <h2 id={titleId}>{L("前の版", "Earlier versions")}{fileName ? L(`：${fileName}`, `: ${fileName}`) : ""}</h2>
+        <button type="button" onClick={onClose}>{L("閉じる", "Close")}</button>
       </div>
       {/* 開くたびに読み直す（閉じている間は中身を持たない） */}
       {open ? <Versions load={load} read={read} onRestore={onRestore} /> : null}
@@ -65,11 +66,11 @@ function Versions({
     try {
       const text = await read(name);
       if (wanted.current !== name) return;
-      if (text === null) throw new Error("ファイルが見つかりません");
+      if (text === null) throw new Error(L("ファイルが見つかりません", "The file was not found"));
       setChosen({ name, text: text.replace(/\r\n/g, "\n") });
       setError(null);
     } catch (e) {
-      if (wanted.current === name) setError(`この版を読めませんでした: ${e instanceof Error ? e.message : String(e)}`);
+      if (wanted.current === name) setError(L(`この版を読めませんでした: ${e instanceof Error ? e.message : String(e)}`, `Could not read this version: ${e instanceof Error ? e.message : String(e)}`));
     }
   };
 
@@ -81,40 +82,40 @@ function Versions({
       if (all[0]) await choose(all[0].name);
     } catch (e) {
       setEntries([]);
-      setError(`控えを読めませんでした: ${e instanceof Error ? e.message : String(e)}`);
+      setError(L(`控えを読めませんでした: ${e instanceof Error ? e.message : String(e)}`, `Could not read the backups: ${e instanceof Error ? e.message : String(e)}`));
     }
   });
   useEffect(() => {
     void start.current();
   }, []);
 
-  if (entries === null) return <p className="settings-body" role="status">読み込み中…</p>;
+  if (entries === null) return <p className="settings-body" role="status">{L("読み込み中…", "Loading…")}</p>;
   return (
     <>
       <div className="settings-body">
         {error ? <p role="alert" style={{ margin: 0, color: "#a32d2d" }}>{error}</p> : null}
         {entries.length === 0 ? (
-          <p className="hint">この話の控えはまだありません。書き直して保存すると、それまでの本文がここに残ります。</p>
+          <p className="hint">{L("この話の控えはまだありません。書き直して保存すると、それまでの本文がここに残ります。", "There are no backups of this chapter yet. When you rewrite and save, the previous text is kept here.")}</p>
         ) : (
           <div className="history-panes">
-            <ul aria-label="控えの一覧">
+            <ul aria-label={L("控えの一覧", "List of backups")}>
               {entries.map((e) => (
                 <li key={e.name}>
                   <button type="button" aria-pressed={chosen?.name === e.name} onClick={() => void choose(e.name)}>
-                    <b>{when(e.at)}</b>　{e.chars.toLocaleString()}字
-                    <small>{e.why}</small>
+                    <b>{when(e.at)}</b>　{e.chars.toLocaleString()}{L("字", " chars")}
+                    <small>{whyLabel(e.why)}</small>
                   </button>
                 </li>
               ))}
             </ul>
-            <textarea aria-label="選んだ版の本文" readOnly spellCheck={false} value={chosen?.text ?? ""} />
+            <textarea lang="ja" aria-label={L("選んだ版の本文", "Text of the selected version")} readOnly spellCheck={false} value={chosen?.text ?? ""} />
           </div>
         )}
       </div>
       <div className="settings-foot">
-        <p className="hint">戻す前の、いまの本文も控えに残ります。</p>
+        <p className="hint">{L("戻す前の、いまの本文も控えに残ります。", "The current text is also backed up before restoring.")}</p>
         <button type="button" disabled={chosen === null} onClick={() => chosen && onRestore(chosen.text)}>
-          この版に戻す
+          {L("この版に戻す", "Restore this version")}
         </button>
       </div>
     </>

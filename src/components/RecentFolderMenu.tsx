@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, useId } from "react";
 import { recentText, type RecentFolder } from "../lib/recentFolders";
+import { L } from "../lib/i18n";
 
 /**
  * 「フォルダを変える」と、その右の ▾（最近開いたフォルダの一覧）。二つで一つのボタンに見せる。
@@ -9,8 +10,8 @@ import { recentText, type RecentFolder } from "../lib/recentFolders";
  * 中では ↑↓ Enter。ブラウザの既定のボタンの見た目を変えない（隣のボタンと並べて浮かないように）。
  */
 
-const OTHER = "別のフォルダを選ぶ…";
-const NEW_WORK = "新しい作品を始める…";
+const OTHER = () => L("別のフォルダを選ぶ…", "Choose another folder…");
+const NEW_WORK = () => L("新しい作品を始める…", "Start a new work…");
 
 interface Row {
   key: string;
@@ -63,8 +64,8 @@ export default function RecentFolderMenu({
       checked: r.id === currentId,
       run: () => onChoose(r.id),
     })),
-    { key: "\0other", text: OTHER, checked: false, run: onChange },
-    { key: "\0new", text: NEW_WORK, checked: false, run: onNewWork },
+    { key: "\0other", text: OTHER(), checked: false, run: onChange },
+    { key: "\0new", text: NEW_WORK(), checked: false, run: onNewWork },
   ];
   // 矢印で止まれるのは押せる行だけ（いま開いている行は飛ばす）
   const enabled = rows.map((r, i) => (r.checked ? -1 : i)).filter((i) => i >= 0);
@@ -125,12 +126,12 @@ export default function RecentFolderMenu({
   return (
     <span ref={rootRef} style={{ position: "relative", display: "inline-flex" }}>
       <button onClick={onChange} style={{ borderTopRightRadius: 0, borderBottomRightRadius: 0 }}>
-        フォルダを変える
+        {L("フォルダを変える", "Change folder")}
       </button>
       <button
         ref={toggleRef}
-        aria-label="最近開いたフォルダ"
-        title="最近開いたフォルダ"
+        aria-label={L("最近開いたフォルダ", "Recent folders")}
+        title={L("最近開いたフォルダ", "Recent folders")}
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => (open ? close(false) : show())}
@@ -145,14 +146,14 @@ export default function RecentFolderMenu({
         <div
           ref={menuRef}
           role="menu"
-          aria-label="最近開いたフォルダ"
+          aria-label={L("最近開いたフォルダ", "Recent folders")}
           tabIndex={-1}
           aria-activedescendant={rows[active] ? `${idBase}-${active}` : undefined}
           onKeyDown={onMenuKey}
           style={menuStyle}
         >
           {recents.length === 0 ? (
-            <div style={{ padding: "4px 12px", color: "#5f5c55" }}>最近開いたフォルダはまだありません</div>
+            <div style={{ padding: "4px 12px", color: "#5f5c55" }}>{L("最近開いたフォルダはまだありません", "No recent folders yet")}</div>
           ) : null}
           {rows.map((row, i) => (
             <div key={row.key}>

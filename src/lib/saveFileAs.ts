@@ -1,4 +1,5 @@
 import { isTauri } from "./tauriVault";
+import { L } from "./i18n";
 
 /** 保存した先。label は画面に出す名前、ref は Vault.locate に渡す実体（パスかハンドル）。 */
 export interface SavedFile {
@@ -64,10 +65,10 @@ export async function saveFileAs(
 export function saveTextCopy(text: string, fileName: string, dirHint?: string): Promise<SavedFile | null> {
   const ext = /\.md$/i.test(fileName) ? "md" : "txt";
   const mime = ext === "md" ? "text/markdown" : "text/plain";
-  return saveFileAs(new TextEncoder().encode(text), fileName, { description: "テキスト", mime, ext }, dirHint);
+  return saveFileAs(new TextEncoder().encode(text), fileName, { description: L("テキスト", "Text"), mime, ext }, dirHint);
 }
 
 /** 「第03話_波.txt」→「第03話_波_写し.txt」 */
 export function copyNameOf(fileName: string): string {
-  return fileName.replace(/(\.[^.]+)?$/, (ext) => `_写し${ext}`);
+  return fileName.replace(/(\.[^.]+)?$/, (ext) => L(`_写し${ext}`, `_copy${ext}`));
 }

@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { L } from "../lib/i18n";
 
 /**
  * 上の帯の「その他」。たまにしか使わない操作をここへ畳み、帯を本文の邪魔にしない
@@ -44,7 +45,7 @@ export default function MoreMenu({ children }: { children: ReactNode }) {
       }}
     >
       <button ref={button} type="button" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(!open)}>
-        その他 <span aria-hidden>▾</span>
+        {L("その他", "More")} <span aria-hidden>▾</span>
       </button>
       {open ? (
         <div
@@ -52,7 +53,7 @@ export default function MoreMenu({ children }: { children: ReactNode }) {
           id={panelId}
           className="more-panel"
           role="group"
-          aria-label="その他の操作"
+          aria-label={L("その他の操作", "More actions")}
           // 窓（dialog）を開く操作を押したら箱は閉じる。開いたままだと、窓の後ろに箱が残って見える
           onClick={(e) => {
             if ((e.target as Element).closest('[aria-haspopup="dialog"]')) setOpen(false);

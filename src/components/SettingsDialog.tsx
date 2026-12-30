@@ -23,6 +23,8 @@ import {
   type DisplayPrefs,
 } from "../lib/displayPrefs";
 import { FONT_OPTIONS, WEIGHT_OPTIONS, localFamilyOf, localFontId, type FontId, type FontWeightId } from "../lib/manuscriptStyle";
+import { L, nativeText } from "../lib/i18n";
+import LanguageSwitch from "./LanguageSwitch";
 
 /**
  * 設定画面。上の帯の「文字 小・中・大・特大」より細かく決める（2026-11-03 作者）。
@@ -79,7 +81,7 @@ export default function SettingsDialog({
       setFonts(await listFonts());
       setFontError(null);
     } catch (e) {
-      setFontError(`フォントの一覧を出せませんでした: ${e instanceof Error ? e.message : String(e)}`);
+      setFontError(L(`フォントの一覧を出せませんでした: ${nativeText(e instanceof Error ? e.message : String(e))}`, `Could not list the fonts: ${nativeText(e instanceof Error ? e.message : String(e))}`));
     }
   };
   const loadFontsRef = useRef(loadFonts);
@@ -90,7 +92,7 @@ export default function SettingsDialog({
   const chosen = localFamilyOf(font);
   const localFonts =
     chosen !== null && !fonts?.some((f) => f.family === chosen)
-      ? [{ family: chosen, label: fonts ? `${chosen}（このパソコンにありません）` : chosen }, ...(fonts ?? [])]
+      ? [{ family: chosen, label: fonts ? L(`${chosen}（このパソコンにありません）`, `${chosen} (not on this computer)`) : chosen }, ...(fonts ?? [])]
       : (fonts ?? []);
 
   const set = (patch: Partial<DisplayPrefs>) => onChange({ ...prefs, ...patch });
@@ -98,16 +100,23 @@ export default function SettingsDialog({
   return (
     <dialog ref={ref} className="settings" aria-labelledby={titleId} onClose={onClose}>
       <div className="settings-head">
-        <h2 id={titleId}>設定</h2>
+        <h2 id={titleId}>{L("設定", "Settings")}</h2>
         <button type="button" onClick={onClose}>
-          閉じる
+          {L("閉じる", "Close")}
         </button>
       </div>
 
       <div className="settings-body">
         <fieldset>
-          <legend>画面の文字の大きさ</legend>
-          <div className="row" role="radiogroup" aria-label="決まった大きさ">
+          <div className="row">
+            <LanguageSwitch />
+          </div>
+          <p className="hint">{L("画面の言葉だけが替わります。原稿とファイルの名前は変わりません。", "Changes only the interface. Your manuscript and file names are not affected.")}</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>{L("画面の文字の大きさ", "Interface text size")}</legend>
+          <div className="row" role="radiogroup" aria-label={L("決まった大きさ", "Preset sizes")}>
             {TEXT_SIZE_PRESETS.map((p) => (
               <label key={p.id} style={{ display: "inline-flex", alignItems: "center", gap: "0.3em" }}>
                 <input
@@ -116,14 +125,14 @@ export default function SettingsDialog({
                   checked={current?.id === p.id}
                   onChange={() => onChange(withPreset(prefs, p))}
                 />
-                {p.label}（{Math.round(p.scale * 100)}%）
+                {p.label}{L("（", " (")}{Math.round(p.scale * 100)}{L("%）", "%)")}
               </label>
             ))}
           </div>
           <div className="row">
             <input
               type="range"
-              aria-label="画面の文字の倍率"
+              aria-label={L("画面の文字の倍率", "Interface text scale")}
               min={UI_SCALE_MIN}
               max={UI_SCALE_MAX}
               step={UI_SCALE_STEP}
@@ -133,29 +142,29 @@ export default function SettingsDialog({
             />
             <output>{Math.round(prefs.uiScale * 100)}%</output>
           </div>
-          <p className="hint">Ctrl＋＋ / Ctrl＋－ で一段ずつ、Ctrl＋0 で「中」に戻ります。</p>
+          <p className="hint">{L("Ctrl＋＋ / Ctrl＋－ で一段ずつ、Ctrl＋0 で「中」に戻ります。", "Ctrl + plus / Ctrl + minus changes the size one step at a time. Ctrl+0 goes back to “M”.")}</p>
         </fieldset>
 
         <fieldset>
-          <legend>本文の文字の大きさ</legend>
+          <legend>{L("本文の文字の大きさ", "Manuscript text size")}</legend>
           <label className="row" style={{ gap: "0.4em" }}>
             <input
               type="checkbox"
               checked={followBody}
               onChange={(e) => set({ bodyPx: e.target.checked ? null : bodyPxOf(prefs) })}
             />
-            画面の文字の大きさに合わせる
+            {L("画面の文字の大きさに合わせる", "Follow the interface text size")}
           </label>
           <div className="row">
             <input
               type="range"
-              aria-label="本文の文字の大きさ"
+              aria-label={L("本文の文字の大きさ", "Manuscript text size")}
               min={BODY_PX_MIN}
               max={BODY_PX_MAX}
               step={1}
               disabled={followBody}
               value={bodyPxOf(prefs)}
-              aria-valuetext={`${bodyPxOf(prefs)}ピクセル`}
+              aria-valuetext={L(`${bodyPxOf(prefs)}ピクセル`, `${bodyPxOf(prefs)} pixels`)}
               onChange={(e) => set({ bodyPx: clampBodyPx(Number(e.target.value)) })}
             />
             <output>{bodyPxOf(prefs)}px</output>
@@ -163,18 +172,18 @@ export default function SettingsDialog({
         </fieldset>
 
         <fieldset>
-          <legend>本文の書体</legend>
+          <legend>{L("本文の書体", "Manuscript font")}</legend>
           <div className="row">
             <label style={{ display: "inline-flex", alignItems: "center", gap: "0.4em" }}>
-              書体
+              {L("書体", "Font")}
               <select value={font} onChange={(e) => onFont(e.target.value as FontId)}>
-                <optgroup label="付属">
+                <optgroup label={L("付属", "Included")}>
                   {FONT_OPTIONS.map((f) => (
                     <option key={f.id} value={f.id}>{f.label}</option>
                   ))}
                 </optgroup>
                 {localFonts.length > 0 ? (
-                  <optgroup label="このパソコンのフォント">
+                  <optgroup label={L("このパソコンのフォント", "Fonts on this computer")}>
                     {localFonts.map((f) => (
                       <option key={f.family} value={localFontId(f.family)}>{f.label}</option>
                     ))}
@@ -183,7 +192,7 @@ export default function SettingsDialog({
               </select>
             </label>
             <label style={{ display: "inline-flex", alignItems: "center", gap: "0.4em" }}>
-              太さ
+              {L("太さ", "Weight")}
               <select value={fontWeight} onChange={(e) => onFontWeight(e.target.value as FontWeightId)}>
                 {WEIGHT_OPTIONS.map((w) => (
                   <option key={w.id} value={w.id}>{w.label}</option>
@@ -192,42 +201,41 @@ export default function SettingsDialog({
             </label>
           </div>
           {!isTauri() && fonts === null && canListFonts() ? (
-            <button type="button" onClick={() => void loadFonts()}>このパソコンのフォントも選ぶ</button>
+            <button type="button" onClick={() => void loadFonts()}>{L("このパソコンのフォントも選ぶ", "Also choose from fonts on this computer")}</button>
           ) : null}
           {fontError ? <p role="alert" style={{ margin: 0, color: "#a32d2d" }}>{fontError}</p> : null}
           <p className="hint">
-            編集面とプレビューの両方に効きます。Windows に入れたフォントも選べます。
-            フォントによっては、縦書きで句読点や記号の位置がずれます。
+            {L("編集面とプレビューの両方に効きます。Windows に入れたフォントも選べます。フォントによっては、縦書きで句読点や記号の位置がずれます。", "Applies to both the editor and the preview. Fonts installed in Windows can be used too. With some fonts, punctuation is misplaced in vertical text.")}
           </p>
         </fieldset>
 
         <fieldset>
-          <legend>本文の行間</legend>
+          <legend>{L("本文の行間", "Manuscript line spacing")}</legend>
           <div className="row">
             <input
               type="range"
-              aria-label="本文の行間"
+              aria-label={L("本文の行間", "Manuscript line spacing")}
               min={LINE_HEIGHT_MIN}
               max={LINE_HEIGHT_MAX}
               step={LINE_HEIGHT_STEP}
               value={prefs.lineHeight}
-              aria-valuetext={`文字の${prefs.lineHeight.toFixed(1)}倍`}
+              aria-valuetext={L(`文字の${prefs.lineHeight.toFixed(1)}倍`, `${prefs.lineHeight.toFixed(1)} times the text size`)}
               onChange={(e) => set({ lineHeight: clampLineHeight(Number(e.target.value)) })}
             />
             <output>{prefs.lineHeight.toFixed(1)}</output>
           </div>
-          <p className="hint">編集面だけに効きます。プレビューは判型どおりの組みのままです。</p>
+          <p className="hint">{L("編集面だけに効きます。プレビューは判型どおりの組みのままです。", "Applies only to the editor. The preview keeps the spacing of its page format.")}</p>
         </fieldset>
 
         <fieldset>
-          <legend>見やすさ</legend>
+          <legend>{L("見やすさ", "Readability")}</legend>
           <label className="row" style={{ gap: "0.4em" }}>
             <input
               type="checkbox"
               checked={prefs.highContrast}
               onChange={(e) => set({ highContrast: e.target.checked })}
             />
-            高コントラスト（灰色の字を黒にする）
+            {L("高コントラスト（灰色の字を黒にする）", "High contrast (gray text becomes black)")}
           </label>
           <label className="row" style={{ gap: "0.4em" }}>
             <input
@@ -235,36 +243,36 @@ export default function SettingsDialog({
               checked={prefs.reduceMotion}
               onChange={(e) => set({ reduceMotion: e.target.checked })}
             />
-            動きを減らす（切り替えのアニメーションを止める）
+            {L("動きを減らす（切り替えのアニメーションを止める）", "Reduce motion (no animation when switching)")}
           </label>
         </fieldset>
 
         <fieldset>
-          <legend>キーボード</legend>
+          <legend>{L("キーボード", "Keyboard")}</legend>
           <ul className="hint" style={{ margin: 0, paddingLeft: "1.2em", lineHeight: 1.7 }}>
-            <li>Ctrl＋S：保存　／　Ctrl＋N：新規作成</li>
-            <li>Ctrl＋Z：戻る　／　Ctrl＋Y：進む</li>
-            <li>Ctrl＋F・Ctrl＋H：検索と置換　／　F3・Shift＋F3：次へ・前へ</li>
-            <li>一覧の話の上で F2：名前を変える　／　Delete：削除</li>
-            <li>Ctrl＋＋ / Ctrl＋－ / Ctrl＋0：文字の大きさ</li>
-            <li>左の欄の幅・行の長さのつかみ：Tab で選んで矢印キー（Home で元に戻す）</li>
+            <li>{L("Ctrl＋S：保存　／　Ctrl＋N：新規作成", "Ctrl+S: save  /  Ctrl+N: new chapter")}</li>
+            <li>{L("Ctrl＋Z：戻る　／　Ctrl＋Y：進む", "Ctrl+Z: undo  /  Ctrl+Y: redo")}</li>
+            <li>{L("Ctrl＋F・Ctrl＋H：検索と置換　／　F3・Shift＋F3：次へ・前へ", "Ctrl+F or Ctrl+H: find and replace  /  F3 and Shift+F3: next and previous")}</li>
+            <li>{L("一覧の話の上で F2：名前を変える　／　Delete：削除", "On a chapter in the list, F2: rename  /  Delete: delete")}</li>
+            <li>{L("Ctrl＋＋ / Ctrl＋－ / Ctrl＋0：文字の大きさ", "Ctrl + plus / Ctrl + minus / Ctrl+0: text size")}</li>
+            <li>{L("左の欄の幅・行の長さのつかみ：Tab で選んで矢印キー（Home で元に戻す）", "Handles for the left column and the line length: reach them with Tab, then use the arrow keys (Home resets)")}</li>
           </ul>
         </fieldset>
 
         <fieldset>
-          <legend>書き方</legend>
-          <p className="hint">本文に次のように書くと、プレビューと Word への書き出しに反映されます。</p>
+          <legend>{L("書き方", "Notation")}</legend>
+          <p className="hint">{L("本文に次のように書くと、プレビューと Word への書き出しに反映されます。", "Write these in your text and they show in the preview and the Word export.")}</p>
           <dl className="notation">
             <dt><code>｜灯台《とうだい》</code></dt>
-            <dd>ルビ。漢字だけなら ｜ を省いて <code>灯台《とうだい》</code> でもよい</dd>
+            <dd>{L("ルビ。漢字だけなら ｜ を省いて", "Ruby (reading aid above the text). For kanji alone you can leave out ｜ and write")} <code>灯台《とうだい》</code> {L("でもよい", " ")}</dd>
             <dt><code>《《強く》》</code></dt>
-            <dd>傍点（カクヨムの書き方）。プレビューと Word で字の横に点が付く</dd>
-            <dt><code># 見出し</code></dt>
-            <dd>見出し。<code>##</code> は小さい見出し（# のあとに半角の空白）</dd>
+            <dd>{L("傍点（カクヨムの書き方）。プレビューと Word で字の横に点が付く", "Emphasis dots (Kakuyomu notation). Dots appear beside the characters in the preview and Word.")}</dd>
+            <dt><code>{L("# 見出し", "# Heading")}</code></dt>
+            <dd>{L("見出し。", "Heading. ")}<code>##</code> {L("は小さい見出し（# のあとに半角の空白）", "is a smaller heading (put a space after #)")}</dd>
             <dt><code>---</code></dt>
-            <dd>場面の切れ目。Word では空行一つになる</dd>
+            <dd>{L("場面の切れ目。Word では空行一つになる", "Scene break. Becomes one blank line in Word.")}</dd>
             <dt><code>［＃挿絵（海.jpg）入る］</code></dt>
-            <dd>挿絵。画像は作品の <code>images</code> フォルダに置く。Word には入らない</dd>
+            <dd>{L("挿絵。画像は作品の", "Illustration. Put the image in the ")} <code>images</code> {L("フォルダに置く。Word には入らない", "folder of the work. Not included in Word.")}</dd>
           </dl>
         </fieldset>
 
@@ -275,10 +283,10 @@ export default function SettingsDialog({
 
       <div className="settings-foot">
         <button type="button" onClick={() => onChange({ ...DEFAULT_DISPLAY_PREFS })}>
-          既定に戻す
+          {L("既定に戻す", "Reset to defaults")}
         </button>
         <button type="button" onClick={onClose}>
-          閉じる
+          {L("閉じる", "Close")}
         </button>
       </div>
     </dialog>

@@ -23,5 +23,5 @@ pub fn run() {
         )
         .invoke_handler(tauri::generate_handler![trash::move_to_trash, fonts::list_fonts])
         .run(tauri::generate_context!())
-        .expect("執筆エディタの起動に失敗しました");
+        .expect("Leadsmanの起動に失敗しました");
 }

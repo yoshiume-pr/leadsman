@@ -5,6 +5,7 @@ import type { Vault } from "../vault";
 import { buildDocx, type DocxMeta, type DocxStats } from "./build";
 import { validateLayout, type DocxLayout } from "./layout";
 import { dropLeadingTitle, joinManuscripts, manuscriptToParagraphs } from "./manuscript";
+import { L, count } from "../i18n";
 
 /**
  * 書き出しの段取り：原稿を集める → つなぐ → 段落にする → .docx にする。
@@ -33,18 +34,18 @@ export function exportManuscript(
   // 表紙に題を出すなら、原稿の頭の題は二度出さない
   if (meta.coverPage) text = dropLeadingTitle(text, meta.title);
   const { paras, stats: ms } = manuscriptToParagraphs(text);
-  if (paras.length === 0) throw new Error("書き出す本文がありません");
+  if (paras.length === 0) throw new Error(L("書き出す本文がありません", "There is no text to export"));
   const { bytes, stats } = buildDocx(paras, meta, layout, now);
   const notes: string[] = [];
   if (stats.halfWidth > 0) {
     notes.push(
       meta.fullWidth
-        ? `半角の英数字・記号 ${stats.halfWidth} 字を全角に直しました`
-        : `半角の英数字・記号が ${stats.halfWidth} 字あります（縦組では横に寝ます）`
+        ? L(`半角の英数字・記号 ${stats.halfWidth} 字を全角に直しました`, `Converted ${count(stats.halfWidth, "half-width letter, digit or symbol", "half-width letters, digits and symbols")} to full-width`)
+        : L(`半角の英数字・記号が ${stats.halfWidth} 字あります（縦組では横に寝ます）`, `There are ${count(stats.halfWidth, "half-width letter, digit or symbol", "half-width letters, digits and symbols")} (they lie on their side in vertical text)`)
     );
   }
-  if (ms.droppedIllustrations > 0) notes.push(`挿絵の行 ${ms.droppedIllustrations} 行は入れていません`);
-  if (meta.penName.trim() === "") notes.push("筆名が空です（文書のプロパティの作成者も空になります）");
+  if (ms.droppedIllustrations > 0) notes.push(L(`挿絵の行 ${ms.droppedIllustrations} 行は入れていません`, `${count(ms.droppedIllustrations, "illustration line")} left out`));
+  if (meta.penName.trim() === "") notes.push(L("筆名が空です（文書のプロパティの作成者も空になります）", "The pen name is empty (the author in the document properties will be empty too)"));
   return { bytes, stats, notes };
 }
 
@@ -63,7 +64,7 @@ export async function readFolderTexts(
   for (const f of files) {
     const text = open && open.fileName === f ? open.text : await vault.read(episodePath(dir, f));
     // 文字化けしたまま応募用の原稿に入れない
-    if (looksUndecodable(text)) throw new Error(`${f} は文字コードが UTF-8 ではないので、書き出せません。開いて UTF-8 の写しを作り、元のファイルは別のフォルダへ移してください`);
+    if (looksUndecodable(text)) throw new Error(L(`${f} は文字コードが UTF-8 ではないので、書き出せません。開いて UTF-8 の写しを作り、元のファイルは別のフォルダへ移してください`, `${f} is not UTF-8 text, so it cannot be exported. Open it, make a UTF-8 copy, and move the original to another folder.`));
     texts.push(text);
   }
   return { texts, files };
@@ -77,7 +78,7 @@ export function docxFileName(title: string): string {
     // eslint-disable-next-line no-control-regex
     .replace(/[\x00-\x1f]/g, "")
     .replace(/[. ]+$/, "");
-  return `${safe || "原稿"}.docx`;
+  return L(`${safe || "原稿"}.docx`, `${safe || "manuscript"}.docx`);
 }
 
 /**

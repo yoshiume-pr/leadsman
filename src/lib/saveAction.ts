@@ -1,3 +1,5 @@
+import { L } from "./i18n";
+
 /**
  * 「保存」ボタンまわりの純粋な判断。画面（App）は React なのでここでは試せない。
  * 試せる形で切り出しておく。
@@ -32,7 +34,7 @@ export function canSaveNow(state: SaveState, current: string | null): boolean {
 export function savedNote(at: Date): string {
   const hh = String(at.getHours()).padStart(2, "0");
   const mm = String(at.getMinutes()).padStart(2, "0");
-  return `保存しました（${hh}:${mm}）`;
+  return L(`保存しました（${hh}:${mm}）`, `Saved (${hh}:${mm})`);
 }
 
 /**
@@ -54,11 +56,11 @@ export function shouldArmAutosave(state: SaveState, mode: SaveMode): boolean {
 }
 
 const STATE_LABEL: Record<SaveState, string> = {
-  saved: "保存済み",
-  dirty: "未保存",
-  saving: "保存中",
-  error: "保存できませんでした",
-  conflict: "外で変更あり（保存停止中）",
+  get saved() { return L("保存済み", "Saved"); },
+  get dirty() { return L("未保存", "Unsaved"); },
+  get saving() { return L("保存中", "Saving"); },
+  get error() { return L("保存できませんでした", "Could not save"); },
+  get conflict() { return L("外で変更あり（保存停止中）", "Changed outside (saving on hold)"); },
 };
 
 /**
@@ -66,6 +68,6 @@ const STATE_LABEL: Record<SaveState, string> = {
  * 何もしなくても書かれる自動保存と違い、押さない限り書かれないと分かるようにする。
  */
 export function saveStateLabel(state: SaveState, mode: SaveMode): string {
-  if (state === "dirty" && mode === "manual") return "未保存（Ctrl+S で保存）";
+  if (state === "dirty" && mode === "manual") return L("未保存（Ctrl+S で保存）", "Unsaved (Ctrl+S to save)");
   return STATE_LABEL[state];
 }

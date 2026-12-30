@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { EDITOR_PADDING, type PageFormat } from "./pageFormat";
+import { L } from "./i18n";
 
 /**
  * 編集面を「紙のページ」に見せるための計算。画面（DOM）に触らない部分だけをここに置く
@@ -142,5 +143,5 @@ export function pageIndicator(i: {
 
 /** 状態表示の文言。 */
 export function pageIndicatorLabel(info: PageInfo): string {
-  return `${info.page}／${info.total}ページ`;
+  return L(`${info.page}／${info.total}ページ`, `Page ${info.page} of ${info.total}`);
 }

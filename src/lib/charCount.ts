@@ -1,3 +1,5 @@
+import { L, count } from "./i18n";
+
 /**
  * 本文の字数。改行は数えない（作者が知りたいのは本文の量）。
  *
@@ -27,6 +29,6 @@ export function countSelection(text: string, start: number, end: number): number
 
 /** 状態欄の字数。選択があれば「13,047字（選択 120字）」。 */
 export function charCountLabel(total: number, selected: number | null): string {
-  const base = `${total.toLocaleString("ja-JP")}字`;
-  return selected === null ? base : `${base}（選択 ${selected.toLocaleString("ja-JP")}字）`;
+  const base = L(`${total.toLocaleString("ja-JP")}字`, `${count(total, "character")}`);
+  return selected === null ? base : L(`${base}（選択 ${selected.toLocaleString("ja-JP")}字）`, `${base} (${selected.toLocaleString("en-US")} selected)`);
 }

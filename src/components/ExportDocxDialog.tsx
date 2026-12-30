@@ -15,6 +15,7 @@ import {
 } from "../lib/docx/layout";
 import type { ExportScope } from "../lib/docx/exportManuscript";
 import { loadDocxExportPrefs, saveDocxExportPrefs, type DocxExportPrefs } from "../lib/docx/exportPref";
+import { L } from "../lib/i18n";
 
 export interface ExportRequest extends DocxExportPrefs {
   title: string;
@@ -117,19 +118,19 @@ export default function ExportDocxDialog({
   return (
     <dialog ref={ref} className="settings" aria-labelledby={headId} onClose={onClose}>
       <div className="settings-head">
-        <h2 id={headId}>Word（.docx）に書き出す</h2>
+        <h2 id={headId}>{L("Word（.docx）に書き出す", "Export to Word (.docx)")}</h2>
         <button type="button" onClick={onClose}>
-          閉じる
+          {L("閉じる", "Close")}
         </button>
       </div>
 
       <div className="settings-body">
         <p className="hint">
-          応募用の Word ファイルを作って保存します。原稿の .txt はそのままで、Word のファイルは開いたり直したりしません。
+          {L("応募用の Word ファイルを作って保存します。原稿の .txt はそのままで、Word のファイルは開いたり直したりしません。", "Creates a Word file for submission. Your .txt manuscript is left as is, and existing Word files are never opened or changed.")}
         </p>
 
         <fieldset>
-          <legend>書き出す範囲</legend>
+          <legend>{L("書き出す範囲", "What to export")}</legend>
           <label className="row" style={{ gap: "0.4em" }}>
             <input
               type="radio"
@@ -138,7 +139,7 @@ export default function ExportDocxDialog({
               disabled={currentLabel === null}
               onChange={() => chooseScope("current")}
             />
-            いま開いている話{currentLabel ? `（${currentLabel}）` : "（開いていません）"}
+            {L("いま開いている話", "The open chapter")}{currentLabel ? L(`（${currentLabel}）`, ` (${currentLabel})`) : L("（開いていません）", " (none open)")}
           </label>
           <label className="row" style={{ gap: "0.4em" }}>
             <input
@@ -148,15 +149,15 @@ export default function ExportDocxDialog({
               disabled={folderCount === 0}
               onChange={() => chooseScope("folder")}
             />
-            このフォルダの話を全部、話数の順につなぐ（{folderCount} 本）
+            {L(`このフォルダの話を全部、話数の順につなぐ（${folderCount} 本）`, `All chapters in this folder, joined in order (${folderCount})`)}
           </label>
-          <p className="hint">つなぐときは、話数の付いていないファイル（解説・覚書など）は入れません。話のつなぎ目は場面転換（空行一つ）になります。</p>
+          <p className="hint">{L("つなぐときは、話数の付いていないファイル（解説・覚書など）は入れません。話のつなぎ目は場面転換（空行一つ）になります。", "When joining, files without a chapter number (notes and so on) are left out. Chapters are separated by a scene break (one blank line).")}</p>
         </fieldset>
 
         <fieldset>
-          <legend>題と筆名</legend>
+          <legend>{L("題と筆名", "Title and pen name")}</legend>
           <label className="row">
-            <span style={{ minWidth: "3em" }}>題</span>
+            <span style={{ minWidth: "3em" }}>{L("題", "Title")}</span>
             <input
               type="text"
               value={title}
@@ -169,7 +170,7 @@ export default function ExportDocxDialog({
             />
           </label>
           <label className="row">
-            <span style={{ minWidth: "3em" }}>筆名</span>
+            <span style={{ minWidth: "3em" }}>{L("筆名", "Pen name")}</span>
             <input
               type="text"
               value={prefs.penName}
@@ -179,17 +180,17 @@ export default function ExportDocxDialog({
           </label>
           <label className="row" style={{ gap: "0.4em" }}>
             <input type="checkbox" checked={prefs.coverPage} onChange={(e) => update({ coverPage: e.target.checked })} />
-            1ページ目に題と筆名だけの表紙を入れる
+            {L("1ページ目に題と筆名だけの表紙を入れる", "Put a cover page with only the title and pen name on page 1")}
           </label>
           <p className="hint">
-            Word の「文書のプロパティ」の作成者も筆名にします（パソコンのユーザー名は入れません）。表紙を入れるとき、原稿の1行目が題そのものなら本文からは外します。
+            {L("Word の「文書のプロパティ」の作成者も筆名にします（パソコンのユーザー名は入れません）。表紙を入れるとき、原稿の1行目が題そのものなら本文からは外します。", "The pen name is also set as the author in the Word document properties (your computer user name is not included). With a cover page, the first line of the manuscript is left out of the text if it is the title itself.")}
           </p>
         </fieldset>
 
         <fieldset>
-          <legend>書式</legend>
+          <legend>{L("書式", "Format")}</legend>
           <label className="row">
-            <span>決まった書式</span>
+            <span>{L("決まった書式", "Preset")}</span>
             <select
               value={preset?.id ?? "custom"}
               onChange={(e) => {
@@ -200,12 +201,12 @@ export default function ExportDocxDialog({
               {DOCX_PRESETS.map((p) => (
                 <option key={p.id} value={p.id}>{p.label}</option>
               ))}
-              {preset ? null : <option value="custom">自分で決めた書式</option>}
+              {preset ? null : <option value="custom">{L("自分で決めた書式", "Custom")}</option>}
             </select>
           </label>
           <div className="row">
             <label style={{ display: "inline-flex", alignItems: "center", gap: "0.3em" }}>
-              1行
+              {L("1行", "Characters per line")}
               <input
                 type="number"
                 min={CHARS_MIN}
@@ -215,7 +216,7 @@ export default function ExportDocxDialog({
                 onChange={(e) => setLayout({ chars: num(e.target.value) })}
                 style={{ width: "4.5em" }}
               />
-              字
+              {L("字", " ")}
             </label>
             <label style={{ display: "inline-flex", alignItems: "center", gap: "0.3em" }}>
               ×
@@ -228,10 +229,10 @@ export default function ExportDocxDialog({
                 onChange={(e) => setLayout({ lines: num(e.target.value) })}
                 style={{ width: "4.5em" }}
               />
-              行
+              {L("行", "lines")}
             </label>
             <label style={{ display: "inline-flex", alignItems: "center", gap: "0.3em" }}>
-              文字
+              {L("文字", "Font size")}
               <input
                 type="number"
                 min={FONT_PT_MIN}
@@ -246,7 +247,7 @@ export default function ExportDocxDialog({
           </div>
           <div className="row">
             <label style={{ display: "inline-flex", alignItems: "center", gap: "0.3em" }}>
-              用紙
+              {L("用紙", "Paper")}
               <select value={prefs.layout.paper} onChange={(e) => setLayout({ paper: e.target.value as PaperId })}>
                 {PAPERS.map((p) => (
                   <option key={p.id} value={p.id}>{p.label}</option>
@@ -254,25 +255,25 @@ export default function ExportDocxDialog({
               </select>
             </label>
             <label style={{ display: "inline-flex", alignItems: "center", gap: "0.3em" }}>
-              向き
+              {L("向き", "Orientation")}
               <select value={prefs.layout.landscape ? "landscape" : "portrait"} onChange={(e) => setLayout({ landscape: e.target.value === "landscape" })}>
-                <option value="landscape">横置き</option>
-                <option value="portrait">縦置き</option>
+                <option value="landscape">{L("横置き", "Landscape")}</option>
+                <option value="portrait">{L("縦置き", "Portrait")}</option>
               </select>
             </label>
             <label style={{ display: "inline-flex", alignItems: "center", gap: "0.3em" }}>
-              組み方
+              {L("組み方", "Text direction")}
               <select value={prefs.layout.vertical ? "vertical" : "horizontal"} onChange={(e) => setLayout({ vertical: e.target.value === "vertical" })}>
-                <option value="vertical">縦組</option>
-                <option value="horizontal">横組</option>
+                <option value="vertical">{L("縦組", "Vertical")}</option>
+                <option value="horizontal">{L("横組", "Horizontal")}</option>
               </select>
             </label>
           </div>
-          <p className="hint">書体は ＭＳ 明朝、ページ番号は下の真ん中に入ります。</p>
+          <p className="hint">{L("書体は ＭＳ 明朝、ページ番号は下の真ん中に入ります。", "The font is MS Mincho, with the page number at the bottom center.")}</p>
           {invalid ? <p role="alert" className="hint" style={{ color: "#a32d2d" }}>{invalid}</p> : null}
           <label className="row" style={{ gap: "0.4em" }}>
             <input type="checkbox" checked={prefs.fullWidth} onChange={(e) => update({ fullWidth: e.target.checked })} />
-            半角の英数字・記号を全角に直す（縦組で横に寝るのを防ぐ）
+            {L("半角の英数字・記号を全角に直す（縦組で横に寝るのを防ぐ）", "Convert half-width letters, digits and symbols to full-width (keeps them upright in vertical text)")}
           </label>
         </fieldset>
 
@@ -292,10 +293,10 @@ export default function ExportDocxDialog({
 
       <div className="settings-foot">
         <button type="button" onClick={onClose}>
-          閉じる
+          {L("閉じる", "Close")}
         </button>
         <button type="button" onClick={() => void run()} disabled={!canExport}>
-          {busy ? "書き出しています…" : "書き出して保存…"}
+          {busy ? L("書き出しています…", "Exporting…") : L("書き出して保存…", "Export and save…")}
         </button>
       </div>
     </dialog>

@@ -15,6 +15,7 @@ import NameDialog from "./components/NameDialog";
 import SettingsDialog from "./components/SettingsDialog";
 import TextSizePicker from "./components/TextSizePicker";
 import ToggleSwitch from "./components/ToggleSwitch";
+import LanguageSwitch from "./components/LanguageSwitch";
 import { countChars } from "./lib/charCount";
 import { looksUndecodable } from "./lib/encodingGuard";
 import {
@@ -38,6 +39,7 @@ import { registerCloseGuard } from "./lib/closeGuard";
 import {
   CONFLICT_MESSAGE,
   VANISHED_MESSAGE,
+  isVanishedMessage,
   clampCaret,
   classifyDiskText,
   decideExternalChange,
@@ -80,6 +82,7 @@ import {
 import { applyEol, detectEol, type Eol } from "./lib/lineEndings";
 import {
   eolForNewEpisode,
+  namingStyle,
   newEpisodeFileName,
   plainFileName,
   validateFolderName,
@@ -122,6 +125,7 @@ import { StartGuide } from "./components/StartGuide";
 import { findAll, matchFrom, replaceAll, stepMatch } from "./lib/search";
 import { useSelectionCount } from "./lib/useSelectionCount";
 import { applyWindowTitle, windowTitle } from "./lib/windowTitle";
+import { L, count, useLang } from "./lib/i18n";
 
 const SAVE_DELAY_MS = 1500;
 // カーソルやスクロールが落ち着いてから、場所を覚える
@@ -132,8 +136,8 @@ const DRAFT_DELAY_MS = 3000;
 const DRAFT_MAX_MS = 15000;
 // 控えの置き場が応えなくても、原稿の保存をこれ以上は待たせない
 const BACKUP_WAIT_MS = 3000;
-const DRAFT_FOUND = "前回、保存されなかった書きかけがあります。「その他」の「前の版を見る・戻す」から戻せます";
-const BACKUP_FAILED = "保存はできましたが、控え（前の版）を残せませんでした";
+const DRAFT_FOUND = () => L("前回、保存されなかった書きかけがあります。「その他」の「前の版を見る・戻す」から戻せます", "Unsaved text from last time was found. You can restore it from “More” → “View / restore earlier versions”.");
+const BACKUP_FAILED = () => L("保存はできましたが、控え（前の版）を残せませんでした", "Saved, but a backup (earlier version) could not be kept.");
 const backups = createBackups();
 backups.enabled = loadKeepBackups();
 
@@ -165,6 +169,8 @@ async function statMark(vault: Vault, path: string): Promise<(FileMark & { path:
 }
 
 export default function App() {
+  // 言葉を替えると、ここから下が描き直される。読み込み直さないので、書きかけはそのまま残る
+  useLang();
   const [vault, setVault] = useState<Vault | null>(null);
   const [list, setList] = useState<List>({ numbered: [], unnumbered: [] });
   // いま開いているフォルダ（根からの相対パス。"" は根）。名前は昔のまま：話数のフォルダ、という意味で使っている
@@ -377,9 +383,9 @@ export default function App() {
   const enterConflict = useCallback(() => {
     window.clearTimeout(timer.current);
     conflict.current = true;
-    saveError.current = CONFLICT_MESSAGE;
+    saveError.current = CONFLICT_MESSAGE();
     setState("conflict");
-    setMessage(CONFLICT_MESSAGE);
+    setMessage(CONFLICT_MESSAGE());
   }, []);
 
   /**
@@ -399,7 +405,7 @@ export default function App() {
         if (!job || !vault) return false;
         if (conflict.current && !force) {
           // 止めている理由をもう一度見せる（Ctrl+S・保存ボタン・移動の前の保存が来ても書かない）
-          setMessage(CONFLICT_MESSAGE);
+          setMessage(CONFLICT_MESSAGE());
           return false;
         }
         const retry = broken.current === job.path;
@@ -466,7 +472,7 @@ export default function App() {
           // dirty のままにしておけば、打鍵が仕掛けたタイマーがそのまま生きる。
           if (pending.current) { setState("dirty"); setRearm((n) => n + 1); return false; }
           setState("saved");
-          setMessage(kept ? undefined : BACKUP_FAILED);
+          setMessage(kept ? undefined : BACKUP_FAILED());
           return true;
         } catch (e) {
           // **やり残しを捨てない。** ここで空のままにすると再試行の機会が無くなり、
@@ -717,13 +723,13 @@ export default function App() {
       // 前回、保存できないまま落ちていたら知らせる。本文は勝手に差し替えない
       void backups.recoverDraft(v, path, body).then(
         (found) => {
-          if (found && stillOpen(v, path)) setMessage(DRAFT_FOUND);
+          if (found && stillOpen(v, path)) setMessage(DRAFT_FOUND());
         },
         () => { /* 控えが読めなくても編集はできる */ },
       );
     } catch (e) {
       // 保存の失敗ではない。いま開いている話の「保存済み」を「保存できませんでした」に変えない
-      setNotice({ text: `開けませんでした — ${describe(e)}` });
+      setNotice({ text: L(`開けませんでした — ${describe(e)}`, `Could not open the file — ${describe(e)}`) });
     } finally {
       loadingRef.current = false;
       setLoading(false);
@@ -732,14 +738,14 @@ export default function App() {
 
   /** UTF-8 でない話の知らせ。読めそうなら冒頭を見せて、UTF-8 の写しを作る道を出す。元のファイルは変えない。 */
   const legacyNotice = async (v: Vault, dir: string, fileName: string): Promise<Notice> => {
-    const why = `${fileName} は文字コードが UTF-8 ではないので、そのままでは開けません。`;
+    const why = L(`${fileName} は文字コードが UTF-8 ではないので、そのままでは開けません。`, `${fileName} is not UTF-8 text, so it cannot be opened as is. `);
     const bytes = new Uint8Array(await (await v.readBlob(episodePath(dir, fileName))).arrayBuffer());
     const found = decodeLegacy(bytes);
-    if (!found) return { text: `${why}元のソフトで開き、文字コードを「UTF-8」にして保存し直してください` };
+    if (!found) return { text: L(`${why}元のソフトで開き、文字コードを「UTF-8」にして保存し直してください`, `${why}Open it in the app it came from and save it again with the encoding set to “UTF-8”.`) };
     const head = [...found.text.replace(/\s+/g, " ").trim()].slice(0, 24).join("");
     return {
-      text: `${why}${found.encoding} として読むと、冒頭は「${head}」です。正しく読めていれば、写しを作って開けます（元のファイルはそのまま残ります）`,
-      action: { label: "UTF-8 の写しを作って開く", run: () => void openAsUtf8Ref.current(v, dir, fileName, found.text) },
+      text: L(`${why}${found.encoding} として読むと、冒頭は「${head}」です。正しく読めていれば、写しを作って開けます（元のファイルはそのまま残ります）`, `${why}Read as ${found.encoding}, it begins with “${head}”. If that looks right, you can make a copy and open it (the original file is left untouched).`),
+      action: { label: L("UTF-8 の写しを作って開く", "Make a UTF-8 copy and open it"), run: () => void openAsUtf8Ref.current(v, dir, fileName, found.text) },
     };
   };
 
@@ -757,7 +763,7 @@ export default function App() {
       setList(await loadEpisodeList(v, dir));
       await readEpisode(v, dir, name, true);
     } catch (e) {
-      setNotice({ text: `写しを作れませんでした — ${describe(e)}` });
+      setNotice({ text: L(`写しを作れませんでした — ${describe(e)}`, `Could not make a copy — ${describe(e)}`) });
     }
   };
   // 知らせのボタンは、出したときより後に押される。ref 経由で「いまの」保存と状態を使う
@@ -785,19 +791,19 @@ export default function App() {
       const inside = (await v.locate?.(saved.ref).catch(() => null)) ?? null;
       const fresh = await loadEpisodeList(v, dir).catch(() => null);
       if (fresh) setList(fresh);
-      if (!stuck) { setNote(`写しを保存しました（${saved.label}）`); return; }
+      if (!stuck) { setNote(L(`写しを保存しました（${saved.label}）`, `Copy saved (${saved.label})`)); return; }
       rescued.current = body;
       const name = fresh && [...fresh.numbered, ...fresh.unnumbered].find((f) => episodePath(dir, f.fileName) === inside)?.fileName;
       window.clearTimeout(timer.current);
       if (name && !inflight.current && !stillUnsaved()) {
         // 同じフォルダに保存したなら、続きはそちらで書く
         await readEpisode(v, dir, name, true);
-        setNote(`${name} に保存しました。続きはこのファイルに書きます`);
+        setNote(L(`${name} に保存しました。続きはこのファイルに書きます`, `Saved to ${name}. From now on you are writing in this file.`));
       } else {
-        setMessage(`写しを ${saved.label} に保存しました。元の場所にはまだ保存できていませんが、別の話へ移れます`);
+        setMessage(L(`写しを ${saved.label} に保存しました。元の場所にはまだ保存できていませんが、別の話へ移れます`, `Copy saved to ${saved.label}. The original location is still not saved, but you can now move to another chapter.`));
       }
     } catch (e) {
-      setNotice({ text: `写しを保存できませんでした — ${describe(e)}` });
+      setNotice({ text: L(`写しを保存できませんでした — ${describe(e)}`, `Could not save the copy — ${describe(e)}`) });
     } finally {
       copying.current = false;
     }
@@ -813,7 +819,7 @@ export default function App() {
     try {
       await vault.create(path, raw);
     } catch (e) {
-      setNotice({ text: `作り直せませんでした — ${describe(e)}` });
+      setNotice({ text: L(`作り直せませんでした — ${describe(e)}`, `Could not recreate the file — ${describe(e)}`) });
       return;
     }
     const mark = await markOf(path);
@@ -830,7 +836,7 @@ export default function App() {
     setGone(null);
     setNotice(null);
     setMessage(undefined);
-    setNote("作り直しました");
+    setNote(L("作り直しました", "File recreated"));
     await refreshList(false);
   };
 
@@ -850,7 +856,7 @@ export default function App() {
         try {
           await u.install();
         } catch (e) {
-          setUpdateNotice({ text: `更新できませんでした（いまの版のまま使えます） — ${describe(e)}` });
+          setUpdateNotice({ text: L(`更新できませんでした（いまの版のまま使えます） — ${describe(e)}`, `Could not update (you can keep using the current version) — ${describe(e)}`) });
         }
       };
       const run = async () => {
@@ -858,11 +864,11 @@ export default function App() {
         window.clearTimeout(timer.current);
         await saveNowRef.current();
         if (stillUnsavedRef.current()) {
-          setUpdateNotice({ text: "保存できていない本文があるので、更新をやめました。保存できてから、開き直すともう一度案内が出ます" });
+          setUpdateNotice({ text: L("保存できていない本文があるので、更新をやめました。保存できてから、開き直すともう一度案内が出ます", "The update was stopped because some text has not been saved. Once it is saved, restart the app and you will be asked again.") });
           return;
         }
         rememberPlaceRef.current();
-        setUpdateNotice({ text: `版 ${u.version} を取り込んでいます。終わると、いったん閉じて入れ替わります…` });
+        setUpdateNotice({ text: L(`版 ${u.version} を取り込んでいます。終わると、いったん閉じて入れ替わります…`, `Downloading version ${u.version}. When it is done, the app will close once to be replaced…`) });
         try {
           await u.download();
           // 取り込みを待つ間も書ける。入れ替えは窓を閉じる番人を通らずにアプリを落とすので、
@@ -871,20 +877,20 @@ export default function App() {
           await saveNowRef.current();
           if (stillUnsavedRef.current()) {
             setUpdateNotice({
-              text: "新しい版は取り込みましたが、保存できていない本文があるので、入れ替えを止めています",
-              action: { label: "保存して入れ替える", run: () => void finish() },
+              text: L("新しい版は取り込みましたが、保存できていない本文があるので、入れ替えを止めています", "The new version is downloaded, but the replacement is on hold because some text has not been saved."),
+              action: { label: L("保存して入れ替える", "Save and replace"), run: () => void finish() },
             });
             return;
           }
           rememberPlaceRef.current();
           await u.install();
         } catch (e) {
-          setUpdateNotice({ text: `更新できませんでした（いまの版のまま使えます） — ${describe(e)}` });
+          setUpdateNotice({ text: L(`更新できませんでした（いまの版のまま使えます） — ${describe(e)}`, `Could not update (you can keep using the current version) — ${describe(e)}`) });
         }
       };
       setUpdateNotice({
-        text: `新しい版（${u.version}）があります。更新すると、保存してからいったん閉じて入れ替わります`,
-        action: { label: "保存して更新する", run: () => void run() },
+        text: L(`新しい版（${u.version}）があります。更新すると、保存してからいったん閉じて入れ替わります`, `A new version (${u.version}) is available. Updating saves your text, then closes the app once to replace it.`),
+        action: { label: L("保存して更新する", "Save and update"), run: () => void run() },
       });
     });
   }, []);
@@ -1002,7 +1008,7 @@ export default function App() {
         return;
       }
       if (keepCurrentOnFailure) {
-        setMessage(`フォルダは変えていません: ${describe(e)}`);
+        setMessage(L(`フォルダは変えていません: ${describe(e)}`, `The folder was not changed: ${describe(e)}`));
         return;
       }
       setState("error");
@@ -1049,8 +1055,8 @@ export default function App() {
   const changeFolder = async (source?: () => Promise<Vault>) => {
     if (!vault || switching.current) return;
     // 黙って何もしないのが一番悪い（create と同じ）
-    if (state === "saving") { setMessage("保存中です。終わってからもう一度押してください"); return; }
-    if (loading) { setMessage("読み込み中です。終わってからもう一度押してください"); return; }
+    if (state === "saving") { setMessage(L("保存中です。終わってからもう一度押してください", "Saving. Please try again when it is done.")); return; }
+    if (loading) { setMessage(L("読み込み中です。終わってからもう一度押してください", "Loading. Please try again when it is done.")); return; }
     // 替える前に今の話を保存する。訊かずに捨てるのは原稿の紛失そのもの。
     rememberPlace();
     window.clearTimeout(timer.current);
@@ -1077,7 +1083,7 @@ export default function App() {
       if (folderRef.current.vault !== v) return;
       setTree((t) => (t ? toggleNode(names ? setChildren(t, path, names) : t, path, true) : t));
     } catch (e) {
-      setMessage(`フォルダを読めません: ${describe(e)}`);
+      setMessage(L(`フォルダを読めません: ${describe(e)}`, `Could not read the folder: ${describe(e)}`));
     }
   };
 
@@ -1100,8 +1106,8 @@ export default function App() {
     // 同じフォルダを押したときは話を閉じない。閉じていた節だけ開く
     if (dir === episodesDir) { void expandFolder(dir); return; }
     // 黙って何もしないのが一番悪い（create と同じ）
-    if (state === "saving") { setMessage("保存中です。終わってからもう一度押してください"); return; }
-    if (loading) { setMessage("読み込み中です。終わってからもう一度押してください"); return; }
+    if (state === "saving") { setMessage(L("保存中です。終わってからもう一度押してください", "Saving. Please try again when it is done.")); return; }
+    if (loading) { setMessage(L("読み込み中です。終わってからもう一度押してください", "Loading. Please try again when it is done.")); return; }
     rememberPlace();
     window.clearTimeout(timer.current);
     await save();
@@ -1131,7 +1137,7 @@ export default function App() {
       saveLastOpened(vault, dir, null);
       void expandFolder(dir);
     } catch (e) {
-      setMessage(`フォルダを開けません: ${describe(e)}`);
+      setMessage(L(`フォルダを開けません: ${describe(e)}`, `Could not open the folder: ${describe(e)}`));
     } finally {
       loadingRef.current = false;
       setLoading(false);
@@ -1141,7 +1147,7 @@ export default function App() {
   /** 新しい作品のフォルダを作って開く。返すのは NameDialog の約束（null・理由・取り消しは ""）。 */
   const startWork = async (name: string): Promise<string | null> => {
     // 作ってから「保存中なので開けません」にならないよう、先に確かめる
-    if (state === "saving" || loading) return "保存か読み込みの途中です。もう一度押してください";
+    if (state === "saving" || loading) return L("保存か読み込みの途中です。もう一度押してください", "Still saving or loading. Please try again.");
     let made: Vault;
     try {
       made = await createWork(name);
@@ -1156,7 +1162,7 @@ export default function App() {
   /** いまのフォルダの中に新しいフォルダを作り、そこへ移る。 */
   const createFolder = async (name: string): Promise<string | null> => {
     const v = vault;
-    if (!v) return "フォルダが開いていません";
+    if (!v) return L("フォルダが開いていません", "No folder is open");
     const parent = episodesDir;
     const path = joinTreePath(parent, name);
     try {
@@ -1174,14 +1180,14 @@ export default function App() {
     naming === null ? null : (
       <NameDialog
         key={naming}
-        title={naming === "work" ? "新しい作品を始める" : "新しいフォルダを作る"}
-        label={naming === "work" ? "作品の名前（フォルダの名前になります）" : "フォルダの名前"}
+        title={naming === "work" ? L("新しい作品を始める", "Start a new work") : L("新しいフォルダを作る", "Create a new folder")}
+        label={naming === "work" ? L("作品の名前（フォルダの名前になります）", "Title of the work (used as the folder name)") : L("フォルダの名前", "Folder name")}
         note={
           naming === "work"
-            ? "次に、置く場所を選びます。その中にこの名前のフォルダを作り、話を .txt か .md で保存していきます。"
-            : `「${episodesDir.split("/").pop() || vault?.name}」の中に作ります。章や部ごとに話を分けたいときに使います。`
+            ? L("次に、置く場所を選びます。その中にこの名前のフォルダを作り、話を .txt か .md で保存していきます。", "Next, choose where to put it. A folder with this name is created there, and your chapters are saved in it as .txt or .md files.")
+            : L(`「${episodesDir.split("/").pop() || vault?.name}」の中に作ります。章や部ごとに話を分けたいときに使います。`, `It is created inside “${episodesDir.split("/").pop() || vault?.name}”. Useful for grouping chapters by part.`)
         }
-        submitLabel={naming === "work" ? "場所を選んで作る" : "作る"}
+        submitLabel={naming === "work" ? L("場所を選んで作る", "Choose a location and create") : L("作る", "Create")}
         validate={(name) =>
           validateFolderName(
             name,
@@ -1213,10 +1219,10 @@ export default function App() {
     if (!vault) return { ok: false };
     // 黙って何もしないのが一番悪い。押したのに何も起きないと、作者は壊れたと思う。
     if (state === "saving") {
-      return { ok: false, reason: "保存中です。終わってからもう一度押してください" };
+      return { ok: false, reason: L("保存中です。終わってからもう一度押してください", "Saving. Please try again when it is done.") };
     }
     if (loading) {
-      return { ok: false, reason: "読み込み中です。終わってからもう一度押してください" };
+      return { ok: false, reason: L("読み込み中です。終わってからもう一度押してください", "Loading. Please try again when it is done.") };
     }
     // 開く前に今の話を保存する。訊かずに捨てるのは原稿の紛失そのもの。
     rememberPlace();
@@ -1232,7 +1238,7 @@ export default function App() {
       // 他の端末の話が増えていることがある。古い一覧で通すと、同じ話数の別ファイルを作る。
       const fresh = await loadEpisodeList(vault, episodesDir);
       setList(fresh);
-      const fileName = no === null ? plainFileName(title, ext) : newEpisodeFileName(no, title, ext);
+      const fileName = no === null ? plainFileName(title, ext) : newEpisodeFileName(no, title, ext, namingStyle(fresh));
       const invalid =
         no === null
           ? validatePlainFile(title, [...fresh.numbered, ...fresh.unnumbered].map((f) => f.fileName), ext)
@@ -1272,7 +1278,7 @@ export default function App() {
       setMessage(
         reloadError === undefined
           ? undefined
-          : `作りました。一覧は読み直せませんでした: ${describe(reloadError)}`
+          : L(`作りました。一覧は読み直せませんでした: ${describe(reloadError)}`, `Created, but the list could not be reloaded: ${describe(reloadError)}`)
       );
       return { ok: true };
     } catch (e) {
@@ -1286,13 +1292,13 @@ export default function App() {
 
   /** 名前を変えたり消したりしてよいか。だめなら理由。開いている話なら、先に保存も済ませる。 */
   const readyToMove = async (fileName: string): Promise<string | null> => {
-    if (state === "saving" || inflight.current) return "保存中です。終わってからもう一度押してください";
-    if (loading) return "読み込み中です。終わってからもう一度押してください";
+    if (state === "saving" || inflight.current) return L("保存中です。終わってからもう一度押してください", "Saving. Please try again when it is done.");
+    if (loading) return L("読み込み中です。終わってからもう一度押してください", "Loading. Please try again when it is done.");
     if (fileName !== current) return null;
     rememberPlace();
     window.clearTimeout(timer.current);
     await save();
-    return pending.current ? "いまの本文を保存できないので、そのままにしました" : null;
+    return pending.current ? L("いまの本文を保存できないので、そのままにしました", "The current text could not be saved, so nothing was changed.") : null;
   };
 
   /** 一覧を読み直す。読めなければ、分かっている変化だけ反映する。 */
@@ -1306,7 +1312,7 @@ export default function App() {
   };
 
   const renameFile = async (fileName: string, next: string): Promise<string | null> => {
-    if (!vault) return "フォルダが開いていません";
+    if (!vault) return L("フォルダが開いていません", "No folder is open");
     const wait = await readyToMove(fileName);
     if (wait !== null) return wait;
     const from = episodePath(episodesDir, fileName);
@@ -1335,8 +1341,8 @@ export default function App() {
     }
     const kept = await tryBackup(backups.move(vault, from, to));
     await reloadList((names) => names.map((n) => (n === fileName ? next : n)));
-    setMessage(kept ? undefined : "名前は変えましたが、控え（前の版）は前の名前のままです");
-    setNote("名前を変えました");
+    setMessage(kept ? undefined : L("名前は変えましたが、控え（前の版）は前の名前のままです", "Renamed, but the backups (earlier versions) are still under the old name."));
+    setNote(L("名前を変えました", "Renamed"));
     return null;
   };
 
@@ -1381,7 +1387,7 @@ export default function App() {
       saveLastOpened(vault, episodesDir, null);
     }
     await reloadList((names) => names.filter((n) => n !== fileName));
-    setMessage(isTauri() ? `${fileName} をごみ箱に移しました` : `${fileName} を削除しました`);
+    setMessage(isTauri() ? L(`${fileName} をごみ箱に移しました`, `${fileName} was moved to the Recycle Bin`) : L(`${fileName} を削除しました`, `${fileName} was deleted`));
   };
 
   const chooseLineFixed = (fixed: boolean) => {
@@ -1492,7 +1498,7 @@ export default function App() {
       const mark = await markOf(path);
       const body = await vault.read(path);
       if (looksUndecodable(body)) {
-        throw new VaultError("UTF-8 として読めません（文字コードが違う可能性）。このファイルは開きません", path);
+        throw new VaultError(L("UTF-8 として読めません（文字コードが違う可能性）。このファイルは開きません", "This file cannot be read as UTF-8 (it may use another encoding), so it was not opened."), path);
       }
       // 待つ間に別の話・別のフォルダへ移っていたら、何もしない
       if (loadingRef.current || !stillOpen(vault, path)) return false;
@@ -1558,20 +1564,20 @@ export default function App() {
   const keepCurrent = (why: string) => {
     if (!vault || current === null) return;
     void tryBackup(backups.keep(vault, episodePath(episodesDir, current), applyEol(text, eol.current), why)).then((ok) => {
-      if (!ok) setMessage("控え（前の版）を残せませんでした");
+      if (!ok) setMessage(L("控え（前の版）を残せませんでした", "A backup (earlier version) could not be kept"));
     });
   };
 
   /** 「前の版」から戻す。いまの本文を控えに残してから、編集面の本文を差し替える（ふつうの編集と同じく保存される）。 */
   const restoreVersion = (next: string) => {
     setHistoryOpen(false);
-    if (next === text) { setNote("いまの本文と同じ版です"); return; }
+    if (next === text) { setNote(L("いまの本文と同じ版です", "This version is the same as the current text")); return; }
     keepCurrent("前の版に戻す前");
     const ta = textareaRef.current;
     caretAfterReload.current = ta?.selectionStart ?? null;
-    bulkEdit(next, "前の版に戻す", ta ? readEditorAnchor(ta) : null);
+    bulkEdit(next, L("前の版に戻す", "Restore earlier version"), ta ? readEditorAnchor(ta) : null);
     requestAnimationFrame(() => textareaRef.current?.focus());
-    setNote("前の版に戻しました（「戻る」で取り消せます）");
+    setNote(L("前の版に戻しました（「戻る」で取り消せます）", "Restored the earlier version (Undo takes it back)"));
   };
   const compactBlank = () => {
     const ta = textareaRef.current;
@@ -1579,13 +1585,13 @@ export default function App() {
     const before = ta.value;
     const r = compactBlankLines(before);
     if (r.text === before) {
-      setNote("詰める空行はありません");
+      setNote(L("詰める空行はありません", "There are no blank lines to remove"));
       return;
     }
     keepCurrent("空行を詰める前");
     const caret = lineColOf(before, ta.selectionStart);
     const seen = readEditorAnchor(ta);
-    bulkEdit(r.text, "空行を詰める", seen);
+    bulkEdit(r.text, L("空行を詰める", "Remove blank lines"), seen);
     // 差し替えるとカーソルが末尾へ飛ぶ。いた行（詰めたあとの番号）へ戻し、見ていた所を出し直す
     requestAnimationFrame(() => {
       const pos = offsetOf(r.text, r.lineMap[caret.line] ?? 0, caret.col);
@@ -1593,8 +1599,8 @@ export default function App() {
       ta.setSelectionRange(pos, pos);
       if (seen) applyEditorAnchor(ta, { line: r.lineMap[seen.line] ?? 0, k: seen.k }, false);
     });
-    const how = r.removed > 0 ? `空行を ${r.removed} 行詰めました` : "空行を応募用の並びに直しました";
-    setNote(`${how}（「戻る」で取り消せます）`);
+    const how = r.removed > 0 ? L(`空行を ${r.removed} 行詰めました`, `Removed ${count(r.removed, "blank line")}`) : L("空行を応募用の並びに直しました", "Rearranged blank lines for submission");
+    setNote(L(`${how}（「戻る」で取り消せます）`, `${how} (Undo takes it back)`));
   };
 
   /** 戻る（-1）・進む（1）。動いた所を見せ、一括の操作なら前に見ていた所へ戻す。 */
@@ -1613,7 +1619,7 @@ export default function App() {
     ta.blur();
     ta.focus();
     if (step === -1 && r.edit.meta) applyEditorAnchor(ta, r.edit.meta, false);
-    if (r.edit.label) setNote(`「${r.edit.label}」を${step === -1 ? "取り消しました" : "やり直しました"}`);
+    if (r.edit.label) setNote(L(`「${r.edit.label}」を${step === -1 ? "取り消しました" : "やり直しました"}`, `${step === -1 ? "Undid" : "Redid"} “${r.edit.label}”`));
   };
   /** 検索の帯を開く。本文で一行の中を選んでいれば、それを探す字にする。 */
   const openSearch = () => {
@@ -1663,18 +1669,18 @@ export default function App() {
     if (!ta || matches.length === 0) return;
     const before = ta.value;
     const after = replaceAll(before, query, replacement);
-    if (after === before) { setNote("置き換える前と後が同じ字です"); return; }
+    if (after === before) { setNote(L("置き換える前と後が同じ字です", "The replacement is the same as the search text")); return; }
     keepCurrent("すべて置換の前");
     const caret = ta.selectionStart;
     const seen = readEditorAnchor(ta);
-    bulkEdit(after, "すべて置換", seen);
+    bulkEdit(after, L("すべて置換", "Replace all"), seen);
     requestAnimationFrame(() => {
       ta.focus({ preventScroll: true });
       const at = clampCaret(caret, after.length);
       ta.setSelectionRange(at, at);
       if (seen) applyEditorAnchor(ta, seen, false);
     });
-    setNote(`${matches.length} か所を置き換えました（「戻る」で取り消せます）`);
+    setNote(L(`${matches.length} か所を置き換えました（「戻る」で取り消せます）`, `Replaced ${count(matches.length, "match", "matches")} (Undo takes it back)`));
   };
 
   // Ctrl+F・Ctrl+H で開き、F3・Shift+F3 で次・前へ。ブラウザの「ページ内を検索」は出さない
@@ -1819,7 +1825,7 @@ export default function App() {
       const exists = cur !== null && [...next.numbered, ...next.unnumbered].some((e) => e.fileName === cur);
       if (cur !== null && !exists) {
         // 衝突の理由の方が重い。上書きしない
-        if (!conflict.current) setMessage(VANISHED_MESSAGE);
+        if (!conflict.current) setMessage(VANISHED_MESSAGE());
         setGone(episodePath(dir, cur));
         // 画面の本文は打たなければ未保存にならない。そのまま別の話へ移っても戻せるよう、控えに残す
         if (lastDiskText.current !== null) {
@@ -1827,11 +1833,11 @@ export default function App() {
         }
       } else {
         setGone(null);
-        setMessage((m) => (m === VANISHED_MESSAGE ? undefined : m));
-        if (manual) setNote(`一覧を更新しました（${new Date().toTimeString().slice(0, 5)}）`);
+        setMessage((m) => (isVanishedMessage(m) ? undefined : m));
+        if (manual) setNote(L(`一覧を更新しました（${new Date().toTimeString().slice(0, 5)}）`, `List refreshed (${new Date().toTimeString().slice(0, 5)})`));
       }
     } catch (e) {
-      if (manual) setMessage(`一覧を更新できませんでした: ${describe(e)}`);
+      if (manual) setMessage(L(`一覧を更新できませんでした: ${describe(e)}`, `Could not refresh the list: ${describe(e)}`));
     }
   };
 
@@ -1848,7 +1854,7 @@ export default function App() {
       if (folderRef.current.vault !== v || treeRef.current !== before) return;
       setTree(next);
     } catch (e) {
-      if (manual) setMessage(`フォルダの階層を更新できませんでした: ${describe(e)}`);
+      if (manual) setMessage(L(`フォルダの階層を更新できませんでした: ${describe(e)}`, `Could not refresh the folder tree: ${describe(e)}`));
     }
   };
 
@@ -1910,7 +1916,7 @@ export default function App() {
     // 捨てる本文が控えに残ったと分かってから読み直す。残せないまま差し替えると、戻す手が無くなる
     const kept = await tryBackup(backups.keep(vault, episodePath(episodesDir, current), applyEol(text, eol.current), "捨てた自分の版"));
     if (!kept) {
-      setMessage("いまの本文を控えに残せなかったので、読み直しをやめました。先に「別の名前で保存…」で本文を逃がしてください");
+      setMessage(L("いまの本文を控えに残せなかったので、読み直しをやめました。先に「別の名前で保存…」で本文を逃がしてください", "Reloading was stopped because the current text could not be backed up. First keep your text with “Save under another name…”."));
       return;
     }
     if (await reloadFromDisk(episodePath(episodesDir, current), true)) {
@@ -1939,17 +1945,17 @@ export default function App() {
    * 開いている話は画面の本文を使う——保存前の打ち込みも入る。
    */
   const exportDocx = async (req: ExportRequest): Promise<ExportOutcome> => {
-    if (!vault) return { ok: false, message: "フォルダが開いていません" };
+    if (!vault) return { ok: false, message: L("フォルダが開いていません", "No folder is open") };
     try {
       let texts: string[];
       if (req.scope === "current") {
-        if (current === null) return { ok: false, message: "話を開いてください" };
+        if (current === null) return { ok: false, message: L("話を開いてください", "Please open a chapter") };
         texts = [text];
       } else {
         // 画面の一覧は古いことがある（OneDrive の同期など）。書き出す直前に読み直す
         const fresh = await loadEpisodeList(vault, episodesDir);
         const r = await readFolderTexts(vault, episodesDir, fresh, current === null ? null : { fileName: current, text });
-        if (r.files.length === 0) return { ok: false, message: "このフォルダに話数の付いた原稿がありません" };
+        if (r.files.length === 0) return { ok: false, message: L("このフォルダに話数の付いた原稿がありません", "This folder has no numbered chapters") };
         texts = r.texts;
       }
       const out = exportManuscript(
@@ -1961,14 +1967,14 @@ export default function App() {
       const where = await saveDocxFile(out.bytes, docxFileName(req.title), root);
       if (where === null) return { ok: false };
       const s = out.stats;
-      setNote(`Word に書き出しました（${new Date().toTimeString().slice(0, 5)}）`);
+      setNote(L(`Word に書き出しました（${new Date().toTimeString().slice(0, 5)}）`, `Exported to Word (${new Date().toTimeString().slice(0, 5)})`));
       return {
         ok: true,
-        message: `保存しました：${where}（本文 ${s.chars.toLocaleString()} 字・ルビ ${s.rubies.toLocaleString()} 個）`,
+        message: L(`保存しました：${where}（本文 ${s.chars.toLocaleString()} 字・ルビ ${s.rubies.toLocaleString()} 個）`, `Saved: ${where} (${count(s.chars, "character")}, ${count(s.rubies, "ruby reading")})`),
         notes: out.notes,
       };
     } catch (e) {
-      return { ok: false, message: `書き出せませんでした: ${describe(e)}` };
+      return { ok: false, message: L(`書き出せませんでした: ${describe(e)}`, `Could not export: ${describe(e)}`) };
     }
   };
 
@@ -1977,7 +1983,7 @@ export default function App() {
   if (!vault && booting) {
     return (
       <div style={{ padding: 48, fontSize: "0.8125rem", color: "#57544d" }}>
-        前回のフォルダを開いています…
+        {L("前回のフォルダを開いています…", "Opening the last folder…")}
       </div>
     );
   }
@@ -1985,24 +1991,25 @@ export default function App() {
   if (!vault) {
     return (
       <main style={{ padding: 48 }}>
-        <h1 style={{ fontSize: "1.25rem", fontWeight: 500 }}>執筆エディタ</h1>
+        <h1 style={{ fontSize: "1.25rem", fontWeight: 500 }}>Leadsman</h1>
+        <div style={{ fontSize: "0.8125rem" }}><LanguageSwitch /></div>
         <p style={{ fontSize: "0.8125rem", color: "#57544d" }}>
-          作品ごとに一つのフォルダを使い、話を .txt か .md で保存します。{isTauri() ? null : " Edge か Chrome で動きます。"}
+          {L("作品ごとに一つのフォルダを使い、話を .txt か .md で保存します。", "Each work lives in one folder, with its chapters saved as .txt or .md files.")}{isTauri() ? null : L(" Edge か Chrome で動きます。", " Works in Edge or Chrome.")}
         </p>
         <div className="start-actions">
           <button onClick={() => setNaming("work")}>
-            <b>新しい作品を始める</b>
-            これから書くとき
+            <b>{L("新しい作品を始める", "Start a new work")}</b>
+            {L("これから書くとき", "When you are about to write")}
           </button>
           <button onClick={pick}>
-            <b>フォルダを選ぶ</b>
-            原稿がすでにあるとき
+            <b>{L("フォルダを選ぶ", "Choose a folder")}</b>
+            {L("原稿がすでにあるとき", "When you already have a manuscript")}
           </button>
         </div>
         {nameDialog}
         {recents.length > 0 ? (
           <div style={{ marginTop: 24 }}>
-            <h2 style={{ fontSize: "0.75rem", fontWeight: 400, color: "#57544d", margin: "0 0 6px" }}>最近開いたフォルダ</h2>
+            <h2 style={{ fontSize: "0.75rem", fontWeight: 400, color: "#57544d", margin: "0 0 6px" }}>{L("最近開いたフォルダ", "Recent folders")}</h2>
             <div style={{ display: "flex", flexDirection: "column", gap: 4, alignItems: "flex-start" }}>
               {recents.map((r) => (
                 <button
@@ -2032,7 +2039,7 @@ export default function App() {
         display: "flex", flexDirection: "column", gap: 10, background: "#faf9f7",
       }}
     >
-      <header className="app-toolbar" aria-label="操作">
+      <header className="app-toolbar" aria-label={L("操作", "Actions")}>
         <span style={{ color: "#57544d" }}>{vault.name}</span>
         <RecentFolderMenu
           recents={recents}
@@ -2042,36 +2049,36 @@ export default function App() {
           onNewWork={() => setNaming("work")}
           onOpen={() => void refreshRecents()}
         />
-        <button onClick={openCreate} title="このフォルダに新しい話を作る（Ctrl+N）">新規作成</button>
-        <button type="button" onClick={() => setExportOpen(true)} aria-haspopup="dialog" title="応募用の Word（.docx）を作って保存する">
-          Word に書き出す
+        <button onClick={openCreate} title={L("このフォルダに新しい話を作る（Ctrl+N）", "Create a new chapter in this folder (Ctrl+N)")}>{L("新規作成", "New")}</button>
+        <button type="button" onClick={() => setExportOpen(true)} aria-haspopup="dialog" title={L("応募用の Word（.docx）を作って保存する", "Create a Word (.docx) file for submission")}>
+          {L("Word に書き出す", "Export to Word")}
         </button>
         <span style={{ flex: 1 }} />
         {/*
           二択はスイッチ（components/ToggleSwitch.tsx）。押すたびに反対側へ切り替わり、
           両側の名前をいつも出して、いまの側につまみを載せる（2026-09-20 の取り違えの教訓）
         */}
-        <ToggleSwitch label="向き" options={["縦書き", "横書き"]} first={vertical} onToggle={() => chooseVertical(!vertical)} />
+        <ToggleSwitch label={L("向き", "Layout")} options={[L("縦書き", "Vertical"), L("横書き", "Horizontal")]} first={vertical} onToggle={() => chooseVertical(!vertical)} />
         {/* 「いま書いてほしい」ときの保存。自動保存のときも使える */}
         <button
           onClick={saveNow}
           disabled={!canSaveNow(state, current) || loading}
-          title="いま保存する（Ctrl+S）"
+          title={L("いま保存する（Ctrl+S）", "Save now (Ctrl+S)")}
         >
-          保存
+          {L("保存", "Save")}
         </button>
-        <button onClick={togglePreview} disabled={current === null && !preview}>{preview ? "編集に戻る" : "プレビュー"}</button>
-        <select aria-label="判型" title="判型" value={formatId} onChange={(e) => chooseFormat(e.target.value)}>
+        <button onClick={togglePreview} disabled={current === null && !preview}>{preview ? L("編集に戻る", "Back to editing") : L("プレビュー", "Preview")}</button>
+        <select aria-label={L("判型", "Page format")} title={L("判型", "Page format")} value={formatId} onChange={(e) => chooseFormat(e.target.value)}>
           {formatsFor(vertical).map((f) => (
             <option key={f.id} value={f.id}>{f.label}</option>
           ))}
         </select>
-        <span role="group" aria-label="編集のやり直し" style={{ display: "inline-flex", gap: 2 }}>
-          <button type="button" onClick={() => travel(-1)} disabled={!travelable.undo || preview || loading} title="一つ前に戻す（Ctrl+Z）">
-            <span aria-hidden>↶ </span>戻る
+        <span role="group" aria-label={L("編集のやり直し", "Undo and redo")} style={{ display: "inline-flex", gap: 2 }}>
+          <button type="button" onClick={() => travel(-1)} disabled={!travelable.undo || preview || loading} title={L("一つ前に戻す（Ctrl+Z）", "Undo (Ctrl+Z)")}>
+            <span aria-hidden>↶ </span>{L("戻る", "Undo")}
           </button>
-          <button type="button" onClick={() => travel(1)} disabled={!travelable.redo || preview || loading} title="戻したものをやり直す（Ctrl+Y）">
-            <span aria-hidden>↷ </span>進む
+          <button type="button" onClick={() => travel(1)} disabled={!travelable.redo || preview || loading} title={L("戻したものをやり直す（Ctrl+Y）", "Redo (Ctrl+Y)")}>
+            <span aria-hidden>↷ </span>{L("進む", "Redo")}
           </button>
         </span>
         <button
@@ -2079,39 +2086,39 @@ export default function App() {
           onClick={() => (searchOpen ? closeSearch() : openSearch())}
           disabled={loading || current === null}
           aria-expanded={searchOpen}
-          title="この話の中を検索・置換する（Ctrl+F）"
+          title={L("この話の中を検索・置換する（Ctrl+F）", "Find and replace in this chapter (Ctrl+F)")}
         >
-          検索・置換
+          {L("検索・置換", "Find / Replace")}
         </button>
         {/* プレビューの空行の見せ方は、見ている間だけ帯に出す（ファイルは変えない） */}
         {preview ? (
-          <ToggleSwitch label="空行" options={["詰める", "そのまま"]} first={collapseBlank} onToggle={() => chooseCollapseBlank(!collapseBlank)} />
+          <ToggleSwitch label={L("空行", "Blank lines")} options={[L("詰める", "Collapse"), L("そのまま", "Keep")]} first={collapseBlank} onToggle={() => chooseCollapseBlank(!collapseBlank)} />
         ) : null}
         <MoreMenu>
           {/* 文字の大きさ。帯を特大でも二段に収めるため箱へ（2026-12-29）。細かくは設定画面 */}
           <TextSizePicker uiScale={display.uiScale} onChoose={(p) => changeDisplay(withPreset(display, p))} />
-          <ToggleSwitch label="行幅" options={["固定", "可変"]} first={lineFixed} onToggle={() => chooseLineFixed(!lineFixed)} />
-          <ToggleSwitch label="ページ" options={["区切る", "つなげる"]} first={pageBreaks} onToggle={() => choosePageBreaks(!pageBreaks)} />
+          <ToggleSwitch label={L("行幅", "Line width")} options={[L("固定", "Fixed"), L("可変", "Fluid")]} first={lineFixed} onToggle={() => chooseLineFixed(!lineFixed)} />
+          <ToggleSwitch label={L("ページ", "Pages")} options={[L("区切る", "Split"), L("つなげる", "Continuous")]} first={pageBreaks} onToggle={() => choosePageBreaks(!pageBreaks)} />
           <ToggleSwitch
-            label="保存"
-            options={["自動", "手動"]}
+            label={L("保存", "Saving")}
+            options={[L("自動", "Auto"), L("手動", "Manual")]}
             first={saveMode === "auto"}
             onToggle={() => chooseSaveMode(saveMode === "auto" ? "manual" : "auto")}
           />
           <button type="button" onClick={() => setHistoryOpen(true)} disabled={loading || current === null} aria-haspopup="dialog">
-            前の版を見る・戻す
+            {L("前の版を見る・戻す", "View / restore earlier versions")}
           </button>
           <button
             type="button"
             onClick={compactBlank}
             disabled={loading || current === null || preview}
           >
-            応募用に空行を消す
+            {L("応募用に空行を消す", "Remove blank lines for submission")}
           </button>
-          <p>空行を消すと、この話のファイルが変わります（「戻る」で取り消せます）。空行で間を取る Web 小説では押さないでください。</p>
+          <p>{L("空行を消すと、この話のファイルが変わります（「戻る」で取り消せます）。空行で間を取る Web 小説では押さないでください。", "Removing blank lines changes the file of this chapter (Undo takes it back). Do not use this for web fiction that uses blank lines for pacing.")}</p>
         </MoreMenu>
-        <button type="button" onClick={() => setSettingsOpen(true)} aria-haspopup="dialog" title="文字の大きさ・行間・見やすさの設定">
-          ⚙ 設定
+        <button type="button" onClick={() => setSettingsOpen(true)} aria-haspopup="dialog" title={L("文字の大きさ・行間・見やすさの設定", "Text size, line spacing, readability and language")}>
+          {L("⚙ 設定", "⚙ Settings")}
         </button>
       </header>
       {searchOpen && current !== null && !preview ? (
@@ -2166,7 +2173,7 @@ export default function App() {
       />
 
       <div style={{ flex: 1, minHeight: 0, display: "grid", gridTemplateColumns: `${sidebarWidth}px 6px minmax(0,1fr)`, columnGap: 3 }}>
-        <nav aria-label="フォルダと原稿" style={{ display: "flex", flexDirection: "column", minHeight: 0 }}>
+        <nav aria-label={L("フォルダと原稿", "Folders and chapters")} style={{ display: "flex", flexDirection: "column", minHeight: 0 }}>
           <FolderTree
             tree={tree ?? makeRoot(vault.name)}
             current={episodesDir}
@@ -2198,21 +2205,21 @@ export default function App() {
           onReset={() => { setSidebarWidth(SIDEBAR_DEFAULT_PX); saveSidebarWidth(SIDEBAR_DEFAULT_PX); }}
           restoreFocusRef={textareaRef}
         />
-        <main aria-label="本文" style={{ minHeight: 0 }}>
+        <main aria-label={L("本文", "Text")} style={{ minHeight: 0 }}>
           {loading ? (
             // 読み込み中に打てると、読み終わった中身で上書きされて消える
-            <div role="status" style={{ padding: 24, color: "#5f5c55", fontSize: "0.8125rem" }}>読み込み中…</div>
+            <div role="status" style={{ padding: 24, color: "#5f5c55", fontSize: "0.8125rem" }}>{L("読み込み中…", "Loading…")}</div>
           ) : current === null ? (
             // 話数を選ぶ前に打てると、その本文は保存の対象にならないまま消える
             <div style={{ padding: 24, color: "#5f5c55", fontSize: "0.8125rem" }}>
               {list.numbered.length + list.unnumbered.length > 0 ? (
-                "左の一覧から話を選んでください"
+                L("左の一覧から話を選んでください", "Choose a chapter from the list on the left")
               ) : (
                 <>
                   <p style={{ margin: "0 0 0.75rem" }}>
-                    このフォルダにはまだ話がありません。左の欄で題を入れて「作る」を押すと、書き始められます。
+                    {L("このフォルダにはまだ話がありません。左の欄で題を入れて「作る」を押すと、書き始められます。", "There are no chapters in this folder yet. Enter a title on the left and press “Create” to start writing.")}
                   </p>
-                  {creating ? null : <button onClick={openCreate}>最初の話を作る</button>}
+                  {creating ? null : <button onClick={openCreate}>{L("最初の話を作る", "Create the first chapter")}</button>}
                 </>
               )}
             </div>

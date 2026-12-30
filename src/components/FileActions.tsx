@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { splitExt, validateRename } from "../lib/newEpisode";
 import ToggleSwitch from "./ToggleSwitch";
+import { L } from "../lib/i18n";
 
 /** 改名の入力欄。一覧の行のすぐ下に開く。拡張子は .txt と .md だけを行き来できる。 */
 export function RenameForm({
@@ -56,7 +57,7 @@ export function RenameForm({
       }}
     >
       <label>
-        新しい名前
+        {L("新しい名前", "New name")}
         <input
           ref={input}
           type="text"
@@ -67,7 +68,7 @@ export function RenameForm({
         />
       </label>
       <ToggleSwitch
-        label="形式"
+        label={L("形式", "Format")}
         options={[".txt", ".md"]}
         first={!isMd}
         onToggle={() => {
@@ -79,8 +80,8 @@ export function RenameForm({
       />
       {error ? <div id={errorId} role="alert">{error}</div> : null}
       <div>
-        <button type="submit" disabled={busy || error !== null}>変える</button>
-        <button type="button" onClick={() => onClose(fileName)}>やめる</button>
+        <button type="submit" disabled={busy || error !== null}>{L("変える", "Rename")}</button>
+        <button type="button" onClick={() => onClose(fileName)}>{L("やめる", "Cancel")}</button>
       </div>
     </form>
   );
@@ -112,18 +113,18 @@ export function DeleteDialog({
   return (
     <dialog ref={ref} className="settings" role="alertdialog" aria-labelledby={titleId} aria-describedby={textId} onClose={onClose}>
       <div className="settings-head">
-        <h2 id={titleId}>{toTrash ? "ごみ箱に移しますか" : "削除しますか"}</h2>
+        <h2 id={titleId}>{toTrash ? L("ごみ箱に移しますか", "Move to the Recycle Bin?") : L("削除しますか", "Delete this file?")}</h2>
       </div>
       <div className="settings-body">
         <p id={textId} style={{ margin: 0 }}>
           <b>{fileName}</b>
           <br />
-          {toTrash ? "Windows のごみ箱から元に戻せます。" : "ブラウザ版ではごみ箱に入りません。元に戻せません。"}
+          {toTrash ? L("Windows のごみ箱から元に戻せます。", "You can restore it from the Windows Recycle Bin.") : L("ブラウザ版ではごみ箱に入りません。元に戻せません。", "The browser version does not use the Recycle Bin. This cannot be undone.")}
         </p>
       </div>
       <div className="settings-foot" style={{ justifyContent: "flex-end" }}>
-        <button type="button" autoFocus onClick={onClose}>やめる</button>
-        <button type="button" className="danger" onClick={onDelete}>{toTrash ? "ごみ箱に移す" : "削除する"}</button>
+        <button type="button" autoFocus onClick={onClose}>{L("やめる", "Cancel")}</button>
+        <button type="button" className="danger" onClick={onDelete}>{toTrash ? L("ごみ箱に移す", "Move to Recycle Bin") : L("削除する", "Delete")}</button>
       </div>
     </dialog>
   );

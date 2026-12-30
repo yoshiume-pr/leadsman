@@ -1,5 +1,6 @@
 import { localImageCandidates } from "./illustration";
 import type { Vault } from "./vault";
+import { L } from "./i18n";
 
 /**
  * ローカルの挿絵を Vault から読んで、表示用の URL にする。
@@ -50,7 +51,7 @@ export class LocalImageCache {
   private async resolve(path: string, generation: number): Promise<LocalImageResult> {
     const candidates = localImageCandidates(path, this.episodesDir);
     if (candidates.length === 0) {
-      return { ok: false, reason: `画像のパスが読めません: ${path}` };
+      return { ok: false, reason: L(`画像のパスが読めません: ${path}`, `Cannot read the image path: ${path}`) };
     }
     for (const candidate of candidates) {
       let blob: Blob;
@@ -64,7 +65,7 @@ export class LocalImageCache {
       // 読んでいる間に dispose された（作り直しが走った）なら、URL を作らない。
       // 作っても revoke する人がいない。
       if (generation !== this.generation) {
-        return { ok: false, reason: "読み込みを取り消しました" };
+        return { ok: false, reason: L("読み込みを取り消しました", "Loading was cancelled") };
       }
       const url = this.urls.createObjectURL(blob);
       this.created.add(url);
@@ -74,8 +75,8 @@ export class LocalImageCache {
       ok: false,
       reason:
         candidates.length === 1
-          ? `画像が見つかりません: ${candidates[0]}`
-          : `画像が見つかりません: ${candidates.join(" / ")}`,
+          ? L(`画像が見つかりません: ${candidates[0]}`, `Image not found: ${candidates[0]}`)
+          : L(`画像が見つかりません: ${candidates.join(" / ")}`, `Image not found: ${candidates.join(" / ")}`),
     };
   }
 

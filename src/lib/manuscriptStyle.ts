@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { L } from "./i18n";
 
 /**
  * 原稿の見え方。ダッシュボードの lib/manuscript.ts から写した
@@ -46,24 +47,24 @@ export interface FontOption {
 const SYSTEM_MINCHO = '"Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", serif';
 
 export const FONT_OPTIONS: readonly FontOption[] = [
-  { id: "yu", label: "游明朝", family: SYSTEM_MINCHO, weights: { normal: 400, bold: 600 } },
+  { id: "yu", get label() { return L("游明朝", "Yu Mincho"); }, family: SYSTEM_MINCHO, weights: { normal: 400, bold: 600 } },
   {
     id: "shippori",
-    label: "しっぽり明朝",
+    get label() { return L("しっぽり明朝", "Shippori Mincho"); },
     family: `"Shippori Mincho", ${SYSTEM_MINCHO}`,
     weights: { normal: 400, bold: 600 },
   },
   {
     id: "bizud",
-    label: "BIZ UD明朝",
+    get label() { return L("BIZ UD明朝", "BIZ UDMincho"); },
     family: `"BIZ UDMincho", ${SYSTEM_MINCHO}`,
     weights: { normal: 400, bold: 700 },
   },
 ];
 
 export const WEIGHT_OPTIONS: readonly { id: FontWeightId; label: string }[] = [
-  { id: "normal", label: "標準" },
-  { id: "bold", label: "太め" },
+  { id: "normal", get label() { return L("標準", "Regular"); } },
+  { id: "bold", get label() { return L("太め", "Bold"); } },
 ];
 
 export const DEFAULT_FONT: FontId = "shippori";

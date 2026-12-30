@@ -1,6 +1,7 @@
 import { useRef, useState, type RefObject } from "react";
 import { handleKeyAction } from "../lib/handleKeys";
 import { clampChars, pxToChars } from "../lib/lineChars";
+import { L } from "../lib/i18n";
 
 /** 動かしたとみなす最小の距離（px）。これ未満はただのクリック（ダブルクリックの前半など）。 */
 const DRAG_THRESHOLD_PX = 3;
@@ -147,17 +148,17 @@ export default function LineWidthHandle({
 
   // ドラッグ中は仮の字数、キーボードで選んでいる間は決まっている字数を出す
   const shown = chars !== undefined ? chars : focused ? committed : undefined;
-  const label = shown === undefined ? null : shown === null ? "窓いっぱい" : `${shown}字`;
+  const label = shown === undefined ? null : shown === null ? L("窓いっぱい", "Full width") : L(`${shown}字`, `${shown} chars`);
 
   return (
     <>
       <div
         role="separator"
         aria-orientation={vertical ? "horizontal" : "vertical"}
-        aria-label="行の長さ（ドラッグか矢印キーで変える。ダブルクリックか Home で窓いっぱい）"
-        aria-valuetext={committed === null ? "窓いっぱい" : `1行${committed}字`}
+        aria-label={L("行の長さ（ドラッグか矢印キーで変える。ダブルクリックか Home で窓いっぱい）", "Line length (drag or use the arrow keys; double-click or Home for full width)")}
+        aria-valuetext={committed === null ? L("窓いっぱい", "Full width") : L(`1行${committed}字`, `${committed} characters per line`)}
         {...(committed === null ? {} : { "aria-valuenow": committed })}
-        title="ドラッグか矢印キーで行の長さを変える（ダブルクリックか Home で窓いっぱい）"
+        title={L("ドラッグか矢印キーで行の長さを変える（ダブルクリックか Home で窓いっぱい）", "Drag or use the arrow keys to change the line length (double-click or Home for full width)")}
         tabIndex={0}
         onKeyDown={onKeyDown}
         onFocus={() => setFocused(true)}

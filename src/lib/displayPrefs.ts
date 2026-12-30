@@ -1,4 +1,5 @@
 import { LINE_HEIGHT } from "./manuscriptStyle";
+import { L } from "./i18n";
 
 /**
  * 見やすさの設定（文字の大きさ・行間・コントラスト・動き）。作者ごとの好みで、原稿には関係しない。
@@ -39,10 +40,10 @@ export interface TextSizePreset {
 
 /** 上の帯の四つ。中が今までの見た目。 */
 export const TEXT_SIZE_PRESETS: readonly TextSizePreset[] = [
-  { id: "small", label: "小", scale: 0.85 },
-  { id: "medium", label: "中", scale: 1 },
-  { id: "large", label: "大", scale: 1.25 },
-  { id: "xlarge", label: "特大", scale: 1.5 },
+  { id: "small", get label() { return L("小", "S"); }, scale: 0.85 },
+  { id: "medium", get label() { return L("中", "M"); }, scale: 1 },
+  { id: "large", get label() { return L("大", "L"); }, scale: 1.25 },
+  { id: "xlarge", get label() { return L("特大", "XL"); }, scale: 1.5 },
 ];
 
 export interface DisplayPrefs {

@@ -1,6 +1,8 @@
 import { episodePath, type EpisodeList } from "./episodeList";
 import { detectEol, type Eol } from "./lineEndings";
 import type { Vault } from "./vault";
+import { isEnglishNumbered } from "./episodeNo";
+import { getLang, L } from "./i18n";
 
 /**
  * 「＋ 新しい話」の部品（画面を持たない関数だけ）。
@@ -40,14 +42,30 @@ export function nextEpisodeNo(list: EpisodeList): number {
   return max + 1;
 }
 
+/** 話数つきの名前の形。ja は「第01話_題」、en は「Chapter 01_題」。 */
+export type NamingStyle = "ja" | "en";
+
+/**
+ * 新しい話の名前の形。フォルダに話数つきの原稿があればその形に合わせ、無ければ画面の言葉に合わせる
+ * （一つの作品の中で「第1話」と「Chapter 2」を混ぜない）。
+ */
+export function namingStyle(list: EpisodeList): NamingStyle {
+  for (const e of list.numbered) {
+    if (/^第.+話/.test(e.fileName)) return "ja";
+    if (isEnglishNumbered(e.fileName)) return "en";
+  }
+  return getLang();
+}
+
 /**
  * 第01話_雨.txt / 第145話_霧.txt。**1〜9 だけ 2 桁に揃え、10 以上は桁を足さない**
  * ——作者の既存ファイルがその形で、揃えると「第010話」のような別物になる。
  */
-export function newEpisodeFileName(no: number, title: string, ext: ManuscriptExt = ".txt"): string {
+export function newEpisodeFileName(no: number, title: string, ext: ManuscriptExt = ".txt", style: NamingStyle = "ja"): string {
   const n = no < 10 ? String(no).padStart(2, "0") : String(no);
   const t = title.trim();
-  return t === "" ? `第${n}話${ext}` : `第${n}話_${t}${ext}`;
+  const head = style === "en" ? `Chapter ${n}` : `第${n}話`;
+  return t === "" ? `${head}${ext}` : `${head}_${t}${ext}`;
 }
 
 /** 作ってよければ null。だめなら、そのまま画面に出せる日本語の理由。 */
@@ -57,12 +75,12 @@ export function validateNewEpisode(
   list: EpisodeList
 ): string | null {
   if (!Number.isInteger(no) || no < 1 || no > MAX_EPISODE_NO) {
-    return `話数は 1 以上 ${MAX_EPISODE_NO} 以下の整数にしてください`;
+    return L(`話数は 1 以上 ${MAX_EPISODE_NO} 以下の整数にしてください`, `The chapter number must be a whole number from 1 to ${MAX_EPISODE_NO}`);
   }
 
   // 同じ話数を二つ作ると、一覧で両方が並んで作者が取り違える。先に断る。
   const dup = list.numbered.find((e) => e.episodeNo === no);
-  if (dup) return `第${no}話は既にあります（${dup.fileName}）`;
+  if (dup) return L(`第${no}話は既にあります（${dup.fileName}）`, `Chapter ${no} already exists (${dup.fileName})`);
 
   return titleProblem(title.trim());
 }
@@ -74,10 +92,10 @@ const RESERVED = /^(con|prn|aux|nul|com[0-9]|lpt[0-9])(\.|$)/i;
 /** 題の形の問題（使えない文字・長さ）。話数つき・話数なしで同じ規則を使う。 */
 function titleProblem(t: string): string | null {
   if (FORBIDDEN.test(t)) {
-    return "タイトルに使えない文字があります（\\ / : * ? \" < > | と制御文字）";
+    return L("タイトルに使えない文字があります（\\ / : * ? \" < > | と制御文字）", "The title contains characters that cannot be used (\\ / : * ? \" < > | and control characters)");
   }
   if (t.length > MAX_TITLE_LENGTH) {
-    return `タイトルは ${MAX_TITLE_LENGTH} 文字までにしてください`;
+    return L(`タイトルは ${MAX_TITLE_LENGTH} 文字までにしてください`, `The title can be up to ${MAX_TITLE_LENGTH} characters`);
   }
   return null;
 }
@@ -104,15 +122,15 @@ export function validatePlainFile(
   ext: ManuscriptExt = ".txt"
 ): string | null {
   const t = title.trim();
-  if (t === "") return "タイトルを入れてください（ファイル名になります）";
+  if (t === "") return L("タイトルを入れてください（ファイル名になります）", "Enter a title (it becomes the file name)");
   const invalid = titleProblem(t);
   if (invalid !== null) return invalid;
-  if (RESERVED.test(t)) return "この名前は Windows が使っているので付けられません";
-  if (/^\./.test(t)) return "名前の始まりにピリオドは使えません";
+  if (RESERVED.test(t)) return L("この名前は Windows が使っているので付けられません", "This name is reserved by Windows");
+  if (/^\./.test(t)) return L("名前の始まりにピリオドは使えません", "A name cannot start with a period");
 
   const lower = plainFileName(t, ext).toLowerCase();
   const dup = existingNames.find((n) => n.toLowerCase() === lower);
-  if (dup) return `${dup} は既にあります`;
+  if (dup) return L(`${dup} は既にあります`, `${dup} already exists`);
   return null;
 }
 
@@ -122,14 +140,14 @@ export function validatePlainFile(
  */
 export function validateFolderName(name: string, existing: readonly string[] = []): string | null {
   const t = name.trim();
-  if (t === "") return "名前を入れてください";
-  if (FORBIDDEN.test(t)) return "名前に使えない文字があります（\\ / : * ? \" < > | と制御文字）";
-  if (/^\./.test(t)) return "名前の始まりにピリオドは使えません";
-  if (/\.$/.test(t)) return "名前の終わりにピリオドは使えません";
-  if (RESERVED.test(t) || t.toLowerCase() === "node_modules") return "この名前は使えません";
-  if (t.length > MAX_TITLE_LENGTH) return `名前は ${MAX_TITLE_LENGTH} 文字までにしてください`;
+  if (t === "") return L("名前を入れてください", "Enter a name");
+  if (FORBIDDEN.test(t)) return L("名前に使えない文字があります（\\ / : * ? \" < > | と制御文字）", "The name contains characters that cannot be used (\\ / : * ? \" < > | and control characters)");
+  if (/^\./.test(t)) return L("名前の始まりにピリオドは使えません", "A name cannot start with a period");
+  if (/\.$/.test(t)) return L("名前の終わりにピリオドは使えません", "A name cannot end with a period");
+  if (RESERVED.test(t) || t.toLowerCase() === "node_modules") return L("この名前は使えません", "This name cannot be used");
+  if (t.length > MAX_TITLE_LENGTH) return L(`名前は ${MAX_TITLE_LENGTH} 文字までにしてください`, `The name can be up to ${MAX_TITLE_LENGTH} characters`);
   const dup = existing.find((n) => n.toLowerCase() === t.toLowerCase());
-  return dup ? `${dup} は既にあります` : null;
+  return dup ? L(`${dup} は既にあります`, `${dup} already exists`) : null;
 }
 
 /** 「第01話_霧.txt」を「第01話_霧」と「.txt」に分ける。 */
@@ -153,14 +171,14 @@ export function validateRename(
   ext: string = splitExt(oldName)[1]
 ): string | null {
   const t = stem.trim();
-  if (t === "") return "名前を入れてください";
-  if (FORBIDDEN.test(t)) return "名前に使えない文字があります（\\ / : * ? \" < > | と制御文字）";
-  if (/[. ]$/.test(t)) return "名前の終わりにピリオドは使えません";
-  if (RESERVED.test(t)) return "この名前は Windows が使っているので付けられません";
-  if (t.length > MAX_STEM_LENGTH) return `名前は ${MAX_STEM_LENGTH} 文字までにしてください`;
+  if (t === "") return L("名前を入れてください", "Enter a name");
+  if (FORBIDDEN.test(t)) return L("名前に使えない文字があります（\\ / : * ? \" < > | と制御文字）", "The name contains characters that cannot be used (\\ / : * ? \" < > | and control characters)");
+  if (/[. ]$/.test(t)) return L("名前の終わりにピリオドは使えません", "A name cannot end with a period");
+  if (RESERVED.test(t)) return L("この名前は Windows が使っているので付けられません", "This name is reserved by Windows");
+  if (t.length > MAX_STEM_LENGTH) return L(`名前は ${MAX_STEM_LENGTH} 文字までにしてください`, `The name can be up to ${MAX_STEM_LENGTH} characters`);
   const next = (t + ext).toLowerCase();
   const dup = existing.find((n) => n !== oldName && n.toLowerCase() === next);
-  return dup ? `${dup} は既にあります` : null;
+  return dup ? L(`${dup} は既にあります`, `${dup} already exists`) : null;
 }
 
 /**

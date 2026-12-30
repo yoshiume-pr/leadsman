@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { isTauri } from "../lib/tauriVault";
+import { L } from "../lib/i18n";
 
 /**
  * 開始画面の「フォルダの選び方」。三枚の模擬画面で、押す所と、そのあと何が起きるかを見せる。
@@ -57,46 +58,46 @@ function Folder({ x, y, name, on = false }: { x: number; y: number; name: string
 export function StartGuide() {
   return (
     <section className="start-guide" aria-labelledby="start-guide-title">
-      <h2 id="start-guide-title">すでに原稿があるとき：フォルダの選び方</h2>
+      <h2 id="start-guide-title">{L("すでに原稿があるとき：フォルダの選び方", "Already have a manuscript? How to choose its folder")}</h2>
       <ol>
         <li>
-          <Shot title="執筆エディタ">
-            <text x="20" y="58" fontSize="14" fill={INK}>執筆エディタ</text>
+          <Shot title="Leadsman">
+            <text x="20" y="58" fontSize="14" fill={INK}>Leadsman</text>
             <rect x="20" y="78" width="124" height="34" rx="4" fill="#fff" stroke={LINE} />
-            <text x="82" y="99" fontSize="11" textAnchor="middle" fill={INK}>新しい作品を始める</text>
+            <text x="82" y="99" fontSize="11" textAnchor="middle" fill={INK}>{L("新しい作品を始める", "Start a new work")}</text>
             <rect x="160" y="78" width="112" height="34" rx="4" fill="#fff" stroke={LINE} />
-            <text x="216" y="99" fontSize="11" textAnchor="middle" fill={INK}>フォルダを選ぶ</text>
+            <text x="216" y="99" fontSize="11" textAnchor="middle" fill={INK}>{L("フォルダを選ぶ", "Choose a folder")}</text>
             <Here x={160} y={78} w={112} h={34} />
           </Shot>
-          <p><b>「フォルダを選ぶ」を押す</b></p>
+          <p><b>{L("「フォルダを選ぶ」を押す", "Press “Choose a folder”")}</b></p>
         </li>
         <li>
-          <Shot title="フォルダーの選択">
+          <Shot title={L("フォルダーの選択", "Select Folder")}>
             <path d="M80 27v120M1 147h298" stroke="#d0cdc5" fill="none" />
-            <text x="10" y="50" fontSize="10" fill={INK}>デスクトップ</text>
-            <text x="10" y="70" fontSize="10" fill={INK}>ドキュメント</text>
-            <Folder x={98} y={42} name="写真" />
-            <Folder x={98} y={72} name="灯台の町（原稿）" on />
-            <Folder x={98} y={102} name="メモ" />
+            <text x="10" y="50" fontSize="10" fill={INK}>{L("デスクトップ", "Desktop")}</text>
+            <text x="10" y="70" fontSize="10" fill={INK}>{L("ドキュメント", "Documents")}</text>
+            <Folder x={98} y={42} name={L("写真", "Photos")} />
+            <Folder x={98} y={72} name={L("灯台の町（原稿）", "Lighthouse Town")} on />
+            <Folder x={98} y={102} name={L("メモ", "Notes")} />
             <rect x="118" y="156" width="104" height="24" rx="3" fill={BLUE} />
-            <text x="170" y="172" fontSize="11" textAnchor="middle" fill="#fff">フォルダーの選択</text>
+            <text x="170" y="172" fontSize="11" textAnchor="middle" fill="#fff">{L("フォルダーの選択", "Select Folder")}</text>
             <rect x="238" y="156" width="52" height="24" rx="3" fill="#fff" stroke={LINE} />
-            <text x="264" y="172" fontSize="10" textAnchor="middle" fill={INK}>取り消し</text>
+            <text x="264" y="172" fontSize="10" textAnchor="middle" fill={INK}>{L("取り消し", "Cancel")}</text>
             <Here x={118} y={156} w={104} h={24} />
           </Shot>
           <p>
-            <b>原稿の入ったフォルダを選ぶ</b>
-            この窓には、中の .txt や .md は出ません。何も無いように見えても、そのまま選んで大丈夫です。
-            {isTauri() ? null : " このあとブラウザが編集の許可を尋ねたら、許可してください。"}
+            <b>{L("原稿の入ったフォルダを選ぶ", "Select the folder that holds your manuscript")}</b>
+            {L("この窓には、中の .txt や .md は出ません。何も無いように見えても、そのまま選んで大丈夫です。", " This window does not show the .txt and .md files inside. It is fine to select the folder even if it looks empty.")}
+            {isTauri() ? null : L(" このあとブラウザが編集の許可を尋ねたら、許可してください。", " If the browser then asks for permission to edit, please allow it.")}
           </p>
         </li>
         <li>
-          <Shot title="第2話 嵐の夜 — 執筆エディタ">
+          <Shot title={L("第2話 嵐の夜 — Leadsman", "02 Storm — Leadsman")}>
             <path d="M96 27v162" stroke="#d0cdc5" />
             <rect x="8" y="62" width="82" height="22" rx="3" fill="#e6f1fb" stroke={BLUE} />
-            <text x="14" y="52" fontSize="11" fill={INK}>第1話 灯</text>
-            <text x="14" y="77" fontSize="11" fill={INK}>第2話 嵐の夜</text>
-            <text x="14" y="102" fontSize="11" fill={INK}>第3話 船出</text>
+            <text x="14" y="52" fontSize="11" fill={INK}>{L("第1話 灯", "01 The Light")}</text>
+            <text x="14" y="77" fontSize="11" fill={INK}>{L("第2話 嵐の夜", "02 Storm")}</text>
+            <text x="14" y="102" fontSize="11" fill={INK}>{L("第3話 船出", "03 Setting Sail")}</text>
             {["　風が鳴った。", "灯台の明かりが", "海を照らす。", "　扉をたたく", "音がした。"].map((t, i) => (
               <text key={t} x={274 - i * 30} y="44" fontSize="14" fill={INK}>
                 {[...t].map((c, j) => (
@@ -112,8 +113,8 @@ export function StartGuide() {
             ))}
           </Shot>
           <p>
-            <b>話が左に並ぶので、押して書き始める</b>
-            書いたものは、選んだフォルダのファイルにそのまま保存されます。
+            <b>{L("話が左に並ぶので、押して書き始める", "Your chapters appear on the left. Click one and start writing.")}</b>
+            {L("書いたものは、選んだフォルダのファイルにそのまま保存されます。", " What you write is saved straight to the files in the folder you chose.")}
           </p>
         </li>
       </ol>

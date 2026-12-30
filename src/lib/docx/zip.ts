@@ -1,3 +1,5 @@
+import { L } from "../i18n";
+
 /**
  * .docx の入れ物（zip）を書く。**圧縮しない（stored）**最小の書き手。
  *
@@ -113,14 +115,14 @@ export function makeStoredZip(entries: ZipEntry[], when: Date = new Date()): Uin
 export function readStoredZip(zip: Uint8Array): Map<string, Uint8Array> {
   const v = new DataView(zip.buffer, zip.byteOffset, zip.byteLength);
   const endAt = zip.length - 22;
-  if (v.getUint32(endAt, true) !== 0x06054b50) throw new Error("zip の終わりが見つかりません");
+  if (v.getUint32(endAt, true) !== 0x06054b50) throw new Error(L("zip の終わりが見つかりません", "The end of the zip file was not found"));
   const count = v.getUint16(endAt + 10, true);
   let p = v.getUint32(endAt + 16, true);
   const dec = new TextDecoder();
   const out = new Map<string, Uint8Array>();
   for (let i = 0; i < count; i++) {
-    if (v.getUint32(p, true) !== 0x02014b50) throw new Error("中央ディレクトリが壊れています");
-    if (v.getUint16(p + 10, true) !== 0) throw new Error("圧縮された項目は読めません");
+    if (v.getUint32(p, true) !== 0x02014b50) throw new Error(L("中央ディレクトリが壊れています", "The central directory is damaged"));
+    if (v.getUint16(p + 10, true) !== 0) throw new Error(L("圧縮された項目は読めません", "Compressed entries cannot be read"));
     const crc = v.getUint32(p + 16, true);
     const size = v.getUint32(p + 20, true);
     const nameLen = v.getUint16(p + 28, true);
@@ -132,7 +134,7 @@ export function readStoredZip(zip: Uint8Array): Map<string, Uint8Array> {
     const localExtra = v.getUint16(localAt + 28, true);
     const start = localAt + 30 + localNameLen + localExtra;
     const data = zip.subarray(start, start + size);
-    if (crc32(data) !== crc) throw new Error(`CRC が合いません: ${name}`);
+    if (crc32(data) !== crc) throw new Error(L(`CRC が合いません: ${name}`, `CRC mismatch: ${name}`));
     out.set(name, data);
     p += 46 + nameLen + extraLen + commentLen;
   }

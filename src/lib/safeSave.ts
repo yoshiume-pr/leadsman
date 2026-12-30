@@ -1,6 +1,7 @@
 import type { Backups } from "./backup";
 import { looksUndecodable } from "./encodingGuard";
 import { VaultError, type Vault } from "./vault";
+import { L } from "./i18n";
 
 const noBom = (s: string) => (s.startsWith("\uFEFF") ? s.slice(1) : s);
 
@@ -17,11 +18,11 @@ export async function writeVerified(vault: Vault, path: string, raw: string): Pr
   try {
     back = await vault.read(path);
   } catch (cause) {
-    throw new VaultError("保存したファイルを読み戻せません。保存できたか分からないので、未保存のままにしています", path, { cause });
+    throw new VaultError(L("保存したファイルを読み戻せません。保存できたか分からないので、未保存のままにしています", "The saved file could not be read back. It is not certain that it was saved, so it is kept as unsaved."), path, { cause });
   }
   // read は BOM を落として返す
   if (noBom(back) !== noBom(raw)) {
-    throw new VaultError("保存の途中で止まり、ファイルが欠けています。本文は画面に残っています。もう一度保存するか、「別の名前で保存…」で逃がしてください", path);
+    throw new VaultError(L("保存の途中で止まり、ファイルが欠けています。本文は画面に残っています。もう一度保存するか、「別の名前で保存…」で逃がしてください", "Saving stopped partway and the file is incomplete. Your text is still on the screen. Save again, or keep it with “Save under another name…”."), path);
   }
 }
 
@@ -34,17 +35,17 @@ export async function guardPermanentDelete(backups: Backups, vault: Vault, path:
   try {
     body = await vault.read(path);
   } catch {
-    return "中身を読めないので、削除しませんでした（控えを残せません）";
+    return L("中身を読めないので、削除しませんでした（控えを残せません）", "Not deleted, because the file could not be read (no backup can be kept)");
   }
   if (body === "") return null;
   // 化けた文字列を控えにしても戻せない
-  if (looksUndecodable(body)) return "文字コードが UTF-8 ではないので、削除しませんでした（控えを残せず、元に戻せなくなります）。エクスプローラーから消してください";
+  if (looksUndecodable(body)) return L("文字コードが UTF-8 ではないので、削除しませんでした（控えを残せず、元に戻せなくなります）。エクスプローラーから消してください", "Not deleted, because the file is not UTF-8 text (no backup can be kept, so it could not be restored). Delete it from File Explorer.");
   try {
     await backups.keep(vault, path, body, "削除の前");
     const latest = (await backups.list(vault, path))[0];
-    if (!latest || (await backups.read(vault, path, latest.name)) !== body) throw new Error("控えを読み戻せません");
+    if (!latest || (await backups.read(vault, path, latest.name)) !== body) throw new Error(L("控えを読み戻せません", "The backup could not be read back"));
   } catch {
-    return "控えを残せなかったので、削除しませんでした";
+    return L("控えを残せなかったので、削除しませんでした", "Not deleted, because a backup could not be kept");
   }
   return null;
 }

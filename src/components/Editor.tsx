@@ -18,6 +18,7 @@ import {
   pageSeamStyle,
   type PageInfo,
 } from "../lib/pagePaper";
+import { L } from "../lib/i18n";
 
 /** 机の幅（紙の外側の余白、px）。 */
 const DESK_PADDING_PX = 12;
@@ -239,7 +240,9 @@ export default function Editor({
       >
         <textarea
           ref={ref}
-          aria-label="本文"
+          // 原稿は日本語。画面を英語にしても、漢字を日本の字の形で出す
+          lang="ja"
+          aria-label={L("本文", "Text")}
           value={value}
           spellCheck={false}
           onChange={(e) => onChange(e.target.value)}

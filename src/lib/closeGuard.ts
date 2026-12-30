@@ -1,5 +1,6 @@
 import { CONFLICT_CLOSE_MESSAGE } from "./externalChange";
 import { isTauri } from "./tauriVault";
+import { L } from "./i18n";
 
 /**
  * 窓を閉じようとしたときの次の一手。
@@ -21,7 +22,7 @@ export function decideOnClose(input: { pending: boolean; saveOk?: boolean }): Cl
 
 /** 保存に失敗したまま閉じようとしたときに出す確認の文。 */
 export function closeAskMessage(reason: string | undefined): string {
-  return `保存できませんでした: ${reason ?? "理由は分かりません"}\n保存せずに閉じますか？`;
+  return L(`保存できませんでした: ${reason ?? "理由は分かりません"}\n保存せずに閉じますか？`, `Could not save: ${reason ?? "unknown reason"}\nClose without saving?`);
 }
 
 /** handleCloseRequest が外の世界に頼むもの。テストでは偽物を渡す。 */
@@ -73,7 +74,7 @@ export async function handleCloseRequest(
   }
   if (decision === "ask") {
     // 理由はステータスバーにも残っている。「戻る」ならそのまま編集を続けられる
-    const message = conflict ? CONFLICT_CLOSE_MESSAGE : closeAskMessage(deps.lastError());
+    const message = conflict ? CONFLICT_CLOSE_MESSAGE() : closeAskMessage(deps.lastError());
     if (!(await deps.confirmClose(message))) return;
   }
   // close() ではなく destroy()：close() は closeRequested をもう一度出すので、
@@ -97,7 +98,7 @@ export async function registerCloseGuard(
     handleCloseRequest(event, {
       ...deps,
       confirmClose: (message) =>
-        ask(message, { title: "執筆エディタ", kind: "warning", okLabel: "閉じる", cancelLabel: "戻る" }),
+        ask(message, { title: "Leadsman", kind: "warning", okLabel: L("閉じる", "Close"), cancelLabel: L("戻る", "Go back") }),
       destroy: () => win.destroy(),
     }),
   );

@@ -1,10 +1,10 @@
 import { episodeLabel, parseEpisodeFileName } from "./episodeNo";
 import { isTauri } from "./tauriVault";
 
-export const APP_NAME = "執筆エディタ";
+export const APP_NAME = "Leadsman";
 
 /**
- * 窓の題。開いている話があれば「第N話 タイトル — 執筆エディタ」、未保存なら先頭に ●。
+ * 窓の題。開いている話があれば「第N話 タイトル — Leadsman」、未保存なら先頭に ●。
  * 話を開いていなければアプリ名だけ。
  */
 export function windowTitle(fileName: string | null, unsaved: boolean): string {

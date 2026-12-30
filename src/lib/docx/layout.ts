@@ -1,3 +1,5 @@
+import { L } from "../i18n";
+
 /**
  * 応募用 .docx の版面（用紙・向き・組み方向・字数×行数・文字の大きさ）。
  *
@@ -13,7 +15,7 @@ export type PaperId = "A4" | "B5" | "A5";
 /** 用紙の縦置きの幅×高さ（twip）。B5 は日本の B5（JIS、182×257mm）。 */
 export const PAPERS: { id: PaperId; label: string; w: number; h: number }[] = [
   { id: "A4", label: "A4", w: 11906, h: 16838 },
-  { id: "B5", label: "B5（JIS）", w: 10318, h: 14570 },
+  { id: "B5", get label() { return L("B5（JIS）", "B5 (JIS)"); }, w: 10318, h: 14570 },
   { id: "A5", label: "A5", w: 8391, h: 11906 },
 ];
 
@@ -47,7 +49,7 @@ export const SUBARU_LAYOUT: DocxLayout = {
 };
 
 export const DOCX_PRESETS: DocxPreset[] = [
-  { id: "subaru", label: "小説すばる新人賞（A4横・縦組・40字×30行・11pt）", layout: SUBARU_LAYOUT },
+  { id: "subaru", get label() { return L("小説すばる新人賞（A4横・縦組・40字×30行・11pt）", "Shosetsu Subaru New Writer Award (A4, vertical, 40 × 30, 11 pt)"); }, layout: SUBARU_LAYOUT },
 ];
 
 /** 余白（twip。実際の紙の上下左右）。公式テンプレートの値。どの版面でも同じ余白を使う。 */
@@ -99,24 +101,24 @@ export function pageGeometry(l: DocxLayout): PageGeometry {
 
 /** 書き出せない版面なら理由を返す。書き出せるなら null。 */
 export function validateLayout(l: DocxLayout): string | null {
-  if (!PAPERS.some((p) => p.id === l.paper)) return "用紙が分かりません";
+  if (!PAPERS.some((p) => p.id === l.paper)) return L("用紙が分かりません", "Unknown paper size");
   if (!Number.isInteger(l.chars) || l.chars < CHARS_MIN || l.chars > CHARS_MAX) {
-    return `1行の字数は ${CHARS_MIN}〜${CHARS_MAX} の整数にしてください`;
+    return L(`1行の字数は ${CHARS_MIN}〜${CHARS_MAX} の整数にしてください`, `Characters per line must be a whole number from ${CHARS_MIN} to ${CHARS_MAX}`);
   }
   if (!Number.isInteger(l.lines) || l.lines < LINES_MIN || l.lines > LINES_MAX) {
-    return `1ページの行数は ${LINES_MIN}〜${LINES_MAX} の整数にしてください`;
+    return L(`1ページの行数は ${LINES_MIN}〜${LINES_MAX} の整数にしてください`, `Lines per page must be a whole number from ${LINES_MIN} to ${LINES_MAX}`);
   }
   if (!Number.isFinite(l.fontPt) || l.fontPt < FONT_PT_MIN || l.fontPt > FONT_PT_MAX || Math.round(l.fontPt * 2) !== l.fontPt * 2) {
-    return `文字の大きさは ${FONT_PT_MIN}〜${FONT_PT_MAX} pt（0.5 刻み）にしてください`;
+    return L(`文字の大きさは ${FONT_PT_MIN}〜${FONT_PT_MAX} pt（0.5 刻み）にしてください`, `Font size must be from ${FONT_PT_MIN} to ${FONT_PT_MAX} pt, in steps of 0.5`);
   }
   const g = pageGeometry(l);
   // 字を詰めすぎると Word は字を重ねるか、字数を守らない
   if (g.charPitchPt < l.fontPt * 0.75) {
-    return `${l.chars}字は、この用紙と文字の大きさ（${l.fontPt}pt）では1行に入りません。字数を減らすか、文字を小さくしてください`;
+    return L(`${l.chars}字は、この用紙と文字の大きさ（${l.fontPt}pt）では1行に入りません。字数を減らすか、文字を小さくしてください`, `${l.chars} characters do not fit on one line with this paper and font size (${l.fontPt} pt). Use fewer characters or a smaller font.`);
   }
   // 行送りが字の高さより狭いと行が重なる（ルビの分も見て 1.3 倍を下限にする）
   if (g.linePitch / 20 < l.fontPt * 1.3) {
-    return `${l.lines}行は、この用紙と文字の大きさ（${l.fontPt}pt）では1ページに入りません。行数を減らすか、文字を小さくしてください`;
+    return L(`${l.lines}行は、この用紙と文字の大きさ（${l.fontPt}pt）では1ページに入りません。行数を減らすか、文字を小さくしてください`, `${l.lines} lines do not fit on one page with this paper and font size (${l.fontPt} pt). Use fewer lines or a smaller font.`);
   }
   return null;
 }

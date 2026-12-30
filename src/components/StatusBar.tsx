@@ -1,6 +1,7 @@
 import { charCountLabel } from "../lib/charCount";
 import { pageIndicatorLabel, type PageInfo } from "../lib/pagePaper";
 import { saveStateLabel, type SaveMode, type SaveState } from "../lib/saveAction";
+import { L } from "../lib/i18n";
 
 export type { SaveState };
 
@@ -53,7 +54,7 @@ export default function StatusBar({
           color: state === "error" ? "#a32d2d" : "#6b6a65",
         }}
       >
-        <span>ファイルを選んでください</span>
+        <span>{L("ファイルを選んでください", "Choose a file")}</span>
         {message ? <span role={state === "error" ? "alert" : undefined}>— {message}</span> : null}
       </div>
     );
@@ -69,7 +70,7 @@ export default function StatusBar({
         flexWrap: "wrap",
       }}
     >
-      <span>{path || "ファイルを選んでください"}</span>
+      <span>{path || L("ファイルを選んでください", "Choose a file")}</span>
       <span>·</span>
       <span>{charCountLabel(charCount, selectedCount)}</span>
       {pages ? (
@@ -84,12 +85,12 @@ export default function StatusBar({
       {message ? <span role={alarming ? "alert" : undefined}>— {message}</span> : null}
       {state === "conflict" ? (
         <>
-          <button onClick={onReloadExternal}>外の版を読み直す（自分の変更は捨てる）</button>
-          <button onClick={onOverwrite}>自分の版で上書き保存</button>
+          <button onClick={onReloadExternal}>{L("外の版を読み直す（自分の変更は捨てる）", "Load the outside version (discard my changes)")}</button>
+          <button onClick={onOverwrite}>{L("自分の版で上書き保存", "Overwrite with my version")}</button>
         </>
       ) : null}
-      {onRecreate ? <button onClick={onRecreate}>この名前で作り直す</button> : null}
-      {onSaveCopy ? <button onClick={onSaveCopy}>別の名前で保存…</button> : null}
+      {onRecreate ? <button onClick={onRecreate}>{L("この名前で作り直す", "Recreate with this name")}</button> : null}
+      {onSaveCopy ? <button onClick={onSaveCopy}>{L("別の名前で保存…", "Save under another name…")}</button> : null}
     </div>
   );
 }

@@ -1,3 +1,5 @@
+import { L } from "../lib/i18n";
+
 /**
  * 二択の切り替えスイッチ（向き 縦書き／横書き、行幅 固定／可変、ページ 区切る／つなげる、
  * 保存 自動／手動）。**押すたびに反対側へ切り替わる。**
@@ -37,8 +39,8 @@ export default function ToggleSwitch({
       className="tgl"
       role="switch"
       aria-checked={first}
-      aria-label={`${label}：いまは${current}。押すと${other}`}
-      title={title ?? `いまは${current}。押すと${other}に切り替える`}
+      aria-label={L(`${label}：いまは${current}。押すと${other}`, `${label}: now ${current}. Press for ${other}`)}
+      title={title ?? L(`いまは${current}。押すと${other}に切り替える`, `Now ${current}. Press to switch to ${other}`)}
       onClick={onToggle}
     >
       <span className="tgl-label" aria-hidden>

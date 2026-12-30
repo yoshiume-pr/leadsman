@@ -1,3 +1,5 @@
+import { L } from "./i18n";
+
 /**
  * 開いている話が**アプリの外で書き換えられた**ときの判断（Claude Code が書いた・OneDrive が
  * 別の PC の版を持ってきた、など）。画面（App）は React なので、試せる部分をここに切り出す。
@@ -66,15 +68,20 @@ export function classifyDiskText(input: {
 }
 
 /** 衝突したときに状態欄へ出す文。保存を止めていることを言う。 */
-export const CONFLICT_MESSAGE = "このファイルは外で変更されました。保存を止めています";
+export const CONFLICT_MESSAGE = () => L("このファイルは外で変更されました。保存を止めています", "This file was changed outside the app. Saving is on hold.");
 
 /** 衝突したまま窓を閉じようとしたときの確認の文（閉じる側が「保存せずに閉じる」）。 */
 export const CONFLICT_CLOSE_MESSAGE =
-  "外で変更されたファイルに未保存の本文があります。保存せずに閉じますか？";
+  () => L("外で変更されたファイルに未保存の本文があります。保存せずに閉じますか？", "There is unsaved text in a file that was changed outside the app. Close without saving?");
 
 /** 開いている話が一覧から消えたときの文。本文は画面に残してある。 */
-export const VANISHED_MESSAGE =
-  "開いている話がフォルダから無くなりました（改名か削除）。本文は画面に残しています";
+const VANISHED: [string, string] = [
+  "開いている話がフォルダから無くなりました（改名か削除）。本文は画面に残しています",
+  "The open chapter is no longer in the folder (renamed or deleted). Its text is still on the screen.",
+];
+export const VANISHED_MESSAGE = () => L(...VANISHED);
+/** 出したあとで画面の言葉を替えていても、この文だと分かるように両方と比べる。 */
+export const isVanishedMessage = (m: string | undefined) => m !== undefined && VANISHED.includes(m);
 
 function hhmm(at: Date): string {
   return `${String(at.getHours()).padStart(2, "0")}:${String(at.getMinutes()).padStart(2, "0")}`;
@@ -82,12 +89,12 @@ function hhmm(at: Date): string {
 
 /** 手入れが無いので自動で読み直したときの一言。 */
 export function externalReloadNote(at: Date): string {
-  return `外で更新されたので読み直しました（${hhmm(at)}）`;
+  return L(`外で更新されたので読み直しました（${hhmm(at)}）`, `Changed outside the app, so it was reloaded (${hhmm(at)})`);
 }
 
 /** 衝突で「外の版を読み直す」を選んだあとの一言。 */
 export function externalTakenNote(at: Date): string {
-  return `外の版を読み直しました（${hhmm(at)}）`;
+  return L(`外の版を読み直しました（${hhmm(at)}）`, `Loaded the outside version (${hhmm(at)})`);
 }
 
 /** 読み直しで本文が差し替わったあと、キャレットを元の位置に近いところへ戻す（新しい本文の長さに収める）。 */

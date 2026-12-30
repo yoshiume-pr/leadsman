@@ -73,13 +73,30 @@ function parseUnnumberedPrefix(fileName: string): number | null {
   return Number.isSafeInteger(n) && n >= 1 ? n : null;
 }
 
+/**
+ * 英語の話数つきの名前（`Chapter 01_Storm.txt`・`Ep. 3 - Harbor.md`）。先頭にあるときだけ読む。
+ * 「1.5」「1-2」のように数字が続くものは読まない（どちらの番号か決められない）。
+ */
+const ENGLISH_PREFIX = /^(?:chapter|episode|ch\.?|ep\.?)[\s_]*([0-9]{1,4})(?=$|[_\s]|[.:\-–—](?![0-9]))[\s_.:\-–—]*/i;
+const ENGLISH_PROLOGUE = /^prologue(?=$|[_\s.:\-–—])/i;
+const stemOf = (fileName: string) => fileName.replace(/\.[^.]+$/, "");
+
+function parseEnglishPrefix(fileName: string): number | null {
+  const stem = stemOf(fileName);
+  if (ENGLISH_PROLOGUE.test(stem)) return 0;
+  const n = Number(ENGLISH_PREFIX.exec(stem)?.[1] ?? 0);
+  return n >= 1 ? n : null;
+}
+
+export const isEnglishNumbered = (fileName: string): boolean => (parseEnglishPrefix(fileName) ?? 0) > 0;
+
 export function parseEpisodeNo(fileName: string): number | null {
   // 先頭の「パートN」「序章」は明示的な呼び名なので、本文中の第N話より先に見る。
   const prefixed = parseUnnumberedPrefix(fileName);
   if (prefixed !== null) return prefixed;
 
   const m = TOKEN.exec(fileName);
-  return m ? readNumber(m[1]) : null;
+  return m ? readNumber(m[1]) : parseEnglishPrefix(fileName);
 }
 
 /**
@@ -132,6 +149,8 @@ export interface EpisodeFile {
 export function episodeLabel(e: EpisodeFile): string {
   if (e.episodeNo === null) return e.title;
   if (e.episodeNo === 0 || parseEpisodeNo(e.fileName) === null) return e.fileName.replace(/\.[^.]+$/, "");
+  // 英語の名前は、作者の書き方のまま（区切りの _ だけ空白に）出す
+  if (!TOKEN.test(e.fileName) && isEnglishNumbered(e.fileName)) return stemOf(e.fileName).replace("_", " ");
   return `第${e.episodeNo}話 ${e.title}`;
 }
 
@@ -142,6 +161,8 @@ export function parseEpisodeFileName(fileName: string): EpisodeFile {
   // 話数が読めないファイルのファイル名は切らない。切ると何のファイルか
   // 分からなくなる（解説回のタイトルは「解説_…」の形がそのまま名前）。
   if (episodeNo === null) return { fileName, episodeNo: null, title: stem };
+
+  if (!TOKEN.test(fileName) && isEnglishNumbered(fileName)) return { fileName, episodeNo, title: stem.replace(ENGLISH_PREFIX, "") };
 
   const sep = stem.indexOf("_");
   return { fileName, episodeNo, title: sep === -1 ? "" : stem.slice(sep + 1) };

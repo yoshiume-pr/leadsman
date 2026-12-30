@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { L } from "../lib/i18n";
 
 /**
  * 名前を一つ入れて作る小さな窓。「新しい作品」と「新しいフォルダ」で使う。
@@ -81,7 +82,7 @@ export default function NameDialog({
           {shown ? <p id={errorId} role="alert">{shown}</p> : null}
         </div>
         <div className="settings-foot" style={{ justifyContent: "flex-end" }}>
-          <button type="button" onClick={onClose}>やめる</button>
+          <button type="button" onClick={onClose}>{L("やめる", "Cancel")}</button>
           <button type="submit" disabled={empty || problem !== null || busy}>{submitLabel}</button>
         </div>
       </form>

@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { handleKeyAction } from "../lib/handleKeys";
 import { SIDEBAR_MAX_PX, SIDEBAR_MIN_PX, clampSidebarWidth, draggedSidebarWidth } from "../lib/sidebarWidth";
+import { L } from "../lib/i18n";
 
 /** 動かしたとみなす最小の距離（px）。これ未満はただのクリック（ダブルクリックの前半など）。 */
 const DRAG_THRESHOLD_PX = 3;
@@ -103,9 +104,9 @@ export default function SidebarSplitter({
       aria-valuenow={width}
       aria-valuemin={SIDEBAR_MIN_PX}
       aria-valuemax={SIDEBAR_MAX_PX}
-      aria-valuetext={`${width}ピクセル`}
-      aria-label="左の欄の幅（ドラッグか矢印キーで変える。ダブルクリックか Home で元の幅）"
-      title="ドラッグか矢印キーで左の欄の幅を変える（ダブルクリックか Home で元の幅）"
+      aria-valuetext={L(`${width}ピクセル`, `${width} pixels`)}
+      aria-label={L("左の欄の幅（ドラッグか矢印キーで変える。ダブルクリックか Home で元の幅）", "Width of the left column (drag or use the arrow keys; double-click or Home resets)")}
+      title={L("ドラッグか矢印キーで左の欄の幅を変える（ダブルクリックか Home で元の幅）", "Drag or use the arrow keys to change the width of the left column (double-click or Home resets)")}
       tabIndex={0}
       onKeyDown={onKeyDown}
       onFocus={() => setFocused(true)}

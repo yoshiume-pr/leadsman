@@ -213,6 +213,7 @@ export default function Preview({
   return (
     <div
       ref={box}
+      lang="ja"
       onScroll={report}
       onPointerDown={stopAnchoring}
       onKeyDown={stopAnchoring}

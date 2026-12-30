@@ -1,5 +1,6 @@
 import { keepBom, startsWithBom } from "./bom";
 import { VaultError, isHiddenDirName, type FileStat, type Vault } from "./vault";
+import { L } from "./i18n";
 
 /**
  * File System Access API での Vault（設計書 8節）。
@@ -15,10 +16,10 @@ export function isFileSystemAccessSupported(): boolean {
 /** 失敗の理由を人に見せる形にする。DOMException の name が原因の手がかり。 */
 function reason(cause: unknown): string {
   if (cause instanceof DOMException) {
-    if (cause.name === "NotAllowedError") return "書き込みの許可がありません。フォルダを選び直して「編集を許可」してください";
-    if (cause.name === "NoModificationAllowedError") return "他のアプリがこのファイルを掴んでいます";
-    if (cause.name === "NotFoundError") return "ファイルが見つかりません";
-    if (cause.name === "QuotaExceededError") return "ディスクに空きがありません。空きを作ってから、もう一度試してください";
+    if (cause.name === "NotAllowedError") return L("書き込みの許可がありません。フォルダを選び直して「編集を許可」してください", "No permission to write. Choose the folder again and allow editing.");
+    if (cause.name === "NoModificationAllowedError") return L("他のアプリがこのファイルを掴んでいます", "Another app is holding this file");
+    if (cause.name === "NotFoundError") return L("ファイルが見つかりません", "The file was not found");
+    if (cause.name === "QuotaExceededError") return L("ディスクに空きがありません。空きを作ってから、もう一度試してください", "The disk is full. Free some space and try again.");
     return cause.name;
   }
   // message が空の Error は珍しくない。空の括弧を見せるくらいなら name を出す。
@@ -28,7 +29,7 @@ function reason(cause: unknown): string {
 /** 利用者が選択の窓を閉じた（失敗ではない）。 */
 export class PickerCancelled extends Error {
   constructor() {
-    super("フォルダの選択が取り消されました");
+    super(L("フォルダの選択が取り消されました", "Folder selection was cancelled"));
     this.name = "PickerCancelled";
   }
 }
@@ -60,7 +61,7 @@ class FsAccessVault implements Vault {
   ): Promise<{ dir: FileSystemDirectoryHandle; name: string }> {
     const parts = path.split("/").filter(Boolean);
     const name = parts.pop();
-    if (!name) throw new VaultError("パスが空です", path);
+    if (!name) throw new VaultError(L("パスが空です", "The path is empty"), path);
 
     let dir = this.root;
     for (const part of parts) {
@@ -72,7 +73,7 @@ class FsAccessVault implements Vault {
         // 理由を必ず添える。ここは read / write の両方が通る道なので、
         // 「見つかりません」と言い切ると、権限が切れただけのときに作者を
         // ファイルの在処探しへ向かわせてしまう（list() の同じ箇所と揃える）。
-        throw new VaultError(`フォルダ「${part}」を開けません: ${reason(cause)}`, path, { cause });
+        throw new VaultError(L(`フォルダ「${part}」を開けません: ${reason(cause)}`, `Could not open the folder “${part}”: ${reason(cause)}`), path, { cause });
       }
     }
     return { dir, name };
@@ -91,7 +92,7 @@ class FsAccessVault implements Vault {
         handle = await handle.getDirectoryHandle(part);
       } catch (cause) {
         if (cause instanceof DOMException && cause.name === "NotFoundError") return null;
-        throw new VaultError(`フォルダ「${part}」を開けません: ${reason(cause)}`, dir, { cause });
+        throw new VaultError(L(`フォルダ「${part}」を開けません: ${reason(cause)}`, `Could not open the folder “${part}”: ${reason(cause)}`), dir, { cause });
       }
     }
     return handle;
@@ -108,7 +109,7 @@ class FsAccessVault implements Vault {
         if (entry.kind === "file") out.push(name);
       }
     } catch (cause) {
-      throw new VaultError(`フォルダを読めません: ${reason(cause)}`, dir, { cause });
+      throw new VaultError(L(`フォルダを読めません: ${reason(cause)}`, `Could not read the folder: ${reason(cause)}`), dir, { cause });
     }
     return out;
   }
@@ -123,7 +124,7 @@ class FsAccessVault implements Vault {
         if (entry.kind === "directory" && !isHiddenDirName(name)) out.push(name);
       }
     } catch (cause) {
-      throw new VaultError(`フォルダを読めません: ${reason(cause)}`, dir, { cause });
+      throw new VaultError(L(`フォルダを読めません: ${reason(cause)}`, `Could not read the folder: ${reason(cause)}`), dir, { cause });
     }
     return out;
   }
@@ -135,13 +136,13 @@ class FsAccessVault implements Vault {
       const handle = await dir.getFileHandle(name);
       file = await handle.getFile();
     } catch (cause) {
-      throw new VaultError(`ファイルを開けません: ${reason(cause)}`, path, { cause });
+      throw new VaultError(L(`ファイルを開けません: ${reason(cause)}`, `Could not open the file: ${reason(cause)}`), path, { cause });
     }
     try {
       // 中身をそのまま返す。改行も記法も触らない。
       return await file.text();
     } catch (cause) {
-      throw new VaultError(`ファイルを読めません: ${reason(cause)}`, path, { cause });
+      throw new VaultError(L(`ファイルを読めません: ${reason(cause)}`, `Could not read the file: ${reason(cause)}`), path, { cause });
     }
   }
 
@@ -152,7 +153,7 @@ class FsAccessVault implements Vault {
       const handle = await dir.getFileHandle(name);
       return await handle.getFile();
     } catch (cause) {
-      throw new VaultError(`ファイルを開けません: ${reason(cause)}`, path, { cause });
+      throw new VaultError(L(`ファイルを開けません: ${reason(cause)}`, `Could not open the file: ${reason(cause)}`), path, { cause });
     }
   }
 
@@ -163,7 +164,7 @@ class FsAccessVault implements Vault {
       const file = await (await dir.getFileHandle(name)).getFile();
       return { mtimeMs: file.lastModified, size: file.size };
     } catch (cause) {
-      throw new VaultError(`ファイルの状態を確かめられません: ${reason(cause)}`, path, { cause });
+      throw new VaultError(L(`ファイルの状態を確かめられません: ${reason(cause)}`, `Could not check the file: ${reason(cause)}`), path, { cause });
     }
   }
 
@@ -180,7 +181,7 @@ class FsAccessVault implements Vault {
       await writable.write(keepBom(text, startsWithBom(new Uint8Array(head))));
       await writable.close();
     } catch (cause) {
-      throw new VaultError(`保存できません: ${reason(cause)}`, path, { cause });
+      throw new VaultError(L(`保存できません: ${reason(cause)}`, `Could not save: ${reason(cause)}`), path, { cause });
     }
   }
 
@@ -215,17 +216,17 @@ class FsAccessVault implements Vault {
       if (cause instanceof DOMException && cause.name === "NotFoundError") {
         exists = false;
       } else {
-        throw new VaultError(`ファイルを確かめられません: ${reason(cause)}`, path, { cause });
+        throw new VaultError(L(`ファイルを確かめられません: ${reason(cause)}`, `Could not check the file: ${reason(cause)}`), path, { cause });
       }
     }
-    if (exists) throw new VaultError("同じ名前のファイルがあります", path);
+    if (exists) throw new VaultError(L("同じ名前のファイルがあります", "A file with the same name already exists"), path);
 
     try {
       const handle = await dir.getFileHandle(name, { create: true });
       // 隙間に届いた既存ファイルなら中身がある。空のファイルを作るだけの場合も、
       // 呼んだ側は「新しく作った」つもりで開くので、既存と取り違えたまま返さない。
       if ((await handle.getFile()).size > 0) {
-        throw new VaultError("同じ名前のファイルがあります", path);
+        throw new VaultError(L("同じ名前のファイルがあります", "A file with the same name already exists"), path);
       }
       if (typeof body === "string" ? body !== "" : body.size > 0) {
         const writable = await handle.createWritable({ keepExistingData: true });
@@ -234,7 +235,7 @@ class FsAccessVault implements Vault {
       }
     } catch (cause) {
       if (cause instanceof VaultError) throw cause;
-      throw new VaultError(`作成できません: ${reason(cause)}`, path, { cause });
+      throw new VaultError(L(`作成できません: ${reason(cause)}`, `Could not create the file: ${reason(cause)}`), path, { cause });
     }
   }
 
@@ -254,16 +255,16 @@ class FsAccessVault implements Vault {
     } catch (cause) {
       const kind = cause instanceof DOMException ? cause.name : "";
       // 同じ名前の**ファイル**があるときは TypeMismatchError
-      if (kind === "TypeMismatchError") throw new VaultError("同じ名前のファイルがあります", path, { cause });
+      if (kind === "TypeMismatchError") throw new VaultError(L("同じ名前のファイルがあります", "A file with the same name already exists"), path, { cause });
       // 無いことだけが「作ってよい」（createWith と同じ）
-      if (kind !== "NotFoundError") throw new VaultError(`フォルダを確かめられません: ${reason(cause)}`, path, { cause });
+      if (kind !== "NotFoundError") throw new VaultError(L(`フォルダを確かめられません: ${reason(cause)}`, `Could not check the folder: ${reason(cause)}`), path, { cause });
       try {
         return await dir.getDirectoryHandle(name, { create: true });
       } catch (e) {
-        throw new VaultError(`フォルダを作れません: ${reason(e)}`, path, { cause: e });
+        throw new VaultError(L(`フォルダを作れません: ${reason(e)}`, `Could not create the folder: ${reason(e)}`), path, { cause: e });
       }
     }
-    throw new VaultError("同じ名前のフォルダがあります", path);
+    throw new VaultError(L("同じ名前のフォルダがあります", "A folder with the same name already exists"), path);
   }
 
   /** 直下に新しいフォルダを作り、それを根とする Vault を返す（新しい作品）。 */
@@ -281,7 +282,7 @@ class FsAccessVault implements Vault {
     await this.createWith(to, new Blob([body]));
     const a = new Uint8Array(body);
     const b = new Uint8Array(await (await this.readBlob(to)).arrayBuffer());
-    if (a.length !== b.length || a.some((x, i) => x !== b[i])) throw new VaultError("写した中身が元と違います。元のファイルは残しました", to);
+    if (a.length !== b.length || a.some((x, i) => x !== b[i])) throw new VaultError(L("写した中身が元と違います。元のファイルは残しました", "The copy does not match the original. The original file was kept."), to);
     await this.remove(from);
   }
 
@@ -290,7 +291,7 @@ class FsAccessVault implements Vault {
     try {
       await dir.removeEntry(name);
     } catch (cause) {
-      throw new VaultError(`削除できません: ${reason(cause)}`, path, { cause });
+      throw new VaultError(L(`削除できません: ${reason(cause)}`, `Could not delete: ${reason(cause)}`), path, { cause });
     }
   }
 }
@@ -320,7 +321,7 @@ export async function createWork(name: string): Promise<Vault> {
 async function pickDirectory(): Promise<FileSystemDirectoryHandle> {
   if (!isFileSystemAccessSupported()) {
     throw new Error(
-      "このブラウザはフォルダを開けません。Edge か Chrome で開いてください"
+      L("このブラウザはフォルダを開けません。Edge か Chrome で開いてください", "This browser cannot open folders. Please use Edge or Chrome.")
     );
   }
   try {

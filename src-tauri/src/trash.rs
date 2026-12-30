@@ -57,7 +57,7 @@ fn recycle(_path: &std::path::Path) -> Result<(), String> {
 mod tests {
     #[test]
     fn 日本語の名前のファイルをごみ箱へ移す() {
-        let p = std::env::temp_dir().join(format!("執筆エディタ_試験_{}.txt", std::process::id()));
+        let p = std::env::temp_dir().join(format!("Leadsman_試験_{}.txt", std::process::id()));
         std::fs::write(&p, "試験").unwrap();
         super::recycle(&p).unwrap();
         assert!(!p.exists());

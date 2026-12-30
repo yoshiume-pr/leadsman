@@ -3,6 +3,7 @@ import type { Illustration } from "../lib/illustration";
 import type { LocalImageCache, LocalImageResult } from "../lib/localImageCache";
 import { LINE_HEIGHT } from "../lib/manuscriptStyle";
 import type { PageFormat } from "../lib/pageFormat";
+import { L, nativeText } from "../lib/i18n";
 
 const MUTED = "#8a8880";
 
@@ -41,9 +42,9 @@ export default function IllustrationFigure({
     return (
       <Plate
         src={illustration.src}
-        alt={`挿絵（なろう ${illustration.imageId}）`}
+        alt={L(`挿絵（なろう ${illustration.imageId}）`, `Illustration (Naro ${illustration.imageId})`)}
         rawLine={rawLine}
-        failure="なろうの画像を読み込めません（オフライン、または削除された可能性）"
+        failure={L("なろうの画像を読み込めません（オフライン、または削除された可能性）", "Could not load the image from Naro (you may be offline, or it may have been deleted)")}
         vertical={vertical}
         format={format}
       />
@@ -83,7 +84,7 @@ function LocalPlate({
       // load は投げない作りだが、念のため。投げても画面は点線の箱で済ませる
       (e: unknown) => {
         if (!cancelled) {
-          setLoaded({ cache, path, result: { ok: false, reason: `画像を読めません: ${String(e)}` } });
+          setLoaded({ cache, path, result: { ok: false, reason: L(`画像を読めません: ${String(e)}`, `Could not read the image: ${nativeText(String(e))}`) } });
         }
       }
     );
@@ -93,7 +94,7 @@ function LocalPlate({
   }, [cache, path]);
 
   if (!loaded || loaded.cache !== cache || loaded.path !== path) {
-    return <p style={{ ...baseText(vertical), margin: 0, color: MUTED }}>挿絵を読み込み中…</p>;
+    return <p style={{ ...baseText(vertical), margin: 0, color: MUTED }}>{L("挿絵を読み込み中…", "Loading illustration…")}</p>;
   }
   if (!loaded.result.ok) {
     return <Placeholder rawLine={rawLine} reason={loaded.result.reason} vertical={vertical} />;
@@ -104,7 +105,7 @@ function LocalPlate({
       alt={illustration.alt ?? ""}
       caption={illustration.alt}
       rawLine={rawLine}
-      failure="画像を表示できません（形式が違うか、壊れています）"
+      failure={L("画像を表示できません（形式が違うか、壊れています）", "Cannot show the image (wrong format or damaged)")}
       vertical={vertical}
       format={format}
     />

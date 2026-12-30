@@ -1,5 +1,6 @@
 import { isTauri } from "./tauriVault";
 import type { Vault } from "./vault";
+import { L } from "./i18n";
 
 /**
  * 本文を失わないための控え（2026-12-29）。
@@ -36,6 +37,26 @@ export interface BackupEntry {
   /** 残した理由（「上書きの前」など） */
   why: string;
 }
+
+/**
+ * 残した理由の英語。理由はファイル名に入っていて、言葉を替えても前の控えを読めるように、
+ * ディスクには日本語のまま置く。画面に出すときだけ言い換える。
+ */
+const WHY_EN: Record<string, string> = {
+  上書きの前: "Before saving over it",
+  欠けたファイル: "Incomplete file",
+  上書きした外の版: "Outside version that was overwritten",
+  削除の前: "Before deleting",
+  外で書き換えられる前: "Before an outside change",
+  前の版に戻す前: "Before restoring an earlier version",
+  空行を詰める前: "Before removing blank lines",
+  すべて置換の前: "Before replacing all",
+  フォルダから無くなった話: "Chapter that disappeared from the folder",
+  捨てた自分の版: "Your version that was discarded",
+  保存されなかった書きかけ: "Unsaved text",
+  控え: "Backup",
+};
+export const whyLabel = (why: string): string => L(why, WHY_EN[why] ?? why);
 
 const DRAFT = "書きかけ.txt";
 
@@ -252,7 +273,7 @@ export function memoryFiles(): BackupFiles {
       if (m.get(d)?.size === 0) m.delete(d);
     },
     dirs: async () => [...m.keys()],
-    where: async () => "この窓の中（閉じると消えます）",
+    where: async () => L("この窓の中（閉じると消えます）", "In this window (lost when you close it)"),
   };
 }
 
@@ -299,7 +320,7 @@ export function idbFiles(factory: IDBFactory): BackupFiles {
       req.onupgradeneeded = () => void req.result.createObjectStore(STORE);
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => reject(req.error);
-      req.onblocked = () => reject(new Error("IndexedDB が開けません"));
+      req.onblocked = () => reject(new Error(L("IndexedDB が開けません", "Could not open IndexedDB")));
     });
     try {
       return await new Promise<T>((resolve, reject) => {
@@ -322,7 +343,7 @@ export function idbFiles(factory: IDBFactory): BackupFiles {
     write: async (d, n, t) => void (await run("readwrite", (s) => s.put(t, `${d}/${n}`))),
     remove: async (d, n) => void (await run("readwrite", (s) => s.delete(`${d}/${n}`))),
     dirs: async () => [...new Set((await run("readonly", (s) => s.getAllKeys())).map((k) => String(k).split("/")[0]))],
-    where: async () => "このブラウザの中（IndexedDB）",
+    where: async () => L("このブラウザの中（IndexedDB）", "In this browser (IndexedDB)"),
   };
 }
 

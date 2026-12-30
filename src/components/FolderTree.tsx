@@ -1,4 +1,5 @@
 import { visibleRows, type TreeNode } from "../lib/folderTree";
+import { L } from "../lib/i18n";
 
 const FONT = "system-ui, sans-serif";
 const INDENT_PX = 12;
@@ -25,7 +26,7 @@ export default function FolderTree({
   return (
     <div
       role="tree"
-      aria-label="フォルダ"
+      aria-label={L("フォルダ", "Folders")}
       style={{
         flex: "0 1 auto", maxHeight: "45%", overflow: "auto",
         borderBottom: "1px solid #e2e0da", paddingBottom: 6, fontFamily: FONT, fontSize: "0.75rem",
@@ -50,7 +51,7 @@ export default function FolderTree({
             <button
               onClick={() => onToggle(node.path)}
               disabled={leaf}
-              aria-label={node.expanded ? `${node.name}を閉じる` : `${node.name}を開く`}
+              aria-label={node.expanded ? L(`${node.name}を閉じる`, `Collapse ${node.name}`) : L(`${node.name}を開く`, `Expand ${node.name}`)}
               style={{
                 width: 18, flex: "none", padding: "5px 0", border: "none", background: "transparent",
                 color: "#5f5c55", cursor: leaf ? "default" : "pointer", fontSize: "0.75rem", fontFamily: FONT,

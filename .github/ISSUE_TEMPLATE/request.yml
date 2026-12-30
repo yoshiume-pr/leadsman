@@ -1,14 +1,17 @@
-name: 要望
-description: こういう機能がほしい、ここが使いにくい
+name: 要望 / Feature request
+description: こういう機能がほしい、ここが使いにくい / Something you need, or something that is hard to use
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
-      value: ここは**誰でも読める場所**です。**原稿の本文は貼らないでください。**
+      value: |
+        ここは**誰でも読める場所**です。**原稿の本文は貼らないでください。**
+
+        **Anyone can read this. Please do not paste your manuscript.** Japanese and English are both welcome.
   - type: textarea
     id: what
     attributes:
-      label: 困っていること・ほしいもの
-      description: どんなときに、何ができなくて困りますか
+      label: 困っていること・ほしいもの / What you need
+      description: どんなときに、何ができなくて困りますか / When does it come up, and what can you not do?
     validations:
       required: true
