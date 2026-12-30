@@ -1,0 +1,41 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "メイン窓の権限。ファイルは「ダイアログで選んだフォルダ」の中だけ読み書きできると、アプリの置き場の「控え」だけ読み書きできる（理由は src-tauri/README.md の「fs のスコープ」）",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "core:window:allow-set-title",
+    "core:window:allow-destroy",
+    "dialog:allow-open",
+    "dialog:allow-ask",
+    "dialog:allow-save",
+    "fs:default",
+    "fs:allow-exists",
+    "fs:allow-read-dir",
+    "fs:allow-read-file",
+    "fs:allow-read-text-file",
+    "fs:allow-mkdir",
+    "fs:allow-remove",
+    "fs:allow-rename",
+    {
+      "identifier": "fs:scope",
+      "allow": [
+        {
+          "path": "$APPLOCALDATA/控え"
+        },
+        {
+          "path": "$APPLOCALDATA/控え/**"
+        }
+      ]
+    },
+    "fs:allow-stat",
+    "fs:allow-watch",
+    "fs:allow-unwatch",
+    "fs:allow-write-file",
+    "fs:allow-write-text-file",
+    "updater:default"
+  ]
+}

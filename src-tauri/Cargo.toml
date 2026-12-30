@@ -1,0 +1,40 @@
+[package]
+name = "leadsman-editor"
+version = "0.1.0"
+description = "縦書きの原稿を書くローカルのエディタ（執筆エディタ）"
+edition = "2021"
+
+[lib]
+# 名前は main.rs から呼ぶ名前と揃える（公式テンプレートの形。モバイル用の crate-type も残す）
+name = "leadsman_editor_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# 埋め込む画面のファイルを brotli で圧縮しない（compression を外す）。同梱フォントの woff2 は
+# 476 個・16MB あり、もともと圧縮済みで縮まないのに、組み立てのたびに数分かかっていた
+tauri = { version = "2", default-features = false, features = ["wry", "common-controls-v6", "dynamic-acl", "x11", "dbus"] }
+tauri-plugin-dialog = "2"
+# watch: フォルダの変化の通知（Vault.watch）。外で足された話・書き換えられた話を画面に反映する
+tauri-plugin-fs = { version = "2", features = ["watch"] }
+# ダイアログで選んだフォルダの許可を、アプリを閉じても覚えておく。
+# 前回のフォルダを起動時に自動で開くのに要る（理由は README.md の「fs のスコープ」）
+tauri-plugin-persisted-scope = "2"
+# 窓の大きさと位置を覚える。2.5.1 は tauri 2.13 を求め、wry まで上がって下の [patch.crates-io] が外れる。
+# 上げるときは vendor/wry も合わせること
+tauri-plugin-window-state = "=2.5.0"
+# 新しい版の確認と入れ替え（src/lib/updater.ts）。版は tauri 2.12 のまま入るものに固定する
+tauri-plugin-updater = "=2.14.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# 話の削除でごみ箱を使い（src/trash.rs）、フォントの一覧を読む（src/fonts.rs）。版は tauri が使っているものに合わせる
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_DirectWrite", "Win32_UI_Shell"] }
+
+# 日本語入力の変換窓が、文字のそばではなく画面の左上へ飛ぶのを直す（vendor/wry/PATCH.md）。
+# wry の正式な版に同じ修正が入ったら、この 2 行と vendor/wry を消す
+[patch.crates-io]
+wry = { path = "vendor/wry" }

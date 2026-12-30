@@ -1,0 +1,14 @@
+name: 要望
+description: こういう機能がほしい、ここが使いにくい
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: ここは**誰でも読める場所**です。**原稿の本文は貼らないでください。**
+  - type: textarea
+    id: what
+    attributes:
+      label: 困っていること・ほしいもの
+      description: どんなときに、何ができなくて困りますか
+    validations:
+      required: true

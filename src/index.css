@@ -1,0 +1,614 @@
+/*
+ * 画面の部品の共通の見た目。原稿の見え方は src/lib/manuscriptStyle.ts が持つ。
+ *
+ * **文字は rem で書く。** 根（html）の文字サイズを lib/displayPrefs.ts が 16px × 倍率 に
+ * するので、rem で書いた字は「小・中・大・特大」と設定画面の倍率にそろって付いていく。
+ * px で書くと、そこだけ大きくならない。
+ *
+ * 見やすさ（2026-11-03 作者：障害のある人にも使いやすく）：
+ * - キーボードで動かしたときは、いまどこにいるかを太い枠で出す（:focus-visible）
+ * - 灰色の字は白地に対して 4.5:1 以上の濃さにする（WCAG 1.4.3）
+ * - .hc（高コントラスト）は灰色の字を黒にする。.rm（動きを減らす）と OS の設定は動きを止める
+ * - Windows のハイコントラスト（forced-colors）でも、スイッチのいまの側が見分けられる
+ */
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #2c2b28;
+}
+
+/* 既定のボタン・選択欄は 13.33px に固定されていて、倍率に付いてこない */
+button,
+select,
+input {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid #1a5fb4;
+  outline-offset: 2px;
+}
+
+/* 見えないが、読み上げとキーボードには届く（文字の大きさの四つの選択肢など） */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 上の帯。窓が狭いとき・文字が大きいときは折り返す（はみ出して押せない部品を作らない） */
+.app-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  row-gap: 0.4rem;
+  align-items: center;
+  font-size: 0.8125rem;
+}
+/* 押す的は 24px 以上（WCAG 2.5.8） */
+.app-toolbar > button,
+.app-toolbar select {
+  min-height: 2em;
+}
+
+/* ---------- 二択のスイッチ（components/ToggleSwitch.tsx）と文字の大きさ（TextSizePicker.tsx） ---------- */
+
+.tgl {
+  display: inline-flex;
+  align-items: stretch;
+  padding: 0;
+  border: 1px solid #6b6760;
+  border-radius: 999px;
+  background: #fff;
+  color: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  min-height: 2em;
+}
+.tgl:hover {
+  border-color: #2c2b28;
+}
+/* 名前の札。暗い地に白い字で、どれがスイッチかを一目で分からせる */
+.tgl-label {
+  display: flex;
+  align-items: center;
+  padding: 0 0.45em 0 0.65em;
+  background: #3d4756;
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tgl:hover .tgl-label {
+  background: #283140;
+}
+/* つまみが走る溝。選択肢の幅はそろえる（つまみを半分ずらすだけで反対側に載る） */
+.tgl-track {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  margin: 2px;
+  border-radius: 999px;
+  background: #e4e2dc;
+}
+.tgl-knob {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 999px;
+  background: #1f5fa8;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease;
+}
+.tgl-opt {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.1em 0.55em;
+  white-space: nowrap;
+  color: #4a4842;
+  transition: color 0.15s;
+}
+.tgl-opt.on {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* 文字の大きさの四つ。スイッチと同じ見た目で、中身は本物のラジオボタン（矢印キーで選べる） */
+.seg {
+  cursor: default;
+}
+.seg .tgl-opt {
+  cursor: pointer;
+}
+.seg .tgl-opt:has(input:focus-visible) {
+  outline: 3px solid #1a5fb4;
+  outline-offset: 1px;
+  border-radius: 999px;
+}
+.seg .tgl-opt.on {
+  background: #1f5fa8;
+  border-radius: 999px;
+}
+
+/* ---------- 設定画面（components/SettingsDialog.tsx） ---------- */
+
+.settings {
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 1px solid #6b6760;
+  border-radius: 10px;
+  color: #2c2b28;
+  font-size: 0.875rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+.settings::backdrop {
+  background: rgba(30, 28, 24, 0.45);
+}
+.settings h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+.settings-head,
+.settings-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.25rem;
+}
+.settings-head {
+  border-bottom: 1px solid #d6d3cb;
+}
+.settings-foot {
+  border-top: 1px solid #d6d3cb;
+}
+.settings-body {
+  display: grid;
+  gap: 1.1rem;
+  padding: 1rem 1.25rem;
+}
+.settings fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+.settings legend {
+  padding: 0;
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+}
+.settings .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+.settings .hint {
+  margin: 0;
+  color: #57544d;
+  font-size: 0.8125rem;
+}
+.settings input[type="range"] {
+  flex: 1;
+  min-width: 10rem;
+  accent-color: #1f5fa8;
+}
+.settings input[type="checkbox"],
+.settings input[type="radio"] {
+  width: 1.15em;
+  height: 1.15em;
+  accent-color: #1f5fa8;
+}
+.settings output {
+  min-width: 3.5em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.settings button {
+  min-height: 2.2em;
+  padding: 0 0.9em;
+}
+
+/* 長い名前のフォントがあっても、設定画面からはみ出さない */
+.settings select {
+  max-width: 100%;
+}
+
+/* 一覧の行と「…」（components/EpisodeList.tsx） */
+.ep-row {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+}
+.ep-row > [data-file] {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ep-more {
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: none;
+  color: #43423e;
+  cursor: pointer;
+  opacity: 0;
+}
+.ep-row:hover .ep-more,
+.ep-row:focus-within .ep-more,
+.ep-row.on .ep-more {
+  opacity: 1;
+}
+.ep-more:hover {
+  border-color: #6b6760;
+}
+.ep-actions,
+.file-form {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px 6px 8px;
+}
+.file-form {
+  flex-direction: column;
+}
+.file-form .tgl {
+  align-self: flex-start;
+}
+.file-form label {
+  display: grid;
+  gap: 6px;
+}
+.file-form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2em;
+  padding: 0 0.4em;
+  border: 1px solid #6b6760;
+  border-radius: 3px;
+}
+.file-form [role="alert"] {
+  color: #a32d2d;
+}
+.file-form > div:last-child {
+  display: flex;
+  gap: 6px;
+}
+.settings button.danger {
+  border: 1px solid #8b1f1f;
+  border-radius: 4px;
+  background: #a32d2d;
+  color: #fff !important;
+}
+
+/* 検索と置換の帯（components/SearchBar.tsx） */
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #6b6760;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 0.8125rem;
+}
+.search-bar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.search-bar input {
+  width: 13rem;
+  min-height: 2em;
+  box-sizing: border-box;
+  padding: 0 0.5em;
+  border: 1px solid #6b6760;
+  border-radius: 4px;
+}
+.search-bar button {
+  min-height: 2em;
+}
+.search-bar output {
+  min-width: 6em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 見つかった所の印（components/MatchMarks.tsx）。枠線 1px の内側に重ねる */
+.marks {
+  position: absolute;
+  inset: 1px;
+  overflow: hidden;
+  border-radius: 5px;
+  pointer-events: none;
+  /* 字の上に色を重ねても、字を薄くしない */
+  mix-blend-mode: multiply;
+}
+.marks span {
+  position: absolute;
+  background: rgba(255, 213, 74, 0.4);
+}
+/* いまの一致は、色が見分けにくくても分かるように枠も付ける */
+.marks span.on {
+  background: rgba(255, 140, 0, 0.45);
+  outline: 2px solid #b34700;
+}
+
+/* 「前の版」（components/HistoryDialog.tsx） */
+.history {
+  width: min(60rem, calc(100vw - 2rem));
+}
+.history h2 {
+  overflow-wrap: anywhere;
+}
+.history-panes {
+  display: grid;
+  grid-template-columns: minmax(11rem, 16rem) minmax(0, 1fr);
+  gap: 0.75rem;
+  height: min(28rem, calc(100vh - 16rem));
+}
+.history-panes ul {
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  overflow-y: auto;
+}
+.history-panes li button {
+  width: 100%;
+  padding: 0.35em 0.6em;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: none;
+}
+.history-panes li button[aria-pressed="true"] {
+  background: #e6f1fb;
+  border-color: #1f5fa8;
+}
+.history-panes small {
+  display: block;
+  color: #57544d;
+}
+.history-panes textarea {
+  resize: none;
+  padding: 0.75rem;
+  font: inherit;
+  line-height: 1.8;
+  border: 1px solid #6b6760;
+  border-radius: 4px;
+}
+
+/* ---------- 開始画面のフォルダの選び方 ---------- */
+
+.start-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.start-actions button {
+  padding: 0.6rem 1.1rem;
+  font-size: 0.75rem;
+  text-align: left;
+}
+.start-actions b {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.name-dialog label {
+  display: grid;
+  gap: 0.4rem;
+}
+.name-dialog input {
+  min-height: 2.2em;
+  padding: 0 0.5em;
+  border: 1px solid #6b6760;
+  border-radius: 4px;
+}
+.name-dialog p {
+  margin: 0;
+  line-height: 1.7;
+}
+.name-dialog [role="alert"] {
+  color: #a32d2d;
+}
+.start-guide {
+  margin-top: 2.25rem;
+}
+.start-guide h2 {
+  margin: 0 0 0.6rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+/* 番号は一覧の印のまま出す（読み上げにも届く）。狭い窓・大きい文字では縦に積む */
+.start-guide ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2.25rem;
+  margin: 0;
+  padding-left: 1.4rem;
+}
+.start-guide li {
+  flex: 0 1 18rem;
+  min-width: 0;
+  font-size: 0.8125rem;
+}
+.start-guide svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.start-guide p {
+  margin: 0.5rem 0 0;
+  line-height: 1.7;
+}
+.start-guide b {
+  display: block;
+  font-weight: 600;
+}
+
+/* ---------- 高コントラスト（設定画面） ---------- */
+
+/* 濃い地に白字の所（選ばれている選択肢・メニューでいま指している行）は、中の字ごと黒にしない */
+.hc :where(body) :not(.tgl-opt.on):not(.tgl-opt.on *):not(.menu-active):not(.menu-active *):not(.tgl-label):not([role="alert"]):not(.danger):not(:disabled) {
+  color: #000 !important;
+}
+.hc [role="alert"] {
+  color: #8b0000 !important;
+}
+.hc .tgl,
+.hc .settings,
+.hc .app-toolbar > button,
+.hc .app-toolbar select {
+  border-color: #000;
+}
+.hc .tgl-track {
+  background: #d0cdc5;
+}
+.hc .tgl-knob,
+.hc .seg .tgl-opt.on {
+  background: #0b3d78;
+}
+.hc .tgl-opt.on,
+.hc .tgl-opt.on *,
+.hc .menu-active,
+.hc .menu-active * {
+  color: #fff !important;
+}
+.hc :focus-visible {
+  outline-width: 4px;
+  outline-color: #000;
+}
+
+/* ---------- 動きを減らす（OS の設定、または設定画面） ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.rm *,
+.rm *::before,
+.rm *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* ---------- Windows のハイコントラスト ---------- */
+
+@media (forced-colors: active) {
+  .tgl-knob,
+  .seg .tgl-opt.on {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  .tgl-opt.on {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+  .tgl-label {
+    border-inline-end: 1px solid CanvasText;
+  }
+}
+
+/* 保存の状態とは別の知らせ（components/NoticeBar.tsx） */
+.notice-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #a32d2d;
+  border-radius: 4px;
+  background: #fff;
+  color: #7d1f1f;
+  font: 0.8125rem/1.6 system-ui, sans-serif;
+}
+.notice-bar > span {
+  flex: 1 1 20rem;
+  overflow-wrap: anywhere;
+}
+.notice-bar > button {
+  font-size: 0.8125rem;
+}
+
+.notation {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+.notation dd {
+  margin: 0 0 0.4rem 1em;
+}
+
+/* 上の帯の「その他」（components/MoreMenu.tsx） */
+.more-menu {
+  position: relative;
+  display: inline-flex;
+}
+.more-menu > button {
+  min-height: 2em;
+}
+.more-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  margin-top: 0.25rem;
+  padding: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: max-content;
+  max-width: min(22rem, 90vw);
+  background: #fff;
+  border: 1px solid #6b6760;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  font: 0.8125rem/1.5 system-ui, sans-serif;
+}
+.more-panel button {
+  min-height: 2em;
+}
+.more-panel p {
+  margin: 0;
+  color: #57544d;
+  font-size: 0.75rem;
+}
+.hc .more-panel {
+  border-color: #000;
+}
+.hc .more-panel p {
+  color: #000;
+}
+.license-text {
+  max-height: 16rem;
+  overflow: auto;
+  margin: 0.4rem 0 0;
+  padding: 0.5rem;
+  border: 1px solid #b9b5ab;
+  background: #fff;
+  font: 0.75rem/1.5 ui-monospace, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

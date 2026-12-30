@@ -1,0 +1,2 @@
+# どの PC で取り出しても改行を LF にそろえる（Windows の既定だと CRLF になり、同梱の文書と試験がずれる）
+* text=auto eol=lf

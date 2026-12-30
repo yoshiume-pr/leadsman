@@ -1,0 +1,41 @@
+name: 不具合の報告
+description: うまく動かない・原稿が思ったとおりに保存されない、など
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ここは**誰でも読める場所**です。**原稿の本文は貼らないでください。**
+        再現に文章が要るときは、「あいうえお」などの代わりの文で書いてください。
+        画面の写真を付けるときも、本文が写っていないか確かめてください。
+  - type: input
+    id: version
+    attributes:
+      label: 版
+      description: 設定（⚙）の「このアプリについて」に出ている番号
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows の版
+      placeholder: "Windows 11"
+  - type: textarea
+    id: what
+    attributes:
+      label: 起きたこと
+      description: 何をしたら、どうなりましたか。画面の下の帯に出た文があれば、そのまま書いてください
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: こうなると思っていた
+  - type: checkboxes
+    id: nobody
+    attributes:
+      label: 確認
+      options:
+        - label: 原稿の本文を貼っていません
+          required: true

@@ -1,0 +1,25 @@
+# 型・試験・組み立てが通るかを確かめる（配布物は作らない。鍵も要らない）。
+# 手で動かす（Actions の画面の「Run workflow」）か、プルリクエストで動く。
+name: check
+on:
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - run: npx tsc -b
+      - run: npx vitest run
+      - run: npx tauri build --no-bundle
