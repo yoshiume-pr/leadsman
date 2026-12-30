@@ -64,7 +64,7 @@ jobs:
           }
           [IO.File]::WriteAllText("$PWD/out/latest.json", ($latest | ConvertTo-Json -Depth 5), [Text.UTF8Encoding]::new($false))
           $hash = (Get-FileHash "out/$name" -Algorithm SHA256).Hash.ToLower()
-          [IO.File]::WriteAllText("$PWD/out/notes.md", "## 入れ方`n`n``$name`` を落として開きます。警告が出たら「詳細情報」→「実行」。`n`n## Install`n`nDownload and open ``$name``. If Windows shows a warning, choose “More info” → “Run anyway”.`n`nSHA-256: ``$hash```n", [Text.UTF8Encoding]::new($false))
+          [IO.File]::WriteAllText("$PWD/out/notes.md", "## 入れ方`n`n``$name`` を落として開きます。警告が出たら「詳細情報」→「実行」。`n`n## Install`n`nDownload and open ``$name``. If Windows shows a warning, choose **More info**, then **Run anyway**.`n`nSHA-256: ``$hash```n", [Text.UTF8Encoding]::new($false))
       - name: 下書きの Release を作る
         shell: pwsh
         env:
