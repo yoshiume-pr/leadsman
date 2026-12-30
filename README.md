@@ -75,6 +75,8 @@ Windows 10 / 11（64 ビット）で動きます。Mac とスマートフォン�
 
 ## ライセンス
 
+**改造も再配布も自由です。ご自分の使いやすいように、どうぞ作り変えてください。**
+
 [MIT License](LICENSE)。含まれている部品とそのライセンスは
 [THIRD-PARTY-NOTICES.txt](public/licenses/THIRD-PARTY-NOTICES.txt) にあり、アプリの設定画面からも読めます。
 同梱の書体（しっぽり明朝・BIZ UD明朝）は SIL Open Font License です。
